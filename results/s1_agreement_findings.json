@@ -1,0 +1,44 @@
+{
+    "total_comparisons": 89970,
+    "valid_comparisons": 86476,
+    "excluded_comparisons": 3494,
+    "thresholds": {
+        "cosine_q3": 0.9849370589540278,
+        "jaccard_q1": 0.02803738317757,
+        "jaccard_q3": 0.0714285714285714
+    },
+    "similarity_relationship": {
+        "valid_comparisons": 86476,
+        "high_cosine_count": 21631,
+        "high_jaccard_count": 21756,
+        "both_high": 1847,
+        "high_cosine_low_jaccard": 12121,
+        "high_cosine_not_high_jaccard": 19784,
+        "high_jaccard_not_high_cosine": 19909,
+        "percentage_high_cosine_with_high_jaccard": 8.538671351301373,
+        "percentage_high_cosine_with_low_jaccard": 56.03531968008876,
+        "percentage_high_cosine_without_high_jaccard": 91.46132864869863,
+        "perfect_cosine_count": 7102,
+        "perfect_cosine_low_jaccard": 6890,
+        "perfect_cosine_high_jaccard": 1,
+        "perfect_cosine_min_jaccard": 0.0051282051282051,
+        "perfect_cosine_max_jaccard": 0.0780141843971631,
+        "perfect_cosine_mean_jaccard": 0.010927870296507831
+    },
+    "rating_agreement": {
+        "minimum_required_common_books": 2,
+        "eligible_low_jaccard_comparisons": 16346,
+        "exact_agreement_count": 869,
+        "exact_agreement_percentage": 5.31628532974428,
+        "unique_target_users": 30,
+        "minimum_common_books": 2,
+        "maximum_common_books": 4,
+        "mean_jaccard": 0.017588399509587616,
+        "mean_cosine": 1.0,
+        "agreement_distribution": {
+            "2": 593,
+            "3": 229,
+            "4": 47
+        }
+    }
+}
