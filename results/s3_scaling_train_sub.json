@@ -1,0 +1,14 @@
+{
+    "mean_rating": {
+        "mean": 3.8545477376651154,
+        "population_std": 0.47199594609007783
+    },
+    "log_activity": {
+        "mean": 4.333216579261668,
+        "population_std": 0.24004025674436372
+    },
+    "std_rating": {
+        "mean": 0.8785200619939105,
+        "population_std": 0.2331906429520446
+    }
+}
