@@ -1,0 +1,10 @@
+{
+  "best_similarity_method": "MCS",
+  "best_beta": 10,
+  "best_k": 40,
+  "test_total_pairs": 775,
+  "test_predicted_pairs": 707,
+  "test_MAE": 0.7153,
+  "test_RMSE": 0.9358,
+  "test_Coverage_percent": 91.23
+}

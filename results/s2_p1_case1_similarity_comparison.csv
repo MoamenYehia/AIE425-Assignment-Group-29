@@ -1,0 +1,4 @@
+similarity_method,k,evaluated_pairs,predicted_pairs,MAE,RMSE,Coverage_percent
+Raw_Cosine,10,570,392,0.8255,1.074,68.77
+MCS,10,570,154,0.9232,1.213,27.02
+PCC,10,570,219,0.8959,1.1903,38.42

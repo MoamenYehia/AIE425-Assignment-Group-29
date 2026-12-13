@@ -1,0 +1,5 @@
+method,beta,k,MAE,RMSE,Coverage_percent
+Raw_Cosine,20,5,0.8459,1.099,52.81
+Raw_Cosine,20,10,0.8113,1.0429,68.95
+Raw_Cosine,20,20,0.8023,1.0238,81.4
+Raw_Cosine,20,40,0.7622,0.9737,90.88
