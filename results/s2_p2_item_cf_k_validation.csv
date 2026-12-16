@@ -1,0 +1,5 @@
+method,beta,k,MAE,RMSE,Coverage_percent,pred_time_sec
+Item_Adjusted_Cosine,10,5,0.708,0.9256,100.0,0.0333
+Item_Adjusted_Cosine,10,10,0.7,0.9053,100.0,0.0397
+Item_Adjusted_Cosine,10,20,0.6953,0.9012,100.0,0.0214
+Item_Adjusted_Cosine,10,40,0.6943,0.8995,100.0,0.0246

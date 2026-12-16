@@ -1,0 +1,10 @@
+{
+  "approach": "Item-Based CF (Adjusted Cosine)",
+  "beta": 10,
+  "k": 40,
+  "test_MAE": 0.6332,
+  "test_RMSE": 0.812,
+  "test_Coverage_percent": 100.0,
+  "sim_matrix_time_sec": 62.622,
+  "prediction_time_sec": 0.025
+}
