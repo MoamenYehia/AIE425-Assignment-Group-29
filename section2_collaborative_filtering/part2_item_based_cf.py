@@ -3,9 +3,12 @@ Author: Moamen Yehia
 Student ID: 222101702
 Course: AIE425 - Intelligent Recommender Systems
 Module: section2_collaborative_filtering/part2_item_based_cf.py
-Purpose: Item-Based CF using Adjusted Cosine Similarity matching Lecture 7
-         (Slides 7 & 15), significance weighting across beta thresholds,
-         and identical-pair comparison against User-Based CF.
+Purpose: Complete Item-Based CF (Adjusted Cosine, Lecture 7 Slides 7 & 15):
+         - 20 target items (10 popular + 10 infrequently rated)
+         - Top-10 similar items before & after discounting (beta = 5, 10, 20, 40)
+         - Popular vs. infrequent item discounting impact analysis
+         - 3-metric selection (MAE, RMSE, Coverage >= 90%)
+         - Identical-pair comparison & disagreement case analysis vs. User-Based CF
 """
 
 import json
@@ -51,8 +54,7 @@ def build_rating_matrix(train_df: pd.DataFrame):
 def compute_item_similarity_and_overlaps(R: np.ndarray):
     """
     Computes UNDISCOUNTED Adjusted Cosine Similarity matrix S (items x items)
-    and common-rater count matrix C (items x items).
-    Subtracts each user's mean rating before comparing item columns (Lecture 7, Slide 6).
+    and common-rater count matrix C (items x items) (Lecture 7, Slide 6).
     """
     num_items = R.shape[1]
     user_means = np.nanmean(R, axis=1, keepdims=True)
@@ -91,6 +93,122 @@ def apply_item_discount(S: np.ndarray, C: np.ndarray, beta) -> np.ndarray:
     if beta is None:
         return S
     return S * (np.minimum(C, beta) / float(beta))
+
+
+def get_top_k_positive_items(S: np.ndarray, C: np.ndarray, item_idx: int, books: list, k: int = 10) -> list:
+    """Returns Top-k positively similar (book_id, sim, common_raters) sorted descending."""
+    sims = S[item_idx]
+    valid = np.where((~np.isnan(sims)) & (sims > 0))[0]
+    top_idx = valid[np.argsort(-sims[valid])[:k]]
+    return [
+        {
+            "book_id": int(books[j]),
+            "similarity": float(sims[j]),
+            "common_raters": int(C[item_idx, j]),
+        }
+        for j in top_idx
+    ]
+
+
+def select_20_target_items(train_df: pd.DataFrame, results_dir: Path) -> pd.DataFrame:
+    """
+    Selects 20 target items:
+    - 10 popular items (highest rating count in train_df)
+    - 10 infrequently rated items (lowest rating count >= 10 in train_df)
+    """
+    counts = train_df.groupby("book_id").agg(
+        rating_count=("rating", "count"),
+        mean_rating=("rating", "mean"),
+    ).reset_index()
+
+    counts_sorted = counts.sort_values(by=["rating_count", "book_id"], ascending=[False, True])
+    popular = counts_sorted.head(10).copy()
+    popular["item_group"] = "popular"
+
+    eligible_low = counts_sorted[counts_sorted["rating_count"] >= 10]
+    infrequent = eligible_low.tail(10).copy()
+    infrequent["item_group"] = "infrequent"
+
+    target_items = pd.concat([popular, infrequent], ignore_index=True)
+    target_items.to_csv(results_dir / "s2_p2_target_items_20.csv", index=False)
+
+    print("\n=== SELECTED 20 TARGET ITEMS (10 POPULAR + 10 INFREQUENT) ===")
+    print(target_items.to_string(index=False))
+    return target_items
+
+
+def analyze_top10_items_and_discounting(
+    S_raw: np.ndarray,
+    C: np.ndarray,
+    books: list,
+    b2idx: dict,
+    target_items_df: pd.DataFrame,
+    results_dir: Path,
+    betas=(5, 10, 20, 40),
+    k: int = 10,
+):
+    """
+    Task 2 & 3:
+    - Saves Top-10 similar items for each of the 20 target items BEFORE and AFTER discounting.
+    - Computes neighbor replacement rate (%) for popular vs. infrequent items.
+    """
+    top10_output = {}
+    stability_rows = []
+
+    for row in target_items_df.itertuples(index=False):
+        bid = int(row.book_id)
+        group = row.item_group
+        r_count = int(row.rating_count)
+        i_idx = b2idx[bid]
+
+        base_top = get_top_k_positive_items(S_raw, C, i_idx, books, k=k)
+        base_ids = {x["book_id"] for x in base_top}
+
+        item_record = {
+            "item_group": group,
+            "rating_count": r_count,
+            "undiscounted_top10": base_top,
+            "discounted_top10": {},
+        }
+
+        for beta in betas:
+            S_b = apply_item_discount(S_raw, C, beta)
+            disc_top = get_top_k_positive_items(S_b, C, i_idx, books, k=k)
+            disc_ids = {x["book_id"] for x in disc_top}
+
+            replaced = len(base_ids - disc_ids)
+            item_record["discounted_top10"][f"beta_{beta}"] = disc_top
+
+            stability_rows.append({
+                "book_id": bid,
+                "item_group": group,
+                "rating_count": r_count,
+                "beta": beta,
+                "neighbors_replaced_out_of_10": replaced,
+                "pct_neighbors_replaced": (replaced / k) * 100.0,
+                "avg_common_raters_before": float(np.mean([x["common_raters"] for x in base_top])) if base_top else 0.0,
+                "avg_common_raters_after": float(np.mean([x["common_raters"] for x in disc_top])) if disc_top else 0.0,
+            })
+
+        top10_output[str(bid)] = item_record
+
+    with open(results_dir / "s2_p2_target_items_top10_before_after.json", "w", encoding="utf-8") as f:
+        json.dump(top10_output, f, indent=2)
+
+    df_stab = pd.DataFrame(stability_rows)
+    df_stab.to_csv(results_dir / "s2_p2_item_neighbor_stability_20items.csv", index=False)
+
+    summary = df_stab.groupby(["item_group", "beta"]).agg(
+        avg_replaced=("neighbors_replaced_out_of_10", "mean"),
+        avg_pct_replaced=("pct_neighbors_replaced", "mean"),
+        avg_common_before=("avg_common_raters_before", "mean"),
+        avg_common_after=("avg_common_raters_after", "mean"),
+    ).reset_index()
+    summary.to_csv(results_dir / "s2_p2_discount_stability_popular_vs_infrequent.csv", index=False)
+
+    print("\n=== DISCOUNT STABILITY: POPULAR vs. INFREQUENT TARGET ITEMS ===")
+    print(summary.round(2).to_string(index=False))
+    return summary
 
 
 def predict_rating_item_based(
@@ -135,18 +253,31 @@ def run_item_discount_and_k_validation(
     total_cases = len(target_val)
     rows = []
 
+    # Item popularity split (median rating count in R) to check discounting accuracy effect
+    item_counts = np.sum(~np.isnan(R), axis=0)
+    median_count = float(np.median(item_counts))
+    pop_impact_rows = []
+
     for beta in betas:
         S_b = apply_item_discount(S_raw, C, beta)
         for k in k_values:
             t_p = time.perf_counter()
             errors = []
+            pop_errs, infreq_errs = [], []
+
             for row in target_val.itertuples(index=False):
                 uid, bid, actual = int(row.user_id), int(row.book_id), float(row.rating)
                 if bid not in b2idx:
                     continue
-                pred = predict_rating_item_based(R, S_b, user_means, u2idx[uid], b2idx[bid], k=k)
+                i_idx = b2idx[bid]
+                pred = predict_rating_item_based(R, S_b, user_means, u2idx[uid], i_idx, k=k)
                 if not np.isnan(pred):
-                    errors.append(pred - actual)
+                    err = pred - actual
+                    errors.append(err)
+                    if item_counts[i_idx] >= median_count:
+                        pop_errs.append(abs(err))
+                    else:
+                        infreq_errs.append(abs(err))
             pred_time = time.perf_counter() - t_p
 
             err_arr = np.array(errors, dtype=np.float64)
@@ -162,14 +293,39 @@ def run_item_discount_and_k_validation(
                 "pred_time_sec": float(pred_time),
             })
 
+            if k == 40:
+                pop_impact_rows.append({
+                    "beta": beta if beta is not None else "None",
+                    "popular_items_MAE": float(np.mean(pop_errs)) if pop_errs else np.nan,
+                    "popular_predicted": len(pop_errs),
+                    "infrequent_items_MAE": float(np.mean(infreq_errs)) if infreq_errs else np.nan,
+                    "infrequent_predicted": len(infreq_errs),
+                })
+
     df_val = pd.DataFrame(rows)
     df_val.to_csv(results_dir / "s2_p2_item_cf_beta_k_validation.csv", index=False)
+
+    df_pop = pd.DataFrame(pop_impact_rows)
+    df_pop.to_csv(results_dir / "s2_p2_discount_accuracy_popular_vs_infrequent.csv", index=False)
+
     print("\n=== ITEM-BASED CF VALIDATION (LECTURE 7 FORMULA, ALL BETA & k) ===")
     print(df_val.round(4).to_string(index=False))
 
-    best = df_val.dropna(subset=["MAE"]).sort_values(by=["MAE", "RMSE"]).iloc[0]
+    print("\n=== DISCOUNTING ACCURACY IMPACT: POPULAR vs. INFREQUENT ITEMS (k=40) ===")
+    print(df_pop.round(4).to_string(index=False))
+
+    # Select best configuration considering ALL 3 metrics: Coverage >= 90%, then lowest RMSE & MAE
+    high_cov = df_val[df_val["Coverage_percent"] >= 90.0]
+    pool = high_cov if len(high_cov) > 0 else df_val
+    best = pool.dropna(subset=["MAE"]).sort_values(by=["RMSE", "MAE"]).iloc[0]
+
     best_beta = None if best["beta"] == "None" else int(best["beta"])
     best_k = int(best["k"])
+    print(
+        f"\nSelected BEST Item-Based CF (3-metric rule: Coverage>=90%, min RMSE/MAE): "
+        f"beta={best_beta}, k={best_k} "
+        f"(MAE={best['MAE']:.4f}, RMSE={best['RMSE']:.4f}, Coverage={best['Coverage_percent']:.2f}%)"
+    )
     return best_beta, best_k, df_val
 
 
@@ -184,6 +340,10 @@ def evaluate_final_and_compare_identical_pairs(
     t0 = time.perf_counter()
     R_full, users, books, u2idx, b2idx = build_rating_matrix(train_full_df)
     user_means = np.nanmean(R_full, axis=1)
+    item_means = np.nanmean(R_full, axis=0)
+    item_counts = np.sum(~np.isnan(R_full), axis=0)
+    user_counts = np.sum(~np.isnan(R_full), axis=1)
+
     S_raw, C_full = compute_item_similarity_and_overlaps(R_full)
     S_full = apply_item_discount(S_raw, C_full, beta)
     sim_time = time.perf_counter() - t0
@@ -209,6 +369,7 @@ def evaluate_final_and_compare_identical_pairs(
 
     item_summary = {
         "approach": "Item-Based CF (Adjusted Cosine - Lecture 7)",
+        "selection_rule": "Coverage >= 90%, then lowest RMSE and MAE",
         "beta": beta if beta is not None else "None",
         "k": k,
         "test_total_pairs": int(len(target_test)),
@@ -225,11 +386,12 @@ def evaluate_final_and_compare_identical_pairs(
     print("\n=== FINAL ITEM-BASED CF ON TEST SET ===")
     print(json.dumps(item_summary, indent=2))
 
-    # Compare on IDENTICAL predicted pairs with User-Based CF (if available)
+    # Compare on IDENTICAL predicted pairs + save largest disagreement cases
     user_preds_path = results_dir / "s2_p1_mcs_beta10_k40_test_predictions.csv"
     if user_preds_path.exists():
         user_df = pd.read_csv(user_preds_path)
         merged = pd.merge(user_df, item_df, on=["user_id", "book_id", "actual"], how="inner")
+
         u_err = merged["user_cf_pred"] - merged["actual"]
         i_err = merged["item_cf_pred"] - merged["actual"]
 
@@ -251,6 +413,26 @@ def evaluate_final_and_compare_identical_pairs(
         print("\n=== IDENTICAL-PAIR TEST COMPARISON: USER-BASED vs. ITEM-BASED ===")
         print(identical_comp.round(4).to_string(index=False))
 
+        # Large disagreement cases (Task 4)
+        merged["abs_pred_diff"] = (merged["user_cf_pred"] - merged["item_cf_pred"]).abs()
+        merged["user_abs_err"] = u_err.abs()
+        merged["item_abs_err"] = i_err.abs()
+        merged["better_model"] = np.where(merged["item_abs_err"] < merged["user_abs_err"], "Item-Based CF", "User-Based CF")
+        merged["user_mean_rating"] = merged["user_id"].map(lambda u: float(user_means[u2idx[int(u)]]))
+        merged["user_rating_count"] = merged["user_id"].map(lambda u: int(user_counts[u2idx[int(u)]]))
+        merged["item_mean_rating"] = merged["book_id"].map(lambda b: float(item_means[b2idx[int(b)]]))
+        merged["item_rating_count"] = merged["book_id"].map(lambda b: int(item_counts[b2idx[int(b)]]))
+
+        top_disagreements = merged.sort_values(by="abs_pred_diff", ascending=False).head(15)
+        top_disagreements.to_csv(results_dir / "s2_p2_user_vs_item_disagreement_cases.csv", index=False)
+
+        print("\n=== TOP 5 LARGEST PREDICTION DISAGREEMENTS (USER-BASED vs. ITEM-BASED) ===")
+        cols = [
+            "user_id", "book_id", "actual", "user_cf_pred", "item_cf_pred",
+            "abs_pred_diff", "better_model", "item_rating_count", "user_rating_count",
+        ]
+        print(top_disagreements[cols].head(5).round(4).to_string(index=False))
+
     return item_summary
 
 
@@ -270,12 +452,22 @@ if __name__ == "__main__":
     S_raw_sub, C_sub = compute_item_similarity_and_overlaps(R_sub)
     print(f"Built train_sub item similarity matrix in {time.perf_counter() - t0:.2f}s")
 
+    # 1. Select 20 target items (10 popular + 10 infrequent)
+    target_items_20 = select_20_target_items(train_sub, out_dir)
+
+    # 2 & 3. Top-10 similar items before & after discounting + stability analysis
+    analyze_top10_items_and_discounting(
+        S_raw_sub, C_sub, books, b2idx, target_items_20, out_dir,
+        betas=(5, 10, 20, 40), k=10,
+    )
+
+    # 3 & 5. Validation sweep + popular vs. infrequent accuracy + 3-metric selection
     best_beta, best_k, _ = run_item_discount_and_k_validation(
         R_sub, S_raw_sub, C_sub, u_means_sub, u2idx, b2idx,
         val_df, target_users, out_dir,
     )
-    print(f"\nSelected best Item-Based CF params on validation: beta={best_beta}, k={best_k}")
 
+    # 4. Final test evaluation + identical pairs + largest disagreement cases
     evaluate_final_and_compare_identical_pairs(
         train_full, test_df, target_users, out_dir, beta=best_beta, k=best_k
     )

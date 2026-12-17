@@ -1,3 +1,0 @@
-Model,beta,k,Test_MAE,Test_RMSE,Test_Coverage_%
-User-Based CF (MCS),10,40,0.7153,0.9358,91.23
-Item-Based CF (Adjusted Cosine),10,40,0.6332,0.812,100.0

@@ -1,0 +1,5322 @@
+{
+  "1": {
+    "item_group": "popular",
+    "rating_count": 914,
+    "undiscounted_top10": [
+      {
+        "book_id": 507,
+        "similarity": 0.8642093403145427,
+        "common_raters": 24
+      },
+      {
+        "book_id": 1119,
+        "similarity": 0.7324427842298472,
+        "common_raters": 17
+      },
+      {
+        "book_id": 1741,
+        "similarity": 0.7303046147355372,
+        "common_raters": 8
+      },
+      {
+        "book_id": 2481,
+        "similarity": 0.7050492897239774,
+        "common_raters": 11
+      },
+      {
+        "book_id": 1249,
+        "similarity": 0.6959136234261081,
+        "common_raters": 17
+      },
+      {
+        "book_id": 422,
+        "similarity": 0.6875871729426322,
+        "common_raters": 50
+      },
+      {
+        "book_id": 2556,
+        "similarity": 0.6691193426577898,
+        "common_raters": 13
+      },
+      {
+        "book_id": 3028,
+        "similarity": 0.6607298164789625,
+        "common_raters": 10
+      },
+      {
+        "book_id": 3022,
+        "similarity": 0.6605796524139332,
+        "common_raters": 6
+      },
+      {
+        "book_id": 17,
+        "similarity": 0.6364934051967792,
+        "common_raters": 365
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 507,
+          "similarity": 0.8642093403145427,
+          "common_raters": 24
+        },
+        {
+          "book_id": 1119,
+          "similarity": 0.7324427842298472,
+          "common_raters": 17
+        },
+        {
+          "book_id": 1741,
+          "similarity": 0.7303046147355372,
+          "common_raters": 8
+        },
+        {
+          "book_id": 2481,
+          "similarity": 0.7050492897239774,
+          "common_raters": 11
+        },
+        {
+          "book_id": 1249,
+          "similarity": 0.6959136234261081,
+          "common_raters": 17
+        },
+        {
+          "book_id": 422,
+          "similarity": 0.6875871729426322,
+          "common_raters": 50
+        },
+        {
+          "book_id": 2556,
+          "similarity": 0.6691193426577898,
+          "common_raters": 13
+        },
+        {
+          "book_id": 3028,
+          "similarity": 0.6607298164789625,
+          "common_raters": 10
+        },
+        {
+          "book_id": 3022,
+          "similarity": 0.6605796524139332,
+          "common_raters": 6
+        },
+        {
+          "book_id": 17,
+          "similarity": 0.6364934051967792,
+          "common_raters": 365
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 507,
+          "similarity": 0.8642093403145427,
+          "common_raters": 24
+        },
+        {
+          "book_id": 1119,
+          "similarity": 0.7324427842298472,
+          "common_raters": 17
+        },
+        {
+          "book_id": 2481,
+          "similarity": 0.7050492897239774,
+          "common_raters": 11
+        },
+        {
+          "book_id": 1249,
+          "similarity": 0.6959136234261081,
+          "common_raters": 17
+        },
+        {
+          "book_id": 422,
+          "similarity": 0.6875871729426322,
+          "common_raters": 50
+        },
+        {
+          "book_id": 2556,
+          "similarity": 0.6691193426577898,
+          "common_raters": 13
+        },
+        {
+          "book_id": 3028,
+          "similarity": 0.6607298164789625,
+          "common_raters": 10
+        },
+        {
+          "book_id": 17,
+          "similarity": 0.6364934051967792,
+          "common_raters": 365
+        },
+        {
+          "book_id": 1957,
+          "similarity": 0.6283716546808794,
+          "common_raters": 24
+        },
+        {
+          "book_id": 998,
+          "similarity": 0.6142266885604787,
+          "common_raters": 30
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 507,
+          "similarity": 0.8642093403145427,
+          "common_raters": 24
+        },
+        {
+          "book_id": 422,
+          "similarity": 0.6875871729426322,
+          "common_raters": 50
+        },
+        {
+          "book_id": 17,
+          "similarity": 0.6364934051967792,
+          "common_raters": 365
+        },
+        {
+          "book_id": 1957,
+          "similarity": 0.6283716546808794,
+          "common_raters": 24
+        },
+        {
+          "book_id": 1119,
+          "similarity": 0.6225763665953701,
+          "common_raters": 17
+        },
+        {
+          "book_id": 998,
+          "similarity": 0.6142266885604787,
+          "common_raters": 30
+        },
+        {
+          "book_id": 267,
+          "similarity": 0.6019490611827255,
+          "common_raters": 45
+        },
+        {
+          "book_id": 1249,
+          "similarity": 0.5915265799121918,
+          "common_raters": 17
+        },
+        {
+          "book_id": 85,
+          "similarity": 0.5592615447398048,
+          "common_raters": 149
+        },
+        {
+          "book_id": 949,
+          "similarity": 0.5540768804817761,
+          "common_raters": 23
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 422,
+          "similarity": 0.6875871729426322,
+          "common_raters": 50
+        },
+        {
+          "book_id": 17,
+          "similarity": 0.6364934051967792,
+          "common_raters": 365
+        },
+        {
+          "book_id": 267,
+          "similarity": 0.6019490611827255,
+          "common_raters": 45
+        },
+        {
+          "book_id": 85,
+          "similarity": 0.5592615447398048,
+          "common_raters": 149
+        },
+        {
+          "book_id": 25,
+          "similarity": 0.550751342062798,
+          "common_raters": 249
+        },
+        {
+          "book_id": 507,
+          "similarity": 0.5185256041887256,
+          "common_raters": 24
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.5089115134976664,
+          "common_raters": 235
+        },
+        {
+          "book_id": 307,
+          "similarity": 0.4914518753083096,
+          "common_raters": 57
+        },
+        {
+          "book_id": 144,
+          "similarity": 0.48533319391115515,
+          "common_raters": 92
+        },
+        {
+          "book_id": 558,
+          "similarity": 0.4747340529050674,
+          "common_raters": 42
+        }
+      ]
+    }
+  },
+  "2": {
+    "item_group": "popular",
+    "rating_count": 897,
+    "undiscounted_top10": [
+      {
+        "book_id": 3818,
+        "similarity": 0.8915748231507943,
+        "common_raters": 12
+      },
+      {
+        "book_id": 18,
+        "similarity": 0.755296933879149,
+        "common_raters": 310
+      },
+      {
+        "book_id": 4592,
+        "similarity": 0.7253670676571393,
+        "common_raters": 7
+      },
+      {
+        "book_id": 610,
+        "similarity": 0.7244656792840144,
+        "common_raters": 20
+      },
+      {
+        "book_id": 23,
+        "similarity": 0.7107912128475311,
+        "common_raters": 332
+      },
+      {
+        "book_id": 863,
+        "similarity": 0.6989094691626976,
+        "common_raters": 28
+      },
+      {
+        "book_id": 27,
+        "similarity": 0.670711275363269,
+        "common_raters": 298
+      },
+      {
+        "book_id": 24,
+        "similarity": 0.6569396729946693,
+        "common_raters": 339
+      },
+      {
+        "book_id": 422,
+        "similarity": 0.6514474459738606,
+        "common_raters": 57
+      },
+      {
+        "book_id": 25,
+        "similarity": 0.6238165947782293,
+        "common_raters": 308
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 3818,
+          "similarity": 0.8915748231507943,
+          "common_raters": 12
+        },
+        {
+          "book_id": 18,
+          "similarity": 0.755296933879149,
+          "common_raters": 310
+        },
+        {
+          "book_id": 4592,
+          "similarity": 0.7253670676571393,
+          "common_raters": 7
+        },
+        {
+          "book_id": 610,
+          "similarity": 0.7244656792840144,
+          "common_raters": 20
+        },
+        {
+          "book_id": 23,
+          "similarity": 0.7107912128475311,
+          "common_raters": 332
+        },
+        {
+          "book_id": 863,
+          "similarity": 0.6989094691626976,
+          "common_raters": 28
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.670711275363269,
+          "common_raters": 298
+        },
+        {
+          "book_id": 24,
+          "similarity": 0.6569396729946693,
+          "common_raters": 339
+        },
+        {
+          "book_id": 422,
+          "similarity": 0.6514474459738606,
+          "common_raters": 57
+        },
+        {
+          "book_id": 25,
+          "similarity": 0.6238165947782293,
+          "common_raters": 308
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 3818,
+          "similarity": 0.8915748231507943,
+          "common_raters": 12
+        },
+        {
+          "book_id": 18,
+          "similarity": 0.755296933879149,
+          "common_raters": 310
+        },
+        {
+          "book_id": 610,
+          "similarity": 0.7244656792840144,
+          "common_raters": 20
+        },
+        {
+          "book_id": 23,
+          "similarity": 0.7107912128475311,
+          "common_raters": 332
+        },
+        {
+          "book_id": 863,
+          "similarity": 0.6989094691626976,
+          "common_raters": 28
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.670711275363269,
+          "common_raters": 298
+        },
+        {
+          "book_id": 24,
+          "similarity": 0.6569396729946693,
+          "common_raters": 339
+        },
+        {
+          "book_id": 422,
+          "similarity": 0.6514474459738606,
+          "common_raters": 57
+        },
+        {
+          "book_id": 25,
+          "similarity": 0.6238165947782293,
+          "common_raters": 308
+        },
+        {
+          "book_id": 364,
+          "similarity": 0.6208868287724233,
+          "common_raters": 94
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 18,
+          "similarity": 0.755296933879149,
+          "common_raters": 310
+        },
+        {
+          "book_id": 610,
+          "similarity": 0.7244656792840144,
+          "common_raters": 20
+        },
+        {
+          "book_id": 23,
+          "similarity": 0.7107912128475311,
+          "common_raters": 332
+        },
+        {
+          "book_id": 863,
+          "similarity": 0.6989094691626976,
+          "common_raters": 28
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.670711275363269,
+          "common_raters": 298
+        },
+        {
+          "book_id": 24,
+          "similarity": 0.6569396729946693,
+          "common_raters": 339
+        },
+        {
+          "book_id": 422,
+          "similarity": 0.6514474459738606,
+          "common_raters": 57
+        },
+        {
+          "book_id": 25,
+          "similarity": 0.6238165947782293,
+          "common_raters": 308
+        },
+        {
+          "book_id": 364,
+          "similarity": 0.6208868287724233,
+          "common_raters": 94
+        },
+        {
+          "book_id": 21,
+          "similarity": 0.5720538536186598,
+          "common_raters": 301
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 18,
+          "similarity": 0.755296933879149,
+          "common_raters": 310
+        },
+        {
+          "book_id": 23,
+          "similarity": 0.7107912128475311,
+          "common_raters": 332
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.670711275363269,
+          "common_raters": 298
+        },
+        {
+          "book_id": 24,
+          "similarity": 0.6569396729946693,
+          "common_raters": 339
+        },
+        {
+          "book_id": 422,
+          "similarity": 0.6514474459738606,
+          "common_raters": 57
+        },
+        {
+          "book_id": 25,
+          "similarity": 0.6238165947782293,
+          "common_raters": 308
+        },
+        {
+          "book_id": 364,
+          "similarity": 0.6208868287724233,
+          "common_raters": 94
+        },
+        {
+          "book_id": 21,
+          "similarity": 0.5720538536186598,
+          "common_raters": 301
+        },
+        {
+          "book_id": 312,
+          "similarity": 0.533926654691921,
+          "common_raters": 52
+        },
+        {
+          "book_id": 295,
+          "similarity": 0.4968797694896907,
+          "common_raters": 66
+        }
+      ]
+    }
+  },
+  "4": {
+    "item_group": "popular",
+    "rating_count": 883,
+    "undiscounted_top10": [
+      {
+        "book_id": 2176,
+        "similarity": 0.8791012441815322,
+        "common_raters": 6
+      },
+      {
+        "book_id": 2103,
+        "similarity": 0.8203505635461097,
+        "common_raters": 19
+      },
+      {
+        "book_id": 1597,
+        "similarity": 0.7693147397516884,
+        "common_raters": 22
+      },
+      {
+        "book_id": 3628,
+        "similarity": 0.7377004058553537,
+        "common_raters": 13
+      },
+      {
+        "book_id": 1474,
+        "similarity": 0.7247644437156794,
+        "common_raters": 9
+      },
+      {
+        "book_id": 1462,
+        "similarity": 0.7007246515747508,
+        "common_raters": 19
+      },
+      {
+        "book_id": 780,
+        "similarity": 0.6971014332685914,
+        "common_raters": 26
+      },
+      {
+        "book_id": 923,
+        "similarity": 0.6535175134721752,
+        "common_raters": 13
+      },
+      {
+        "book_id": 1049,
+        "similarity": 0.645672707326474,
+        "common_raters": 9
+      },
+      {
+        "book_id": 3818,
+        "similarity": 0.6432931442423419,
+        "common_raters": 7
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 2176,
+          "similarity": 0.8791012441815322,
+          "common_raters": 6
+        },
+        {
+          "book_id": 2103,
+          "similarity": 0.8203505635461097,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1597,
+          "similarity": 0.7693147397516884,
+          "common_raters": 22
+        },
+        {
+          "book_id": 3628,
+          "similarity": 0.7377004058553537,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1474,
+          "similarity": 0.7247644437156794,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1462,
+          "similarity": 0.7007246515747508,
+          "common_raters": 19
+        },
+        {
+          "book_id": 780,
+          "similarity": 0.6971014332685914,
+          "common_raters": 26
+        },
+        {
+          "book_id": 923,
+          "similarity": 0.6535175134721752,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1049,
+          "similarity": 0.645672707326474,
+          "common_raters": 9
+        },
+        {
+          "book_id": 3818,
+          "similarity": 0.6432931442423419,
+          "common_raters": 7
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 2103,
+          "similarity": 0.8203505635461097,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1597,
+          "similarity": 0.7693147397516884,
+          "common_raters": 22
+        },
+        {
+          "book_id": 3628,
+          "similarity": 0.7377004058553537,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1462,
+          "similarity": 0.7007246515747508,
+          "common_raters": 19
+        },
+        {
+          "book_id": 780,
+          "similarity": 0.6971014332685914,
+          "common_raters": 26
+        },
+        {
+          "book_id": 923,
+          "similarity": 0.6535175134721752,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1474,
+          "similarity": 0.6522879993441114,
+          "common_raters": 9
+        },
+        {
+          "book_id": 267,
+          "similarity": 0.6176055528474411,
+          "common_raters": 39
+        },
+        {
+          "book_id": 366,
+          "similarity": 0.6159663452977318,
+          "common_raters": 30
+        },
+        {
+          "book_id": 1656,
+          "similarity": 0.6093153833165305,
+          "common_raters": 18
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 2103,
+          "similarity": 0.7793330353688042,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1597,
+          "similarity": 0.7693147397516884,
+          "common_raters": 22
+        },
+        {
+          "book_id": 780,
+          "similarity": 0.6971014332685914,
+          "common_raters": 26
+        },
+        {
+          "book_id": 1462,
+          "similarity": 0.6656884189960133,
+          "common_raters": 19
+        },
+        {
+          "book_id": 267,
+          "similarity": 0.6176055528474411,
+          "common_raters": 39
+        },
+        {
+          "book_id": 366,
+          "similarity": 0.6159663452977318,
+          "common_raters": 30
+        },
+        {
+          "book_id": 1265,
+          "similarity": 0.6002419496931024,
+          "common_raters": 24
+        },
+        {
+          "book_id": 1956,
+          "similarity": 0.6002195251819583,
+          "common_raters": 23
+        },
+        {
+          "book_id": 786,
+          "similarity": 0.5964907272497975,
+          "common_raters": 26
+        },
+        {
+          "book_id": 472,
+          "similarity": 0.5876908031498969,
+          "common_raters": 31
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 267,
+          "similarity": 0.6021654140262551,
+          "common_raters": 39
+        },
+        {
+          "book_id": 192,
+          "similarity": 0.5838771076915109,
+          "common_raters": 44
+        },
+        {
+          "book_id": 757,
+          "similarity": 0.5733370229362983,
+          "common_raters": 66
+        },
+        {
+          "book_id": 688,
+          "similarity": 0.5265585995210108,
+          "common_raters": 40
+        },
+        {
+          "book_id": 143,
+          "similarity": 0.5173161043845818,
+          "common_raters": 71
+        },
+        {
+          "book_id": 493,
+          "similarity": 0.4972269595916715,
+          "common_raters": 40
+        },
+        {
+          "book_id": 793,
+          "similarity": 0.48878046051641694,
+          "common_raters": 52
+        },
+        {
+          "book_id": 662,
+          "similarity": 0.4764141070402365,
+          "common_raters": 43
+        },
+        {
+          "book_id": 318,
+          "similarity": 0.4698554961702111,
+          "common_raters": 42
+        },
+        {
+          "book_id": 1158,
+          "similarity": 0.46590602747588206,
+          "common_raters": 42
+        }
+      ]
+    }
+  },
+  "5": {
+    "item_group": "popular",
+    "rating_count": 814,
+    "undiscounted_top10": [
+      {
+        "book_id": 1690,
+        "similarity": 0.8201112390571202,
+        "common_raters": 5
+      },
+      {
+        "book_id": 2950,
+        "similarity": 0.7906012182213786,
+        "common_raters": 9
+      },
+      {
+        "book_id": 5527,
+        "similarity": 0.6451860404760211,
+        "common_raters": 6
+      },
+      {
+        "book_id": 389,
+        "similarity": 0.5881362819098206,
+        "common_raters": 20
+      },
+      {
+        "book_id": 979,
+        "similarity": 0.5861978045034706,
+        "common_raters": 12
+      },
+      {
+        "book_id": 3963,
+        "similarity": 0.5855833969742176,
+        "common_raters": 7
+      },
+      {
+        "book_id": 1871,
+        "similarity": 0.557166293410318,
+        "common_raters": 13
+      },
+      {
+        "book_id": 1928,
+        "similarity": 0.5571617110574344,
+        "common_raters": 17
+      },
+      {
+        "book_id": 1642,
+        "similarity": 0.5537776253894027,
+        "common_raters": 25
+      },
+      {
+        "book_id": 1757,
+        "similarity": 0.5505870322612996,
+        "common_raters": 11
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 1690,
+          "similarity": 0.8201112390571202,
+          "common_raters": 5
+        },
+        {
+          "book_id": 2950,
+          "similarity": 0.7906012182213786,
+          "common_raters": 9
+        },
+        {
+          "book_id": 5527,
+          "similarity": 0.6451860404760211,
+          "common_raters": 6
+        },
+        {
+          "book_id": 389,
+          "similarity": 0.5881362819098206,
+          "common_raters": 20
+        },
+        {
+          "book_id": 979,
+          "similarity": 0.5861978045034706,
+          "common_raters": 12
+        },
+        {
+          "book_id": 3963,
+          "similarity": 0.5855833969742176,
+          "common_raters": 7
+        },
+        {
+          "book_id": 1871,
+          "similarity": 0.557166293410318,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1928,
+          "similarity": 0.5571617110574344,
+          "common_raters": 17
+        },
+        {
+          "book_id": 1642,
+          "similarity": 0.5537776253894027,
+          "common_raters": 25
+        },
+        {
+          "book_id": 1757,
+          "similarity": 0.5505870322612996,
+          "common_raters": 11
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 2950,
+          "similarity": 0.7115410963992408,
+          "common_raters": 9
+        },
+        {
+          "book_id": 389,
+          "similarity": 0.5881362819098206,
+          "common_raters": 20
+        },
+        {
+          "book_id": 979,
+          "similarity": 0.5861978045034706,
+          "common_raters": 12
+        },
+        {
+          "book_id": 1871,
+          "similarity": 0.557166293410318,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1928,
+          "similarity": 0.5571617110574344,
+          "common_raters": 17
+        },
+        {
+          "book_id": 1642,
+          "similarity": 0.5537776253894027,
+          "common_raters": 25
+        },
+        {
+          "book_id": 1757,
+          "similarity": 0.5505870322612996,
+          "common_raters": 11
+        },
+        {
+          "book_id": 2176,
+          "similarity": 0.5435649461205817,
+          "common_raters": 10
+        },
+        {
+          "book_id": 2079,
+          "similarity": 0.5090007767450375,
+          "common_raters": 17
+        },
+        {
+          "book_id": 873,
+          "similarity": 0.5083244322428764,
+          "common_raters": 12
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 389,
+          "similarity": 0.5881362819098206,
+          "common_raters": 20
+        },
+        {
+          "book_id": 1642,
+          "similarity": 0.5537776253894027,
+          "common_raters": 25
+        },
+        {
+          "book_id": 1928,
+          "similarity": 0.4735874543988192,
+          "common_raters": 17
+        },
+        {
+          "book_id": 2089,
+          "similarity": 0.46491727933326366,
+          "common_raters": 26
+        },
+        {
+          "book_id": 275,
+          "similarity": 0.4451625477309889,
+          "common_raters": 25
+        },
+        {
+          "book_id": 439,
+          "similarity": 0.4338378116024426,
+          "common_raters": 24
+        },
+        {
+          "book_id": 2079,
+          "similarity": 0.43265066023328186,
+          "common_raters": 17
+        },
+        {
+          "book_id": 637,
+          "similarity": 0.43006082921974864,
+          "common_raters": 36
+        },
+        {
+          "book_id": 8,
+          "similarity": 0.42676978180559644,
+          "common_raters": 326
+        },
+        {
+          "book_id": 731,
+          "similarity": 0.4255424705262147,
+          "common_raters": 38
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 8,
+          "similarity": 0.42676978180559644,
+          "common_raters": 326
+        },
+        {
+          "book_id": 731,
+          "similarity": 0.40426534699990396,
+          "common_raters": 38
+        },
+        {
+          "book_id": 637,
+          "similarity": 0.3870547462977738,
+          "common_raters": 36
+        },
+        {
+          "book_id": 899,
+          "similarity": 0.38203187419810686,
+          "common_raters": 49
+        },
+        {
+          "book_id": 682,
+          "similarity": 0.36277789907269664,
+          "common_raters": 38
+        },
+        {
+          "book_id": 1642,
+          "similarity": 0.34611101586837667,
+          "common_raters": 25
+        },
+        {
+          "book_id": 378,
+          "similarity": 0.331247362186642,
+          "common_raters": 57
+        },
+        {
+          "book_id": 479,
+          "similarity": 0.3176006719288299,
+          "common_raters": 47
+        },
+        {
+          "book_id": 249,
+          "similarity": 0.31329499872763494,
+          "common_raters": 67
+        },
+        {
+          "book_id": 366,
+          "similarity": 0.3025720402923029,
+          "common_raters": 33
+        }
+      ]
+    }
+  },
+  "7": {
+    "item_group": "popular",
+    "rating_count": 793,
+    "undiscounted_top10": [
+      {
+        "book_id": 2074,
+        "similarity": 0.9999999999999999,
+        "common_raters": 3
+      },
+      {
+        "book_id": 2820,
+        "similarity": 0.9999999999999999,
+        "common_raters": 7
+      },
+      {
+        "book_id": 1220,
+        "similarity": 0.9328760849938773,
+        "common_raters": 3
+      },
+      {
+        "book_id": 912,
+        "similarity": 0.8535494847875015,
+        "common_raters": 10
+      },
+      {
+        "book_id": 1690,
+        "similarity": 0.817437483340817,
+        "common_raters": 10
+      },
+      {
+        "book_id": 466,
+        "similarity": 0.7755411271462839,
+        "common_raters": 36
+      },
+      {
+        "book_id": 1226,
+        "similarity": 0.7617085169447982,
+        "common_raters": 7
+      },
+      {
+        "book_id": 1959,
+        "similarity": 0.75992989797819,
+        "common_raters": 9
+      },
+      {
+        "book_id": 1017,
+        "similarity": 0.7587128418409738,
+        "common_raters": 4
+      },
+      {
+        "book_id": 1074,
+        "similarity": 0.7232154172804365,
+        "common_raters": 19
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 2820,
+          "similarity": 0.9999999999999999,
+          "common_raters": 7
+        },
+        {
+          "book_id": 912,
+          "similarity": 0.8535494847875015,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1690,
+          "similarity": 0.817437483340817,
+          "common_raters": 10
+        },
+        {
+          "book_id": 466,
+          "similarity": 0.7755411271462839,
+          "common_raters": 36
+        },
+        {
+          "book_id": 1226,
+          "similarity": 0.7617085169447982,
+          "common_raters": 7
+        },
+        {
+          "book_id": 1959,
+          "similarity": 0.75992989797819,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1074,
+          "similarity": 0.7232154172804365,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1976,
+          "similarity": 0.7123716297567999,
+          "common_raters": 11
+        },
+        {
+          "book_id": 5089,
+          "similarity": 0.70528692396593,
+          "common_raters": 11
+        },
+        {
+          "book_id": 500,
+          "similarity": 0.6933099054907275,
+          "common_raters": 11
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 912,
+          "similarity": 0.8535494847875015,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1690,
+          "similarity": 0.817437483340817,
+          "common_raters": 10
+        },
+        {
+          "book_id": 466,
+          "similarity": 0.7755411271462839,
+          "common_raters": 36
+        },
+        {
+          "book_id": 1074,
+          "similarity": 0.7232154172804365,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1976,
+          "similarity": 0.7123716297567999,
+          "common_raters": 11
+        },
+        {
+          "book_id": 5089,
+          "similarity": 0.70528692396593,
+          "common_raters": 11
+        },
+        {
+          "book_id": 2820,
+          "similarity": 0.6999999999999998,
+          "common_raters": 7
+        },
+        {
+          "book_id": 500,
+          "similarity": 0.6933099054907275,
+          "common_raters": 11
+        },
+        {
+          "book_id": 723,
+          "similarity": 0.693129269955248,
+          "common_raters": 12
+        },
+        {
+          "book_id": 964,
+          "similarity": 0.68878839687805,
+          "common_raters": 54
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 466,
+          "similarity": 0.7755411271462839,
+          "common_raters": 36
+        },
+        {
+          "book_id": 964,
+          "similarity": 0.68878839687805,
+          "common_raters": 54
+        },
+        {
+          "book_id": 1074,
+          "similarity": 0.6870546464164147,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1108,
+          "similarity": 0.6858325949510052,
+          "common_raters": 33
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.6157256345255109,
+          "common_raters": 329
+        },
+        {
+          "book_id": 340,
+          "similarity": 0.6026916120212356,
+          "common_raters": 24
+        },
+        {
+          "book_id": 780,
+          "similarity": 0.5774321766080429,
+          "common_raters": 29
+        },
+        {
+          "book_id": 189,
+          "similarity": 0.5612807072593289,
+          "common_raters": 164
+        },
+        {
+          "book_id": 1342,
+          "similarity": 0.5498751652057766,
+          "common_raters": 24
+        },
+        {
+          "book_id": 726,
+          "similarity": 0.5491445590933715,
+          "common_raters": 23
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 466,
+          "similarity": 0.6979870144316555,
+          "common_raters": 36
+        },
+        {
+          "book_id": 964,
+          "similarity": 0.68878839687805,
+          "common_raters": 54
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.6157256345255109,
+          "common_raters": 329
+        },
+        {
+          "book_id": 1108,
+          "similarity": 0.5658118908345793,
+          "common_raters": 33
+        },
+        {
+          "book_id": 189,
+          "similarity": 0.5612807072593289,
+          "common_raters": 164
+        },
+        {
+          "book_id": 155,
+          "similarity": 0.49993204531459345,
+          "common_raters": 171
+        },
+        {
+          "book_id": 442,
+          "similarity": 0.4898686775761506,
+          "common_raters": 36
+        },
+        {
+          "book_id": 276,
+          "similarity": 0.4790966085846538,
+          "common_raters": 63
+        },
+        {
+          "book_id": 161,
+          "similarity": 0.44035490357587087,
+          "common_raters": 164
+        },
+        {
+          "book_id": 890,
+          "similarity": 0.43581859143918694,
+          "common_raters": 33
+        }
+      ]
+    }
+  },
+  "16": {
+    "item_group": "popular",
+    "rating_count": 793,
+    "undiscounted_top10": [
+      {
+        "book_id": 3264,
+        "similarity": 0.8044262721504065,
+        "common_raters": 9
+      },
+      {
+        "book_id": 98,
+        "similarity": 0.6896644839141274,
+        "common_raters": 251
+      },
+      {
+        "book_id": 1314,
+        "similarity": 0.6812901898680185,
+        "common_raters": 11
+      },
+      {
+        "book_id": 3818,
+        "similarity": 0.6640332456523501,
+        "common_raters": 7
+      },
+      {
+        "book_id": 1128,
+        "similarity": 0.6549955643898179,
+        "common_raters": 16
+      },
+      {
+        "book_id": 140,
+        "similarity": 0.6462329549015575,
+        "common_raters": 196
+      },
+      {
+        "book_id": 974,
+        "similarity": 0.6345149070906004,
+        "common_raters": 9
+      },
+      {
+        "book_id": 1682,
+        "similarity": 0.6099492741960112,
+        "common_raters": 10
+      },
+      {
+        "book_id": 1354,
+        "similarity": 0.5891474806889806,
+        "common_raters": 13
+      },
+      {
+        "book_id": 834,
+        "similarity": 0.5875273110295833,
+        "common_raters": 16
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 3264,
+          "similarity": 0.8044262721504065,
+          "common_raters": 9
+        },
+        {
+          "book_id": 98,
+          "similarity": 0.6896644839141274,
+          "common_raters": 251
+        },
+        {
+          "book_id": 1314,
+          "similarity": 0.6812901898680185,
+          "common_raters": 11
+        },
+        {
+          "book_id": 3818,
+          "similarity": 0.6640332456523501,
+          "common_raters": 7
+        },
+        {
+          "book_id": 1128,
+          "similarity": 0.6549955643898179,
+          "common_raters": 16
+        },
+        {
+          "book_id": 140,
+          "similarity": 0.6462329549015575,
+          "common_raters": 196
+        },
+        {
+          "book_id": 974,
+          "similarity": 0.6345149070906004,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1682,
+          "similarity": 0.6099492741960112,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1354,
+          "similarity": 0.5891474806889806,
+          "common_raters": 13
+        },
+        {
+          "book_id": 834,
+          "similarity": 0.5875273110295833,
+          "common_raters": 16
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 3264,
+          "similarity": 0.7239836449353659,
+          "common_raters": 9
+        },
+        {
+          "book_id": 98,
+          "similarity": 0.6896644839141274,
+          "common_raters": 251
+        },
+        {
+          "book_id": 1314,
+          "similarity": 0.6812901898680185,
+          "common_raters": 11
+        },
+        {
+          "book_id": 1128,
+          "similarity": 0.6549955643898179,
+          "common_raters": 16
+        },
+        {
+          "book_id": 140,
+          "similarity": 0.6462329549015575,
+          "common_raters": 196
+        },
+        {
+          "book_id": 1682,
+          "similarity": 0.6099492741960112,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1354,
+          "similarity": 0.5891474806889806,
+          "common_raters": 13
+        },
+        {
+          "book_id": 834,
+          "similarity": 0.5875273110295833,
+          "common_raters": 16
+        },
+        {
+          "book_id": 3585,
+          "similarity": 0.5874507975832426,
+          "common_raters": 15
+        },
+        {
+          "book_id": 974,
+          "similarity": 0.5710634163815405,
+          "common_raters": 9
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 98,
+          "similarity": 0.6896644839141274,
+          "common_raters": 251
+        },
+        {
+          "book_id": 140,
+          "similarity": 0.6462329549015575,
+          "common_raters": 196
+        },
+        {
+          "book_id": 882,
+          "similarity": 0.5479800411726656,
+          "common_raters": 35
+        },
+        {
+          "book_id": 1961,
+          "similarity": 0.5371491834590049,
+          "common_raters": 22
+        },
+        {
+          "book_id": 1128,
+          "similarity": 0.5239964515118544,
+          "common_raters": 16
+        },
+        {
+          "book_id": 855,
+          "similarity": 0.49316638953956593,
+          "common_raters": 23
+        },
+        {
+          "book_id": 215,
+          "similarity": 0.4831075657854789,
+          "common_raters": 46
+        },
+        {
+          "book_id": 834,
+          "similarity": 0.4700218488236667,
+          "common_raters": 16
+        },
+        {
+          "book_id": 340,
+          "similarity": 0.46974921385600815,
+          "common_raters": 27
+        },
+        {
+          "book_id": 2199,
+          "similarity": 0.46708790979889525,
+          "common_raters": 20
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 98,
+          "similarity": 0.6896644839141274,
+          "common_raters": 251
+        },
+        {
+          "book_id": 140,
+          "similarity": 0.6462329549015575,
+          "common_raters": 196
+        },
+        {
+          "book_id": 215,
+          "similarity": 0.4831075657854789,
+          "common_raters": 46
+        },
+        {
+          "book_id": 882,
+          "similarity": 0.47948253602608243,
+          "common_raters": 35
+        },
+        {
+          "book_id": 654,
+          "similarity": 0.4015491234077153,
+          "common_raters": 39
+        },
+        {
+          "book_id": 642,
+          "similarity": 0.38611441110399425,
+          "common_raters": 48
+        },
+        {
+          "book_id": 1136,
+          "similarity": 0.327225836512038,
+          "common_raters": 35
+        },
+        {
+          "book_id": 1011,
+          "similarity": 0.3257787222963655,
+          "common_raters": 58
+        },
+        {
+          "book_id": 762,
+          "similarity": 0.3257332607640867,
+          "common_raters": 35
+        },
+        {
+          "book_id": 1434,
+          "similarity": 0.32407701536163225,
+          "common_raters": 32
+        }
+      ]
+    }
+  },
+  "37": {
+    "item_group": "popular",
+    "rating_count": 793,
+    "undiscounted_top10": [
+      {
+        "book_id": 719,
+        "similarity": 1.0000000000000002,
+        "common_raters": 4
+      },
+      {
+        "book_id": 1911,
+        "similarity": 0.8103410022954723,
+        "common_raters": 4
+      },
+      {
+        "book_id": 3240,
+        "similarity": 0.7870056953964009,
+        "common_raters": 10
+      },
+      {
+        "book_id": 1164,
+        "similarity": 0.7275746086648762,
+        "common_raters": 14
+      },
+      {
+        "book_id": 219,
+        "similarity": 0.6937070395458691,
+        "common_raters": 171
+      },
+      {
+        "book_id": 2903,
+        "similarity": 0.6924982677679846,
+        "common_raters": 12
+      },
+      {
+        "book_id": 2176,
+        "similarity": 0.668281414116925,
+        "common_raters": 10
+      },
+      {
+        "book_id": 1956,
+        "similarity": 0.6647419798283002,
+        "common_raters": 19
+      },
+      {
+        "book_id": 1656,
+        "similarity": 0.6507230942941201,
+        "common_raters": 7
+      },
+      {
+        "book_id": 726,
+        "similarity": 0.6288328264305368,
+        "common_raters": 19
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 719,
+          "similarity": 0.8000000000000003,
+          "common_raters": 4
+        },
+        {
+          "book_id": 3240,
+          "similarity": 0.7870056953964009,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1164,
+          "similarity": 0.7275746086648762,
+          "common_raters": 14
+        },
+        {
+          "book_id": 219,
+          "similarity": 0.6937070395458691,
+          "common_raters": 171
+        },
+        {
+          "book_id": 2903,
+          "similarity": 0.6924982677679846,
+          "common_raters": 12
+        },
+        {
+          "book_id": 2176,
+          "similarity": 0.668281414116925,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1956,
+          "similarity": 0.6647419798283002,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1656,
+          "similarity": 0.6507230942941201,
+          "common_raters": 7
+        },
+        {
+          "book_id": 1911,
+          "similarity": 0.6482728018363779,
+          "common_raters": 4
+        },
+        {
+          "book_id": 726,
+          "similarity": 0.6288328264305368,
+          "common_raters": 19
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 3240,
+          "similarity": 0.7870056953964009,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1164,
+          "similarity": 0.7275746086648762,
+          "common_raters": 14
+        },
+        {
+          "book_id": 219,
+          "similarity": 0.6937070395458691,
+          "common_raters": 171
+        },
+        {
+          "book_id": 2903,
+          "similarity": 0.6924982677679846,
+          "common_raters": 12
+        },
+        {
+          "book_id": 2176,
+          "similarity": 0.668281414116925,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1956,
+          "similarity": 0.6647419798283002,
+          "common_raters": 19
+        },
+        {
+          "book_id": 726,
+          "similarity": 0.6288328264305368,
+          "common_raters": 19
+        },
+        {
+          "book_id": 2927,
+          "similarity": 0.6238289812089087,
+          "common_raters": 16
+        },
+        {
+          "book_id": 2209,
+          "similarity": 0.6041501305940019,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1887,
+          "similarity": 0.5996529780846922,
+          "common_raters": 19
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 219,
+          "similarity": 0.6937070395458691,
+          "common_raters": 171
+        },
+        {
+          "book_id": 1956,
+          "similarity": 0.6315048808368852,
+          "common_raters": 19
+        },
+        {
+          "book_id": 958,
+          "similarity": 0.5988131160375724,
+          "common_raters": 39
+        },
+        {
+          "book_id": 726,
+          "similarity": 0.59739118510901,
+          "common_raters": 19
+        },
+        {
+          "book_id": 513,
+          "similarity": 0.5906411055555889,
+          "common_raters": 34
+        },
+        {
+          "book_id": 1650,
+          "similarity": 0.5769914787568389,
+          "common_raters": 22
+        },
+        {
+          "book_id": 2209,
+          "similarity": 0.5739426240643017,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1887,
+          "similarity": 0.5696703291804576,
+          "common_raters": 19
+        },
+        {
+          "book_id": 292,
+          "similarity": 0.5659289357831291,
+          "common_raters": 144
+        },
+        {
+          "book_id": 757,
+          "similarity": 0.5362072189794042,
+          "common_raters": 49
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 219,
+          "similarity": 0.6937070395458691,
+          "common_raters": 171
+        },
+        {
+          "book_id": 958,
+          "similarity": 0.583842788136633,
+          "common_raters": 39
+        },
+        {
+          "book_id": 292,
+          "similarity": 0.5659289357831291,
+          "common_raters": 144
+        },
+        {
+          "book_id": 757,
+          "similarity": 0.5362072189794042,
+          "common_raters": 49
+        },
+        {
+          "book_id": 513,
+          "similarity": 0.5020449397222505,
+          "common_raters": 34
+        },
+        {
+          "book_id": 602,
+          "similarity": 0.4914999327146227,
+          "common_raters": 88
+        },
+        {
+          "book_id": 362,
+          "similarity": 0.45797529693145134,
+          "common_raters": 63
+        },
+        {
+          "book_id": 493,
+          "similarity": 0.45611164962350653,
+          "common_raters": 35
+        },
+        {
+          "book_id": 641,
+          "similarity": 0.4379333580032154,
+          "common_raters": 77
+        },
+        {
+          "book_id": 144,
+          "similarity": 0.4207859629330654,
+          "common_raters": 41
+        }
+      ]
+    }
+  },
+  "28": {
+    "item_group": "popular",
+    "rating_count": 790,
+    "undiscounted_top10": [
+      {
+        "book_id": 2204,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 435,
+        "similarity": 0.8888415195935674,
+        "common_raters": 5
+      },
+      {
+        "book_id": 1086,
+        "similarity": 0.8437263077455389,
+        "common_raters": 7
+      },
+      {
+        "book_id": 2798,
+        "similarity": 0.8100242634115604,
+        "common_raters": 8
+      },
+      {
+        "book_id": 1233,
+        "similarity": 0.692523160078154,
+        "common_raters": 13
+      },
+      {
+        "book_id": 1379,
+        "similarity": 0.6878643277026169,
+        "common_raters": 4
+      },
+      {
+        "book_id": 419,
+        "similarity": 0.6812780810540239,
+        "common_raters": 12
+      },
+      {
+        "book_id": 1533,
+        "similarity": 0.6551340169527757,
+        "common_raters": 18
+      },
+      {
+        "book_id": 1449,
+        "similarity": 0.6541930018083908,
+        "common_raters": 11
+      },
+      {
+        "book_id": 384,
+        "similarity": 0.6522498225864932,
+        "common_raters": 7
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 435,
+          "similarity": 0.8888415195935674,
+          "common_raters": 5
+        },
+        {
+          "book_id": 1086,
+          "similarity": 0.8437263077455389,
+          "common_raters": 7
+        },
+        {
+          "book_id": 2798,
+          "similarity": 0.8100242634115604,
+          "common_raters": 8
+        },
+        {
+          "book_id": 1233,
+          "similarity": 0.692523160078154,
+          "common_raters": 13
+        },
+        {
+          "book_id": 419,
+          "similarity": 0.6812780810540239,
+          "common_raters": 12
+        },
+        {
+          "book_id": 1533,
+          "similarity": 0.6551340169527757,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1449,
+          "similarity": 0.6541930018083908,
+          "common_raters": 11
+        },
+        {
+          "book_id": 384,
+          "similarity": 0.6522498225864932,
+          "common_raters": 7
+        },
+        {
+          "book_id": 1012,
+          "similarity": 0.6483420208337956,
+          "common_raters": 8
+        },
+        {
+          "book_id": 1845,
+          "similarity": 0.6335932006676949,
+          "common_raters": 20
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 1233,
+          "similarity": 0.692523160078154,
+          "common_raters": 13
+        },
+        {
+          "book_id": 419,
+          "similarity": 0.6812780810540239,
+          "common_raters": 12
+        },
+        {
+          "book_id": 1533,
+          "similarity": 0.6551340169527757,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1449,
+          "similarity": 0.6541930018083908,
+          "common_raters": 11
+        },
+        {
+          "book_id": 2798,
+          "similarity": 0.6480194107292484,
+          "common_raters": 8
+        },
+        {
+          "book_id": 1845,
+          "similarity": 0.6335932006676949,
+          "common_raters": 20
+        },
+        {
+          "book_id": 647,
+          "similarity": 0.6310070300880988,
+          "common_raters": 12
+        },
+        {
+          "book_id": 2297,
+          "similarity": 0.6035825305839717,
+          "common_raters": 10
+        },
+        {
+          "book_id": 382,
+          "similarity": 0.5971450086432253,
+          "common_raters": 12
+        },
+        {
+          "book_id": 1086,
+          "similarity": 0.5906084154218773,
+          "common_raters": 7
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 1845,
+          "similarity": 0.6335932006676949,
+          "common_raters": 20
+        },
+        {
+          "book_id": 1533,
+          "similarity": 0.5896206152574982,
+          "common_raters": 18
+        },
+        {
+          "book_id": 342,
+          "similarity": 0.5546694498569467,
+          "common_raters": 33
+        },
+        {
+          "book_id": 605,
+          "similarity": 0.5514097598551072,
+          "common_raters": 21
+        },
+        {
+          "book_id": 1030,
+          "similarity": 0.5433184392838976,
+          "common_raters": 22
+        },
+        {
+          "book_id": 164,
+          "similarity": 0.525234300193409,
+          "common_raters": 20
+        },
+        {
+          "book_id": 1878,
+          "similarity": 0.5025901981172,
+          "common_raters": 26
+        },
+        {
+          "book_id": 1549,
+          "similarity": 0.4900289300967788,
+          "common_raters": 17
+        },
+        {
+          "book_id": 1048,
+          "similarity": 0.4809728103474392,
+          "common_raters": 31
+        },
+        {
+          "book_id": 1936,
+          "similarity": 0.4687610824423943,
+          "common_raters": 20
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 1526,
+          "similarity": 0.46252988928164857,
+          "common_raters": 43
+        },
+        {
+          "book_id": 342,
+          "similarity": 0.45760229613198095,
+          "common_raters": 33
+        },
+        {
+          "book_id": 547,
+          "similarity": 0.4390563264591032,
+          "common_raters": 64
+        },
+        {
+          "book_id": 1048,
+          "similarity": 0.3727539280192654,
+          "common_raters": 31
+        },
+        {
+          "book_id": 14,
+          "similarity": 0.3721368731526149,
+          "common_raters": 301
+        },
+        {
+          "book_id": 611,
+          "similarity": 0.36906879950730387,
+          "common_raters": 34
+        },
+        {
+          "book_id": 1003,
+          "similarity": 0.3597945130049543,
+          "common_raters": 34
+        },
+        {
+          "book_id": 1566,
+          "similarity": 0.3378135764393484,
+          "common_raters": 36
+        },
+        {
+          "book_id": 1878,
+          "similarity": 0.32668362877618,
+          "common_raters": 26
+        },
+        {
+          "book_id": 1178,
+          "similarity": 0.3179835179699422,
+          "common_raters": 35
+        }
+      ]
+    }
+  },
+  "13": {
+    "item_group": "popular",
+    "rating_count": 762,
+    "undiscounted_top10": [
+      {
+        "book_id": 3787,
+        "similarity": 0.8209476390494209,
+        "common_raters": 4
+      },
+      {
+        "book_id": 1678,
+        "similarity": 0.7385879628657536,
+        "common_raters": 9
+      },
+      {
+        "book_id": 592,
+        "similarity": 0.7307995131222021,
+        "common_raters": 29
+      },
+      {
+        "book_id": 1587,
+        "similarity": 0.6844583267601739,
+        "common_raters": 5
+      },
+      {
+        "book_id": 683,
+        "similarity": 0.6776065172646317,
+        "common_raters": 7
+      },
+      {
+        "book_id": 1573,
+        "similarity": 0.639998431551967,
+        "common_raters": 11
+      },
+      {
+        "book_id": 2519,
+        "similarity": 0.6274078891862908,
+        "common_raters": 6
+      },
+      {
+        "book_id": 1398,
+        "similarity": 0.6182660357938812,
+        "common_raters": 5
+      },
+      {
+        "book_id": 1892,
+        "similarity": 0.608446012478505,
+        "common_raters": 12
+      },
+      {
+        "book_id": 1606,
+        "similarity": 0.6004474015658383,
+        "common_raters": 11
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 1678,
+          "similarity": 0.7385879628657536,
+          "common_raters": 9
+        },
+        {
+          "book_id": 592,
+          "similarity": 0.7307995131222021,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1587,
+          "similarity": 0.6844583267601739,
+          "common_raters": 5
+        },
+        {
+          "book_id": 683,
+          "similarity": 0.6776065172646317,
+          "common_raters": 7
+        },
+        {
+          "book_id": 3787,
+          "similarity": 0.6567581112395368,
+          "common_raters": 4
+        },
+        {
+          "book_id": 1573,
+          "similarity": 0.639998431551967,
+          "common_raters": 11
+        },
+        {
+          "book_id": 2519,
+          "similarity": 0.6274078891862908,
+          "common_raters": 6
+        },
+        {
+          "book_id": 1398,
+          "similarity": 0.6182660357938812,
+          "common_raters": 5
+        },
+        {
+          "book_id": 1892,
+          "similarity": 0.608446012478505,
+          "common_raters": 12
+        },
+        {
+          "book_id": 1606,
+          "similarity": 0.6004474015658383,
+          "common_raters": 11
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 592,
+          "similarity": 0.7307995131222021,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1678,
+          "similarity": 0.6647291665791782,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1573,
+          "similarity": 0.639998431551967,
+          "common_raters": 11
+        },
+        {
+          "book_id": 1892,
+          "similarity": 0.608446012478505,
+          "common_raters": 12
+        },
+        {
+          "book_id": 1606,
+          "similarity": 0.6004474015658383,
+          "common_raters": 11
+        },
+        {
+          "book_id": 856,
+          "similarity": 0.6001578335425977,
+          "common_raters": 10
+        },
+        {
+          "book_id": 952,
+          "similarity": 0.5945499244242659,
+          "common_raters": 11
+        },
+        {
+          "book_id": 1031,
+          "similarity": 0.5922497178868196,
+          "common_raters": 17
+        },
+        {
+          "book_id": 1099,
+          "similarity": 0.5812249643638198,
+          "common_raters": 21
+        },
+        {
+          "book_id": 1102,
+          "similarity": 0.5757525665155135,
+          "common_raters": 13
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 592,
+          "similarity": 0.7307995131222021,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1099,
+          "similarity": 0.5812249643638198,
+          "common_raters": 21
+        },
+        {
+          "book_id": 895,
+          "similarity": 0.5626954075322623,
+          "common_raters": 20
+        },
+        {
+          "book_id": 975,
+          "similarity": 0.5565785606863308,
+          "common_raters": 26
+        },
+        {
+          "book_id": 989,
+          "similarity": 0.5065728933428004,
+          "common_raters": 21
+        },
+        {
+          "book_id": 1031,
+          "similarity": 0.5034122602037966,
+          "common_raters": 17
+        },
+        {
+          "book_id": 779,
+          "similarity": 0.49877375992757383,
+          "common_raters": 38
+        },
+        {
+          "book_id": 766,
+          "similarity": 0.483443286851542,
+          "common_raters": 22
+        },
+        {
+          "book_id": 846,
+          "similarity": 0.47778528389139646,
+          "common_raters": 34
+        },
+        {
+          "book_id": 1717,
+          "similarity": 0.47697836359471574,
+          "common_raters": 23
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 592,
+          "similarity": 0.5298296470135966,
+          "common_raters": 29
+        },
+        {
+          "book_id": 779,
+          "similarity": 0.4738350719311951,
+          "common_raters": 38
+        },
+        {
+          "book_id": 14,
+          "similarity": 0.4612365737414537,
+          "common_raters": 322
+        },
+        {
+          "book_id": 312,
+          "similarity": 0.4593280239555915,
+          "common_raters": 49
+        },
+        {
+          "book_id": 201,
+          "similarity": 0.42211773769395944,
+          "common_raters": 50
+        },
+        {
+          "book_id": 222,
+          "similarity": 0.40753250671982844,
+          "common_raters": 72
+        },
+        {
+          "book_id": 846,
+          "similarity": 0.406117491307687,
+          "common_raters": 34
+        },
+        {
+          "book_id": 135,
+          "similarity": 0.37480339095073417,
+          "common_raters": 87
+        },
+        {
+          "book_id": 439,
+          "similarity": 0.3654098776057898,
+          "common_raters": 32
+        },
+        {
+          "book_id": 975,
+          "similarity": 0.36177606444611504,
+          "common_raters": 26
+        }
+      ]
+    }
+  },
+  "8": {
+    "item_group": "popular",
+    "rating_count": 754,
+    "undiscounted_top10": [
+      {
+        "book_id": 2004,
+        "similarity": 0.9999999999999998,
+        "common_raters": 3
+      },
+      {
+        "book_id": 1361,
+        "similarity": 0.878525606188812,
+        "common_raters": 10
+      },
+      {
+        "book_id": 1334,
+        "similarity": 0.8656435402294868,
+        "common_raters": 15
+      },
+      {
+        "book_id": 1087,
+        "similarity": 0.8124608718632313,
+        "common_raters": 10
+      },
+      {
+        "book_id": 813,
+        "similarity": 0.7786675996399508,
+        "common_raters": 9
+      },
+      {
+        "book_id": 1086,
+        "similarity": 0.753674630112159,
+        "common_raters": 8
+      },
+      {
+        "book_id": 1242,
+        "similarity": 0.7529730338998141,
+        "common_raters": 7
+      },
+      {
+        "book_id": 2297,
+        "similarity": 0.6998970968182145,
+        "common_raters": 10
+      },
+      {
+        "book_id": 2798,
+        "similarity": 0.6304502919542607,
+        "common_raters": 9
+      },
+      {
+        "book_id": 1191,
+        "similarity": 0.5911139721744747,
+        "common_raters": 14
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 1361,
+          "similarity": 0.878525606188812,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1334,
+          "similarity": 0.8656435402294868,
+          "common_raters": 15
+        },
+        {
+          "book_id": 1087,
+          "similarity": 0.8124608718632313,
+          "common_raters": 10
+        },
+        {
+          "book_id": 813,
+          "similarity": 0.7786675996399508,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1086,
+          "similarity": 0.753674630112159,
+          "common_raters": 8
+        },
+        {
+          "book_id": 1242,
+          "similarity": 0.7529730338998141,
+          "common_raters": 7
+        },
+        {
+          "book_id": 2297,
+          "similarity": 0.6998970968182145,
+          "common_raters": 10
+        },
+        {
+          "book_id": 2798,
+          "similarity": 0.6304502919542607,
+          "common_raters": 9
+        },
+        {
+          "book_id": 2004,
+          "similarity": 0.5999999999999999,
+          "common_raters": 3
+        },
+        {
+          "book_id": 1191,
+          "similarity": 0.5911139721744747,
+          "common_raters": 14
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 1361,
+          "similarity": 0.878525606188812,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1334,
+          "similarity": 0.8656435402294868,
+          "common_raters": 15
+        },
+        {
+          "book_id": 1087,
+          "similarity": 0.8124608718632313,
+          "common_raters": 10
+        },
+        {
+          "book_id": 813,
+          "similarity": 0.7008008396759557,
+          "common_raters": 9
+        },
+        {
+          "book_id": 2297,
+          "similarity": 0.6998970968182145,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1086,
+          "similarity": 0.6029397040897272,
+          "common_raters": 8
+        },
+        {
+          "book_id": 1191,
+          "similarity": 0.5911139721744747,
+          "common_raters": 14
+        },
+        {
+          "book_id": 822,
+          "similarity": 0.5903418257930816,
+          "common_raters": 10
+        },
+        {
+          "book_id": 800,
+          "similarity": 0.5852054198189316,
+          "common_raters": 10
+        },
+        {
+          "book_id": 486,
+          "similarity": 0.582088057103585,
+          "common_raters": 19
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 1334,
+          "similarity": 0.649232655172115,
+          "common_raters": 15
+        },
+        {
+          "book_id": 1019,
+          "similarity": 0.5645948302975703,
+          "common_raters": 23
+        },
+        {
+          "book_id": 486,
+          "similarity": 0.5529836542484058,
+          "common_raters": 19
+        },
+        {
+          "book_id": 518,
+          "similarity": 0.5442518538219313,
+          "common_raters": 53
+        },
+        {
+          "book_id": 1520,
+          "similarity": 0.5402132881725497,
+          "common_raters": 22
+        },
+        {
+          "book_id": 1970,
+          "similarity": 0.48023245266543324,
+          "common_raters": 26
+        },
+        {
+          "book_id": 709,
+          "similarity": 0.4593122205381262,
+          "common_raters": 34
+        },
+        {
+          "book_id": 1570,
+          "similarity": 0.4565691382079611,
+          "common_raters": 16
+        },
+        {
+          "book_id": 804,
+          "similarity": 0.4547770112243226,
+          "common_raters": 33
+        },
+        {
+          "book_id": 637,
+          "similarity": 0.4448702975407336,
+          "common_raters": 37
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 518,
+          "similarity": 0.5442518538219313,
+          "common_raters": 53
+        },
+        {
+          "book_id": 5,
+          "similarity": 0.42676978180559644,
+          "common_raters": 326
+        },
+        {
+          "book_id": 637,
+          "similarity": 0.4115050252251786,
+          "common_raters": 37
+        },
+        {
+          "book_id": 483,
+          "similarity": 0.3953593056400171,
+          "common_raters": 76
+        },
+        {
+          "book_id": 709,
+          "similarity": 0.3904153874574073,
+          "common_raters": 34
+        },
+        {
+          "book_id": 560,
+          "similarity": 0.38912831320050495,
+          "common_raters": 52
+        },
+        {
+          "book_id": 804,
+          "similarity": 0.37519103426006617,
+          "common_raters": 33
+        },
+        {
+          "book_id": 595,
+          "similarity": 0.3737018817662524,
+          "common_raters": 64
+        },
+        {
+          "book_id": 223,
+          "similarity": 0.3535782568897737,
+          "common_raters": 47
+        },
+        {
+          "book_id": 346,
+          "similarity": 0.3442127650559234,
+          "common_raters": 72
+        }
+      ]
+    }
+  },
+  "1259": {
+    "item_group": "infrequent",
+    "rating_count": 40,
+    "undiscounted_top10": [
+      {
+        "book_id": 936,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 809,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 731,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 766,
+        "similarity": 1.0000000000000002,
+        "common_raters": 5
+      },
+      {
+        "book_id": 960,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 587,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 461,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 2380,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 2128,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2103,
+        "similarity": 1.0,
+        "common_raters": 1
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 766,
+          "similarity": 1.0000000000000002,
+          "common_raters": 5
+        },
+        {
+          "book_id": 296,
+          "similarity": 0.8979781409617192,
+          "common_raters": 5
+        },
+        {
+          "book_id": 1368,
+          "similarity": 0.8771705918594795,
+          "common_raters": 5
+        },
+        {
+          "book_id": 102,
+          "similarity": 0.8693912295893185,
+          "common_raters": 5
+        },
+        {
+          "book_id": 1591,
+          "similarity": 0.8564030599812436,
+          "common_raters": 5
+        },
+        {
+          "book_id": 530,
+          "similarity": 0.8493153893761274,
+          "common_raters": 5
+        },
+        {
+          "book_id": 2209,
+          "similarity": 0.8473822145223189,
+          "common_raters": 5
+        },
+        {
+          "book_id": 422,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 1350,
+          "similarity": 0.7937985300515757,
+          "common_raters": 27
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.7868592746690158,
+          "common_raters": 15
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 1350,
+          "similarity": 0.7937985300515757,
+          "common_raters": 27
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.7868592746690158,
+          "common_raters": 15
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.7559862361614732,
+          "common_raters": 14
+        },
+        {
+          "book_id": 747,
+          "similarity": 0.7370754027320903,
+          "common_raters": 22
+        },
+        {
+          "book_id": 161,
+          "similarity": 0.7292240057773044,
+          "common_raters": 14
+        },
+        {
+          "book_id": 18,
+          "similarity": 0.6488626812248842,
+          "common_raters": 15
+        },
+        {
+          "book_id": 24,
+          "similarity": 0.5989811540341249,
+          "common_raters": 14
+        },
+        {
+          "book_id": 155,
+          "similarity": 0.5942464906282208,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1,
+          "similarity": 0.5745365408908757,
+          "common_raters": 11
+        },
+        {
+          "book_id": 2,
+          "similarity": 0.5600177442460325,
+          "common_raters": 18
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 1350,
+          "similarity": 0.7937985300515757,
+          "common_raters": 27
+        },
+        {
+          "book_id": 747,
+          "similarity": 0.7370754027320903,
+          "common_raters": 22
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.5901444560017619,
+          "common_raters": 15
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.5291903653130312,
+          "common_raters": 14
+        },
+        {
+          "book_id": 161,
+          "similarity": 0.5104568040441131,
+          "common_raters": 14
+        },
+        {
+          "book_id": 2,
+          "similarity": 0.5040159698214293,
+          "common_raters": 18
+        },
+        {
+          "book_id": 18,
+          "similarity": 0.48664701091866314,
+          "common_raters": 15
+        },
+        {
+          "book_id": 24,
+          "similarity": 0.4192868078238874,
+          "common_raters": 14
+        },
+        {
+          "book_id": 155,
+          "similarity": 0.3862602189083435,
+          "common_raters": 13
+        },
+        {
+          "book_id": 25,
+          "similarity": 0.3186729476000142,
+          "common_raters": 18
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 1350,
+          "similarity": 0.5358140077848137,
+          "common_raters": 27
+        },
+        {
+          "book_id": 747,
+          "similarity": 0.4053914715026497,
+          "common_raters": 22
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.29507222800088095,
+          "common_raters": 15
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.2645951826565156,
+          "common_raters": 14
+        },
+        {
+          "book_id": 161,
+          "similarity": 0.25522840202205654,
+          "common_raters": 14
+        },
+        {
+          "book_id": 2,
+          "similarity": 0.25200798491071463,
+          "common_raters": 18
+        },
+        {
+          "book_id": 18,
+          "similarity": 0.24332350545933157,
+          "common_raters": 15
+        },
+        {
+          "book_id": 24,
+          "similarity": 0.2096434039119437,
+          "common_raters": 14
+        },
+        {
+          "book_id": 155,
+          "similarity": 0.19313010945417175,
+          "common_raters": 13
+        },
+        {
+          "book_id": 25,
+          "similarity": 0.1593364738000071,
+          "common_raters": 18
+        }
+      ]
+    }
+  },
+  "2470": {
+    "item_group": "infrequent",
+    "rating_count": 40,
+    "undiscounted_top10": [
+      {
+        "book_id": 36,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 1878,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1646,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1262,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 828,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 770,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 342,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 2594,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 2041,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 3892,
+        "similarity": 1.0,
+        "common_raters": 1
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 1042,
+          "similarity": 0.8807618092440529,
+          "common_raters": 8
+        },
+        {
+          "book_id": 10,
+          "similarity": 0.8606809210554754,
+          "common_raters": 5
+        },
+        {
+          "book_id": 542,
+          "similarity": 0.8041710138792926,
+          "common_raters": 7
+        },
+        {
+          "book_id": 92,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 960,
+          "similarity": 0.7999999999999998,
+          "common_raters": 4
+        },
+        {
+          "book_id": 1074,
+          "similarity": 0.7735286874892054,
+          "common_raters": 5
+        },
+        {
+          "book_id": 599,
+          "similarity": 0.7454452167752851,
+          "common_raters": 8
+        },
+        {
+          "book_id": 561,
+          "similarity": 0.7357766111582651,
+          "common_raters": 4
+        },
+        {
+          "book_id": 514,
+          "similarity": 0.7341487225597984,
+          "common_raters": 6
+        },
+        {
+          "book_id": 1374,
+          "similarity": 0.7074250594655656,
+          "common_raters": 5
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 1042,
+          "similarity": 0.7046094473952423,
+          "common_raters": 8
+        },
+        {
+          "book_id": 1342,
+          "similarity": 0.6154400853297674,
+          "common_raters": 24
+        },
+        {
+          "book_id": 599,
+          "similarity": 0.5963561734202281,
+          "common_raters": 8
+        },
+        {
+          "book_id": 2043,
+          "similarity": 0.5654208000972536,
+          "common_raters": 18
+        },
+        {
+          "book_id": 542,
+          "similarity": 0.5629197097155048,
+          "common_raters": 7
+        },
+        {
+          "book_id": 18,
+          "similarity": 0.5380161292642933,
+          "common_raters": 11
+        },
+        {
+          "book_id": 161,
+          "similarity": 0.5339500284318798,
+          "common_raters": 8
+        },
+        {
+          "book_id": 135,
+          "similarity": 0.5287039023588703,
+          "common_raters": 9
+        },
+        {
+          "book_id": 89,
+          "similarity": 0.5282386247351203,
+          "common_raters": 11
+        },
+        {
+          "book_id": 7,
+          "similarity": 0.5254729181908101,
+          "common_raters": 16
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 1342,
+          "similarity": 0.6154400853297674,
+          "common_raters": 24
+        },
+        {
+          "book_id": 2043,
+          "similarity": 0.5088787200875282,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1924,
+          "similarity": 0.4933067239834551,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1337,
+          "similarity": 0.4661031943562206,
+          "common_raters": 21
+        },
+        {
+          "book_id": 7,
+          "similarity": 0.4203783345526481,
+          "common_raters": 16
+        },
+        {
+          "book_id": 1722,
+          "similarity": 0.390687596104547,
+          "common_raters": 19
+        },
+        {
+          "book_id": 2501,
+          "similarity": 0.3734306248539139,
+          "common_raters": 15
+        },
+        {
+          "book_id": 755,
+          "similarity": 0.36023830628169295,
+          "common_raters": 18
+        },
+        {
+          "book_id": 894,
+          "similarity": 0.3572822530957527,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1042,
+          "similarity": 0.35230472369762117,
+          "common_raters": 8
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 1342,
+          "similarity": 0.3692640511978604,
+          "common_raters": 24
+        },
+        {
+          "book_id": 2043,
+          "similarity": 0.2544393600437641,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1924,
+          "similarity": 0.24665336199172755,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1337,
+          "similarity": 0.24470417703701583,
+          "common_raters": 21
+        },
+        {
+          "book_id": 7,
+          "similarity": 0.21018916727632406,
+          "common_raters": 16
+        },
+        {
+          "book_id": 1722,
+          "similarity": 0.1953437980522735,
+          "common_raters": 19
+        },
+        {
+          "book_id": 2501,
+          "similarity": 0.18671531242695694,
+          "common_raters": 15
+        },
+        {
+          "book_id": 755,
+          "similarity": 0.18011915314084648,
+          "common_raters": 18
+        },
+        {
+          "book_id": 894,
+          "similarity": 0.17864112654787634,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1042,
+          "similarity": 0.17615236184881058,
+          "common_raters": 8
+        }
+      ]
+    }
+  },
+  "2960": {
+    "item_group": "infrequent",
+    "rating_count": 40,
+    "undiscounted_top10": [
+      {
+        "book_id": 68,
+        "similarity": 1.0000000000000002,
+        "common_raters": 5
+      },
+      {
+        "book_id": 1642,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1707,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1431,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1217,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 284,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 809,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 413,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 738,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 590,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 68,
+          "similarity": 1.0000000000000002,
+          "common_raters": 5
+        },
+        {
+          "book_id": 84,
+          "similarity": 1.0,
+          "common_raters": 6
+        },
+        {
+          "book_id": 196,
+          "similarity": 0.9112649133515497,
+          "common_raters": 5
+        },
+        {
+          "book_id": 409,
+          "similarity": 0.8679806490800972,
+          "common_raters": 6
+        },
+        {
+          "book_id": 63,
+          "similarity": 0.8427195943195438,
+          "common_raters": 6
+        },
+        {
+          "book_id": 515,
+          "similarity": 0.8406836352091009,
+          "common_raters": 6
+        },
+        {
+          "book_id": 43,
+          "similarity": 0.816825033264094,
+          "common_raters": 6
+        },
+        {
+          "book_id": 715,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 1545,
+          "similarity": 0.7999706299559246,
+          "common_raters": 5
+        },
+        {
+          "book_id": 298,
+          "similarity": 0.7966039923827417,
+          "common_raters": 5
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 85,
+          "similarity": 0.6982561481298701,
+          "common_raters": 10
+        },
+        {
+          "book_id": 84,
+          "similarity": 0.6,
+          "common_raters": 6
+        },
+        {
+          "book_id": 136,
+          "similarity": 0.5409493595114062,
+          "common_raters": 8
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.5346578772207331,
+          "common_raters": 10
+        },
+        {
+          "book_id": 409,
+          "similarity": 0.5207883894480583,
+          "common_raters": 6
+        },
+        {
+          "book_id": 63,
+          "similarity": 0.5056317565917262,
+          "common_raters": 6
+        },
+        {
+          "book_id": 515,
+          "similarity": 0.5044101811254605,
+          "common_raters": 6
+        },
+        {
+          "book_id": 68,
+          "similarity": 0.5000000000000001,
+          "common_raters": 5
+        },
+        {
+          "book_id": 32,
+          "similarity": 0.49082448948502,
+          "common_raters": 10
+        },
+        {
+          "book_id": 43,
+          "similarity": 0.49009501995845633,
+          "common_raters": 6
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 85,
+          "similarity": 0.34912807406493507,
+          "common_raters": 10
+        },
+        {
+          "book_id": 84,
+          "similarity": 0.3,
+          "common_raters": 6
+        },
+        {
+          "book_id": 136,
+          "similarity": 0.2704746797557031,
+          "common_raters": 8
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.26732893861036655,
+          "common_raters": 10
+        },
+        {
+          "book_id": 131,
+          "similarity": 0.2663393625485568,
+          "common_raters": 11
+        },
+        {
+          "book_id": 409,
+          "similarity": 0.26039419472402914,
+          "common_raters": 6
+        },
+        {
+          "book_id": 63,
+          "similarity": 0.2528158782958631,
+          "common_raters": 6
+        },
+        {
+          "book_id": 515,
+          "similarity": 0.25220509056273027,
+          "common_raters": 6
+        },
+        {
+          "book_id": 68,
+          "similarity": 0.25000000000000006,
+          "common_raters": 5
+        },
+        {
+          "book_id": 32,
+          "similarity": 0.24541224474251,
+          "common_raters": 10
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 85,
+          "similarity": 0.17456403703246753,
+          "common_raters": 10
+        },
+        {
+          "book_id": 84,
+          "similarity": 0.15,
+          "common_raters": 6
+        },
+        {
+          "book_id": 136,
+          "similarity": 0.13523733987785155,
+          "common_raters": 8
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.13366446930518328,
+          "common_raters": 10
+        },
+        {
+          "book_id": 131,
+          "similarity": 0.1331696812742784,
+          "common_raters": 11
+        },
+        {
+          "book_id": 409,
+          "similarity": 0.13019709736201457,
+          "common_raters": 6
+        },
+        {
+          "book_id": 63,
+          "similarity": 0.12640793914793155,
+          "common_raters": 6
+        },
+        {
+          "book_id": 515,
+          "similarity": 0.12610254528136514,
+          "common_raters": 6
+        },
+        {
+          "book_id": 68,
+          "similarity": 0.12500000000000003,
+          "common_raters": 5
+        },
+        {
+          "book_id": 32,
+          "similarity": 0.122706122371255,
+          "common_raters": 10
+        }
+      ]
+    }
+  },
+  "1363": {
+    "item_group": "infrequent",
+    "rating_count": 39,
+    "undiscounted_top10": [
+      {
+        "book_id": 858,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 780,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 602,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 355,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 2415,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 3643,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2408,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2398,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2351,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2547,
+        "similarity": 1.0,
+        "common_raters": 1
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 1450,
+          "similarity": 0.913768768595153,
+          "common_raters": 23
+        },
+        {
+          "book_id": 1340,
+          "similarity": 0.8940634711020522,
+          "common_raters": 20
+        },
+        {
+          "book_id": 1394,
+          "similarity": 0.8645308563905397,
+          "common_raters": 25
+        },
+        {
+          "book_id": 806,
+          "similarity": 0.8441765070457385,
+          "common_raters": 6
+        },
+        {
+          "book_id": 1248,
+          "similarity": 0.8280721862747735,
+          "common_raters": 5
+        },
+        {
+          "book_id": 151,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 205,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 109,
+          "similarity": 0.7902090310814339,
+          "common_raters": 5
+        },
+        {
+          "book_id": 283,
+          "similarity": 0.7753071903019483,
+          "common_raters": 6
+        },
+        {
+          "book_id": 98,
+          "similarity": 0.7699584523114115,
+          "common_raters": 7
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 1450,
+          "similarity": 0.913768768595153,
+          "common_raters": 23
+        },
+        {
+          "book_id": 1340,
+          "similarity": 0.8940634711020522,
+          "common_raters": 20
+        },
+        {
+          "book_id": 1394,
+          "similarity": 0.8645308563905397,
+          "common_raters": 25
+        },
+        {
+          "book_id": 1304,
+          "similarity": 0.7314293229140322,
+          "common_raters": 21
+        },
+        {
+          "book_id": 189,
+          "similarity": 0.727252656821841,
+          "common_raters": 10
+        },
+        {
+          "book_id": 110,
+          "similarity": 0.6862653954739375,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1034,
+          "similarity": 0.6610932756930187,
+          "common_raters": 28
+        },
+        {
+          "book_id": 1228,
+          "similarity": 0.6315886513538962,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1602,
+          "similarity": 0.625600767496764,
+          "common_raters": 19
+        },
+        {
+          "book_id": 135,
+          "similarity": 0.5636907478187899,
+          "common_raters": 8
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 1450,
+          "similarity": 0.913768768595153,
+          "common_raters": 23
+        },
+        {
+          "book_id": 1340,
+          "similarity": 0.8940634711020522,
+          "common_raters": 20
+        },
+        {
+          "book_id": 1394,
+          "similarity": 0.8645308563905397,
+          "common_raters": 25
+        },
+        {
+          "book_id": 1304,
+          "similarity": 0.7314293229140322,
+          "common_raters": 21
+        },
+        {
+          "book_id": 1034,
+          "similarity": 0.6610932756930187,
+          "common_raters": 28
+        },
+        {
+          "book_id": 1228,
+          "similarity": 0.6315886513538962,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1602,
+          "similarity": 0.5943207291219257,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1127,
+          "similarity": 0.43620616836166154,
+          "common_raters": 25
+        },
+        {
+          "book_id": 189,
+          "similarity": 0.3636263284109205,
+          "common_raters": 10
+        },
+        {
+          "book_id": 110,
+          "similarity": 0.34313269773696875,
+          "common_raters": 9
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 1394,
+          "similarity": 0.5403317852440873,
+          "common_raters": 25
+        },
+        {
+          "book_id": 1450,
+          "similarity": 0.525417041942213,
+          "common_raters": 23
+        },
+        {
+          "book_id": 1034,
+          "similarity": 0.46276529298511304,
+          "common_raters": 28
+        },
+        {
+          "book_id": 1228,
+          "similarity": 0.45790177223157474,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1340,
+          "similarity": 0.4470317355510261,
+          "common_raters": 20
+        },
+        {
+          "book_id": 1304,
+          "similarity": 0.3840003945298669,
+          "common_raters": 21
+        },
+        {
+          "book_id": 1602,
+          "similarity": 0.29716036456096284,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1127,
+          "similarity": 0.27262885522603847,
+          "common_raters": 25
+        },
+        {
+          "book_id": 189,
+          "similarity": 0.18181316420546026,
+          "common_raters": 10
+        },
+        {
+          "book_id": 110,
+          "similarity": 0.17156634886848438,
+          "common_raters": 9
+        }
+      ]
+    }
+  },
+  "1774": {
+    "item_group": "infrequent",
+    "rating_count": 38,
+    "undiscounted_top10": [
+      {
+        "book_id": 1354,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1117,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 81,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 4196,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2089,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2095,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2103,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 3907,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2188,
+        "similarity": 1.0,
+        "common_raters": 1
+      },
+      {
+        "book_id": 2199,
+        "similarity": 1.0,
+        "common_raters": 1
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 1289,
+          "similarity": 0.9495444792861835,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1549,
+          "similarity": 0.9301749305528983,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1233,
+          "similarity": 0.9172359484184827,
+          "common_raters": 24
+        },
+        {
+          "book_id": 43,
+          "similarity": 0.9133150084914896,
+          "common_raters": 6
+        },
+        {
+          "book_id": 1476,
+          "similarity": 0.9130232122935958,
+          "common_raters": 28
+        },
+        {
+          "book_id": 873,
+          "similarity": 0.87388705340913,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1033,
+          "similarity": 0.8546723700509493,
+          "common_raters": 22
+        },
+        {
+          "book_id": 1225,
+          "similarity": 0.8462161330042465,
+          "common_raters": 28
+        },
+        {
+          "book_id": 561,
+          "similarity": 0.7902000903795958,
+          "common_raters": 5
+        },
+        {
+          "book_id": 214,
+          "similarity": 0.7825074817444891,
+          "common_raters": 6
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 1289,
+          "similarity": 0.9495444792861835,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1549,
+          "similarity": 0.9301749305528983,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1233,
+          "similarity": 0.9172359484184827,
+          "common_raters": 24
+        },
+        {
+          "book_id": 1476,
+          "similarity": 0.9130232122935958,
+          "common_raters": 28
+        },
+        {
+          "book_id": 873,
+          "similarity": 0.87388705340913,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1033,
+          "similarity": 0.8546723700509493,
+          "common_raters": 22
+        },
+        {
+          "book_id": 1225,
+          "similarity": 0.8462161330042465,
+          "common_raters": 28
+        },
+        {
+          "book_id": 356,
+          "similarity": 0.7367152174386049,
+          "common_raters": 27
+        },
+        {
+          "book_id": 1163,
+          "similarity": 0.7290164642934424,
+          "common_raters": 22
+        },
+        {
+          "book_id": 117,
+          "similarity": 0.5730182161739041,
+          "common_raters": 10
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 1549,
+          "similarity": 0.9301749305528983,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1233,
+          "similarity": 0.9172359484184827,
+          "common_raters": 24
+        },
+        {
+          "book_id": 1476,
+          "similarity": 0.9130232122935958,
+          "common_raters": 28
+        },
+        {
+          "book_id": 1033,
+          "similarity": 0.8546723700509493,
+          "common_raters": 22
+        },
+        {
+          "book_id": 1289,
+          "similarity": 0.8545900313575652,
+          "common_raters": 18
+        },
+        {
+          "book_id": 1225,
+          "similarity": 0.8462161330042465,
+          "common_raters": 28
+        },
+        {
+          "book_id": 873,
+          "similarity": 0.8301927007386735,
+          "common_raters": 19
+        },
+        {
+          "book_id": 356,
+          "similarity": 0.7367152174386049,
+          "common_raters": 27
+        },
+        {
+          "book_id": 1163,
+          "similarity": 0.7290164642934424,
+          "common_raters": 22
+        },
+        {
+          "book_id": 4,
+          "similarity": 0.314077472356639,
+          "common_raters": 14
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 1549,
+          "similarity": 0.6743768246508512,
+          "common_raters": 29
+        },
+        {
+          "book_id": 1476,
+          "similarity": 0.6391162486055171,
+          "common_raters": 28
+        },
+        {
+          "book_id": 1225,
+          "similarity": 0.5923512931029725,
+          "common_raters": 28
+        },
+        {
+          "book_id": 1233,
+          "similarity": 0.5503415690510896,
+          "common_raters": 24
+        },
+        {
+          "book_id": 356,
+          "similarity": 0.49728277177105834,
+          "common_raters": 27
+        },
+        {
+          "book_id": 1033,
+          "similarity": 0.47006980352802213,
+          "common_raters": 22
+        },
+        {
+          "book_id": 1289,
+          "similarity": 0.4272950156787826,
+          "common_raters": 18
+        },
+        {
+          "book_id": 873,
+          "similarity": 0.41509635036933673,
+          "common_raters": 19
+        },
+        {
+          "book_id": 1163,
+          "similarity": 0.4009590553613933,
+          "common_raters": 22
+        },
+        {
+          "book_id": 4,
+          "similarity": 0.1570387361783195,
+          "common_raters": 14
+        }
+      ]
+    }
+  },
+  "1923": {
+    "item_group": "infrequent",
+    "rating_count": 38,
+    "undiscounted_top10": [
+      {
+        "book_id": 1802,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1655,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1530,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1331,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1367,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1238,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 887,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 801,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 672,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 559,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 352,
+          "similarity": 0.8988436324284483,
+          "common_raters": 5
+        },
+        {
+          "book_id": 244,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 662,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 164,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 258,
+          "similarity": 0.746869058358311,
+          "common_raters": 5
+        },
+        {
+          "book_id": 416,
+          "similarity": 0.7412162521391245,
+          "common_raters": 6
+        },
+        {
+          "book_id": 397,
+          "similarity": 0.7372854346443238,
+          "common_raters": 4
+        },
+        {
+          "book_id": 173,
+          "similarity": 0.7347780582927916,
+          "common_raters": 6
+        },
+        {
+          "book_id": 1014,
+          "similarity": 0.7263784086205216,
+          "common_raters": 5
+        },
+        {
+          "book_id": 188,
+          "similarity": 0.7177387301774858,
+          "common_raters": 5
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 35,
+          "similarity": 0.5392768620660324,
+          "common_raters": 9
+        },
+        {
+          "book_id": 115,
+          "similarity": 0.5266549825564181,
+          "common_raters": 10
+        },
+        {
+          "book_id": 943,
+          "similarity": 0.5187445599231025,
+          "common_raters": 13
+        },
+        {
+          "book_id": 8,
+          "similarity": 0.5091430475891752,
+          "common_raters": 11
+        },
+        {
+          "book_id": 30,
+          "similarity": 0.49308328714027433,
+          "common_raters": 9
+        },
+        {
+          "book_id": 110,
+          "similarity": 0.4717072320870769,
+          "common_raters": 9
+        },
+        {
+          "book_id": 31,
+          "similarity": 0.45407329379912087,
+          "common_raters": 8
+        },
+        {
+          "book_id": 352,
+          "similarity": 0.44942181621422417,
+          "common_raters": 5
+        },
+        {
+          "book_id": 688,
+          "similarity": 0.4483604421799213,
+          "common_raters": 7
+        },
+        {
+          "book_id": 427,
+          "similarity": 0.44635433223677357,
+          "common_raters": 7
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 943,
+          "similarity": 0.33718396395001665,
+          "common_raters": 13
+        },
+        {
+          "book_id": 8,
+          "similarity": 0.28002867617404636,
+          "common_raters": 11
+        },
+        {
+          "book_id": 35,
+          "similarity": 0.2696384310330162,
+          "common_raters": 9
+        },
+        {
+          "book_id": 372,
+          "similarity": 0.2652471010807444,
+          "common_raters": 21
+        },
+        {
+          "book_id": 115,
+          "similarity": 0.26332749127820904,
+          "common_raters": 10
+        },
+        {
+          "book_id": 30,
+          "similarity": 0.24654164357013716,
+          "common_raters": 9
+        },
+        {
+          "book_id": 110,
+          "similarity": 0.23585361604353844,
+          "common_raters": 9
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.22963570692757973,
+          "common_raters": 11
+        },
+        {
+          "book_id": 31,
+          "similarity": 0.22703664689956043,
+          "common_raters": 8
+        },
+        {
+          "book_id": 352,
+          "similarity": 0.22471090810711208,
+          "common_raters": 5
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 943,
+          "similarity": 0.16859198197500833,
+          "common_raters": 13
+        },
+        {
+          "book_id": 8,
+          "similarity": 0.14001433808702318,
+          "common_raters": 11
+        },
+        {
+          "book_id": 372,
+          "similarity": 0.1392547280673908,
+          "common_raters": 21
+        },
+        {
+          "book_id": 35,
+          "similarity": 0.1348192155165081,
+          "common_raters": 9
+        },
+        {
+          "book_id": 115,
+          "similarity": 0.13166374563910452,
+          "common_raters": 10
+        },
+        {
+          "book_id": 30,
+          "similarity": 0.12327082178506858,
+          "common_raters": 9
+        },
+        {
+          "book_id": 110,
+          "similarity": 0.11792680802176922,
+          "common_raters": 9
+        },
+        {
+          "book_id": 27,
+          "similarity": 0.11481785346378987,
+          "common_raters": 11
+        },
+        {
+          "book_id": 31,
+          "similarity": 0.11351832344978022,
+          "common_raters": 8
+        },
+        {
+          "book_id": 352,
+          "similarity": 0.11235545405355604,
+          "common_raters": 5
+        }
+      ]
+    }
+  },
+  "3628": {
+    "item_group": "infrequent",
+    "rating_count": 38,
+    "undiscounted_top10": [
+      {
+        "book_id": 1666,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 150,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 329,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1545,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 320,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 567,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1299,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 677,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 531,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1274,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 2209,
+          "similarity": 1.0,
+          "common_raters": 5
+        },
+        {
+          "book_id": 998,
+          "similarity": 1.0,
+          "common_raters": 6
+        },
+        {
+          "book_id": 780,
+          "similarity": 0.967749022764712,
+          "common_raters": 8
+        },
+        {
+          "book_id": 599,
+          "similarity": 0.9594358927064618,
+          "common_raters": 8
+        },
+        {
+          "book_id": 1010,
+          "similarity": 0.9284219808770435,
+          "common_raters": 6
+        },
+        {
+          "book_id": 337,
+          "similarity": 0.8872337809921774,
+          "common_raters": 5
+        },
+        {
+          "book_id": 276,
+          "similarity": 0.8825469981838563,
+          "common_raters": 7
+        },
+        {
+          "book_id": 769,
+          "similarity": 0.8686832328388325,
+          "common_raters": 7
+        },
+        {
+          "book_id": 339,
+          "similarity": 0.8520230939098097,
+          "common_raters": 7
+        },
+        {
+          "book_id": 195,
+          "similarity": 0.8440096377644287,
+          "common_raters": 5
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 161,
+          "similarity": 0.812351679267122,
+          "common_raters": 13
+        },
+        {
+          "book_id": 964,
+          "similarity": 0.7766117050771915,
+          "common_raters": 10
+        },
+        {
+          "book_id": 780,
+          "similarity": 0.7741992182117696,
+          "common_raters": 8
+        },
+        {
+          "book_id": 599,
+          "similarity": 0.7675487141651695,
+          "common_raters": 8
+        },
+        {
+          "book_id": 189,
+          "similarity": 0.760755507054011,
+          "common_raters": 12
+        },
+        {
+          "book_id": 4,
+          "similarity": 0.7377004058553537,
+          "common_raters": 13
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.728070737111738,
+          "common_raters": 13
+        },
+        {
+          "book_id": 54,
+          "similarity": 0.6391374958275419,
+          "common_raters": 12
+        },
+        {
+          "book_id": 125,
+          "similarity": 0.6378566623899806,
+          "common_raters": 10
+        },
+        {
+          "book_id": 155,
+          "similarity": 0.6242162574321711,
+          "common_raters": 14
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 161,
+          "similarity": 0.5280285915236294,
+          "common_raters": 13
+        },
+        {
+          "book_id": 4,
+          "similarity": 0.4795052638059799,
+          "common_raters": 13
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.4732459791226297,
+          "common_raters": 13
+        },
+        {
+          "book_id": 189,
+          "similarity": 0.45645330423240654,
+          "common_raters": 12
+        },
+        {
+          "book_id": 155,
+          "similarity": 0.4369513802025198,
+          "common_raters": 14
+        },
+        {
+          "book_id": 964,
+          "similarity": 0.38830585253859573,
+          "common_raters": 10
+        },
+        {
+          "book_id": 7,
+          "similarity": 0.3878615586183054,
+          "common_raters": 14
+        },
+        {
+          "book_id": 780,
+          "similarity": 0.3870996091058848,
+          "common_raters": 8
+        },
+        {
+          "book_id": 599,
+          "similarity": 0.3837743570825847,
+          "common_raters": 8
+        },
+        {
+          "book_id": 54,
+          "similarity": 0.38348249749652513,
+          "common_raters": 12
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 161,
+          "similarity": 0.2640142957618147,
+          "common_raters": 13
+        },
+        {
+          "book_id": 4,
+          "similarity": 0.23975263190298995,
+          "common_raters": 13
+        },
+        {
+          "book_id": 19,
+          "similarity": 0.23662298956131486,
+          "common_raters": 13
+        },
+        {
+          "book_id": 189,
+          "similarity": 0.22822665211620327,
+          "common_raters": 12
+        },
+        {
+          "book_id": 155,
+          "similarity": 0.2184756901012599,
+          "common_raters": 14
+        },
+        {
+          "book_id": 964,
+          "similarity": 0.19415292626929787,
+          "common_raters": 10
+        },
+        {
+          "book_id": 7,
+          "similarity": 0.1939307793091527,
+          "common_raters": 14
+        },
+        {
+          "book_id": 780,
+          "similarity": 0.1935498045529424,
+          "common_raters": 8
+        },
+        {
+          "book_id": 599,
+          "similarity": 0.19188717854129236,
+          "common_raters": 8
+        },
+        {
+          "book_id": 54,
+          "similarity": 0.19174124874826257,
+          "common_raters": 12
+        }
+      ]
+    }
+  },
+  "2571": {
+    "item_group": "infrequent",
+    "rating_count": 36,
+    "undiscounted_top10": [
+      {
+        "book_id": 3767,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 3364,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 951,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 780,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 1552,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 715,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 731,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 559,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1011,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 441,
+        "similarity": 1.0000000000000002,
+        "common_raters": 4
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 601,
+          "similarity": 0.8692189752320519,
+          "common_raters": 5
+        },
+        {
+          "book_id": 496,
+          "similarity": 0.8443094056055496,
+          "common_raters": 6
+        },
+        {
+          "book_id": 81,
+          "similarity": 0.8293929236689862,
+          "common_raters": 6
+        },
+        {
+          "book_id": 416,
+          "similarity": 0.8114120697109672,
+          "common_raters": 6
+        },
+        {
+          "book_id": 125,
+          "similarity": 0.8006102658598859,
+          "common_raters": 7
+        },
+        {
+          "book_id": 441,
+          "similarity": 0.8000000000000003,
+          "common_raters": 4
+        },
+        {
+          "book_id": 298,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 2821,
+          "similarity": 0.7840680476641859,
+          "common_raters": 6
+        },
+        {
+          "book_id": 740,
+          "similarity": 0.7410369361889879,
+          "common_raters": 10
+        },
+        {
+          "book_id": 265,
+          "similarity": 0.7398994116904558,
+          "common_raters": 7
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 740,
+          "similarity": 0.7410369361889879,
+          "common_raters": 10
+        },
+        {
+          "book_id": 2556,
+          "similarity": 0.733096098850775,
+          "common_raters": 22
+        },
+        {
+          "book_id": 43,
+          "similarity": 0.7033273599369986,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1956,
+          "similarity": 0.7021868426661036,
+          "common_raters": 22
+        },
+        {
+          "book_id": 681,
+          "similarity": 0.6647253837490852,
+          "common_raters": 15
+        },
+        {
+          "book_id": 1112,
+          "similarity": 0.6547893044263349,
+          "common_raters": 10
+        },
+        {
+          "book_id": 2324,
+          "similarity": 0.5742578901836531,
+          "common_raters": 19
+        },
+        {
+          "book_id": 125,
+          "similarity": 0.5604271861019201,
+          "common_raters": 7
+        },
+        {
+          "book_id": 10,
+          "similarity": 0.5572350863654321,
+          "common_raters": 11
+        },
+        {
+          "book_id": 42,
+          "similarity": 0.5207177084369674,
+          "common_raters": 9
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 2556,
+          "similarity": 0.733096098850775,
+          "common_raters": 22
+        },
+        {
+          "book_id": 1956,
+          "similarity": 0.7021868426661036,
+          "common_raters": 22
+        },
+        {
+          "book_id": 2324,
+          "similarity": 0.5455449956744705,
+          "common_raters": 19
+        },
+        {
+          "book_id": 681,
+          "similarity": 0.4985440378118139,
+          "common_raters": 15
+        },
+        {
+          "book_id": 3234,
+          "similarity": 0.45100284159589854,
+          "common_raters": 18
+        },
+        {
+          "book_id": 740,
+          "similarity": 0.37051846809449396,
+          "common_raters": 10
+        },
+        {
+          "book_id": 43,
+          "similarity": 0.3516636799684993,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1489,
+          "similarity": 0.3346597963655504,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1112,
+          "similarity": 0.32739465221316744,
+          "common_raters": 10
+        },
+        {
+          "book_id": 76,
+          "similarity": 0.3239115565472718,
+          "common_raters": 13
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 2556,
+          "similarity": 0.40320285436792624,
+          "common_raters": 22
+        },
+        {
+          "book_id": 1956,
+          "similarity": 0.386202763466357,
+          "common_raters": 22
+        },
+        {
+          "book_id": 2324,
+          "similarity": 0.27277249783723523,
+          "common_raters": 19
+        },
+        {
+          "book_id": 681,
+          "similarity": 0.24927201890590694,
+          "common_raters": 15
+        },
+        {
+          "book_id": 3234,
+          "similarity": 0.22550142079794927,
+          "common_raters": 18
+        },
+        {
+          "book_id": 740,
+          "similarity": 0.18525923404724698,
+          "common_raters": 10
+        },
+        {
+          "book_id": 43,
+          "similarity": 0.17583183998424964,
+          "common_raters": 10
+        },
+        {
+          "book_id": 1489,
+          "similarity": 0.1673298981827752,
+          "common_raters": 13
+        },
+        {
+          "book_id": 1112,
+          "similarity": 0.16369732610658372,
+          "common_raters": 10
+        },
+        {
+          "book_id": 76,
+          "similarity": 0.1619557782736359,
+          "common_raters": 13
+        }
+      ]
+    }
+  },
+  "2176": {
+    "item_group": "infrequent",
+    "rating_count": 35,
+    "undiscounted_top10": [
+      {
+        "book_id": 19,
+        "similarity": 1.0000000000000002,
+        "common_raters": 9
+      },
+      {
+        "book_id": 669,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 769,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 508,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 540,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 591,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 392,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 395,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 808,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 207,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 93,
+          "similarity": 1.0000000000000002,
+          "common_raters": 5
+        },
+        {
+          "book_id": 19,
+          "similarity": 1.0000000000000002,
+          "common_raters": 9
+        },
+        {
+          "book_id": 999,
+          "similarity": 0.8821103717280414,
+          "common_raters": 5
+        },
+        {
+          "book_id": 4,
+          "similarity": 0.8791012441815322,
+          "common_raters": 6
+        },
+        {
+          "book_id": 257,
+          "similarity": 0.8625702886654218,
+          "common_raters": 6
+        },
+        {
+          "book_id": 1590,
+          "similarity": 0.846487649350182,
+          "common_raters": 5
+        },
+        {
+          "book_id": 243,
+          "similarity": 0.8054303475730413,
+          "common_raters": 5
+        },
+        {
+          "book_id": 175,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 493,
+          "similarity": 0.8,
+          "common_raters": 4
+        },
+        {
+          "book_id": 868,
+          "similarity": 0.7999999999999998,
+          "common_raters": 4
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 19,
+          "similarity": 0.9000000000000002,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1274,
+          "similarity": 0.7931899788372885,
+          "common_raters": 11
+        },
+        {
+          "book_id": 10,
+          "similarity": 0.7571031308475104,
+          "common_raters": 11
+        },
+        {
+          "book_id": 37,
+          "similarity": 0.668281414116925,
+          "common_raters": 10
+        },
+        {
+          "book_id": 76,
+          "similarity": 0.6536793436877009,
+          "common_raters": 10
+        },
+        {
+          "book_id": 79,
+          "similarity": 0.5888767736597896,
+          "common_raters": 9
+        },
+        {
+          "book_id": 391,
+          "similarity": 0.5717167040485762,
+          "common_raters": 8
+        },
+        {
+          "book_id": 59,
+          "similarity": 0.5592193321764573,
+          "common_raters": 8
+        },
+        {
+          "book_id": 5,
+          "similarity": 0.5435649461205817,
+          "common_raters": 10
+        },
+        {
+          "book_id": 4,
+          "similarity": 0.5274607465089193,
+          "common_raters": 6
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 19,
+          "similarity": 0.4500000000000001,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1274,
+          "similarity": 0.4362544883605087,
+          "common_raters": 11
+        },
+        {
+          "book_id": 10,
+          "similarity": 0.4164067219661307,
+          "common_raters": 11
+        },
+        {
+          "book_id": 364,
+          "similarity": 0.36882365038284043,
+          "common_raters": 15
+        },
+        {
+          "book_id": 976,
+          "similarity": 0.3663405943982513,
+          "common_raters": 16
+        },
+        {
+          "book_id": 37,
+          "similarity": 0.3341407070584625,
+          "common_raters": 10
+        },
+        {
+          "book_id": 76,
+          "similarity": 0.32683967184385043,
+          "common_raters": 10
+        },
+        {
+          "book_id": 79,
+          "similarity": 0.2944383868298948,
+          "common_raters": 9
+        },
+        {
+          "book_id": 391,
+          "similarity": 0.2858583520242881,
+          "common_raters": 8
+        },
+        {
+          "book_id": 59,
+          "similarity": 0.2796096660882286,
+          "common_raters": 8
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 19,
+          "similarity": 0.22500000000000006,
+          "common_raters": 9
+        },
+        {
+          "book_id": 1274,
+          "similarity": 0.21812724418025434,
+          "common_raters": 11
+        },
+        {
+          "book_id": 10,
+          "similarity": 0.20820336098306536,
+          "common_raters": 11
+        },
+        {
+          "book_id": 364,
+          "similarity": 0.18441182519142021,
+          "common_raters": 15
+        },
+        {
+          "book_id": 976,
+          "similarity": 0.18317029719912564,
+          "common_raters": 16
+        },
+        {
+          "book_id": 37,
+          "similarity": 0.16707035352923125,
+          "common_raters": 10
+        },
+        {
+          "book_id": 76,
+          "similarity": 0.16341983592192522,
+          "common_raters": 10
+        },
+        {
+          "book_id": 79,
+          "similarity": 0.1472191934149474,
+          "common_raters": 9
+        },
+        {
+          "book_id": 391,
+          "similarity": 0.14292917601214405,
+          "common_raters": 8
+        },
+        {
+          "book_id": 59,
+          "similarity": 0.1398048330441143,
+          "common_raters": 8
+        }
+      ]
+    }
+  },
+  "3963": {
+    "item_group": "infrequent",
+    "rating_count": 35,
+    "undiscounted_top10": [
+      {
+        "book_id": 5089,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 2114,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 669,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 846,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 935,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 1181,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1411,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 1606,
+        "similarity": 1.0000000000000002,
+        "common_raters": 2
+      },
+      {
+        "book_id": 189,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      },
+      {
+        "book_id": 1752,
+        "similarity": 1.0000000000000002,
+        "common_raters": 3
+      }
+    ],
+    "discounted_top10": {
+      "beta_5": [
+        {
+          "book_id": 323,
+          "similarity": 0.9785310269846162,
+          "common_raters": 5
+        },
+        {
+          "book_id": 44,
+          "similarity": 0.8367292293256184,
+          "common_raters": 6
+        },
+        {
+          "book_id": 426,
+          "similarity": 0.7999999999999999,
+          "common_raters": 4
+        },
+        {
+          "book_id": 198,
+          "similarity": 0.7976370311882948,
+          "common_raters": 7
+        },
+        {
+          "book_id": 26,
+          "similarity": 0.7971966433401001,
+          "common_raters": 6
+        },
+        {
+          "book_id": 982,
+          "similarity": 0.795117796740296,
+          "common_raters": 6
+        },
+        {
+          "book_id": 730,
+          "similarity": 0.7889433921211887,
+          "common_raters": 4
+        },
+        {
+          "book_id": 72,
+          "similarity": 0.7635357080240813,
+          "common_raters": 6
+        },
+        {
+          "book_id": 1426,
+          "similarity": 0.7382173545627345,
+          "common_raters": 4
+        },
+        {
+          "book_id": 116,
+          "similarity": 0.7151633993186001,
+          "common_raters": 8
+        }
+      ],
+      "beta_10": [
+        {
+          "book_id": 116,
+          "similarity": 0.57213071945488,
+          "common_raters": 8
+        },
+        {
+          "book_id": 198,
+          "similarity": 0.5583459218318063,
+          "common_raters": 7
+        },
+        {
+          "book_id": 704,
+          "similarity": 0.5435836502232086,
+          "common_raters": 10
+        },
+        {
+          "book_id": 44,
+          "similarity": 0.5020375375953711,
+          "common_raters": 6
+        },
+        {
+          "book_id": 2939,
+          "similarity": 0.5011886939359788,
+          "common_raters": 12
+        },
+        {
+          "book_id": 21,
+          "similarity": 0.4999217157899176,
+          "common_raters": 7
+        },
+        {
+          "book_id": 130,
+          "similarity": 0.4970355869209127,
+          "common_raters": 7
+        },
+        {
+          "book_id": 323,
+          "similarity": 0.4892655134923081,
+          "common_raters": 5
+        },
+        {
+          "book_id": 26,
+          "similarity": 0.47831798600406006,
+          "common_raters": 6
+        },
+        {
+          "book_id": 982,
+          "similarity": 0.4770706780441776,
+          "common_raters": 6
+        }
+      ],
+      "beta_20": [
+        {
+          "book_id": 2939,
+          "similarity": 0.30071321636158727,
+          "common_raters": 12
+        },
+        {
+          "book_id": 116,
+          "similarity": 0.28606535972744,
+          "common_raters": 8
+        },
+        {
+          "book_id": 198,
+          "similarity": 0.27917296091590316,
+          "common_raters": 7
+        },
+        {
+          "book_id": 704,
+          "similarity": 0.2717918251116043,
+          "common_raters": 10
+        },
+        {
+          "book_id": 44,
+          "similarity": 0.25101876879768553,
+          "common_raters": 6
+        },
+        {
+          "book_id": 21,
+          "similarity": 0.2499608578949588,
+          "common_raters": 7
+        },
+        {
+          "book_id": 130,
+          "similarity": 0.24851779346045635,
+          "common_raters": 7
+        },
+        {
+          "book_id": 323,
+          "similarity": 0.24463275674615406,
+          "common_raters": 5
+        },
+        {
+          "book_id": 26,
+          "similarity": 0.23915899300203003,
+          "common_raters": 6
+        },
+        {
+          "book_id": 982,
+          "similarity": 0.2385353390220888,
+          "common_raters": 6
+        }
+      ],
+      "beta_40": [
+        {
+          "book_id": 2939,
+          "similarity": 0.15035660818079363,
+          "common_raters": 12
+        },
+        {
+          "book_id": 116,
+          "similarity": 0.14303267986372,
+          "common_raters": 8
+        },
+        {
+          "book_id": 198,
+          "similarity": 0.13958648045795158,
+          "common_raters": 7
+        },
+        {
+          "book_id": 704,
+          "similarity": 0.13589591255580216,
+          "common_raters": 10
+        },
+        {
+          "book_id": 44,
+          "similarity": 0.12550938439884277,
+          "common_raters": 6
+        },
+        {
+          "book_id": 21,
+          "similarity": 0.1249804289474794,
+          "common_raters": 7
+        },
+        {
+          "book_id": 130,
+          "similarity": 0.12425889673022818,
+          "common_raters": 7
+        },
+        {
+          "book_id": 323,
+          "similarity": 0.12231637837307703,
+          "common_raters": 5
+        },
+        {
+          "book_id": 26,
+          "similarity": 0.11957949650101501,
+          "common_raters": 6
+        },
+        {
+          "book_id": 982,
+          "similarity": 0.1192676695110444,
+          "common_raters": 6
+        }
+      ]
+    }
+  }
+}
