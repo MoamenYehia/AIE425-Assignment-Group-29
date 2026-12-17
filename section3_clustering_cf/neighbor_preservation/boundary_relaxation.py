@@ -21,12 +21,12 @@ from utils.splitter import (
 
 from ..kmeans.user_features import Z_COLUMNS
 
-from ..collaborative_filtering.final_cf import (
+from ..kmeans.final_cf import (
     rank_neighbors,
     predict_clipped
 )
 
-from ..collaborative_filtering.compare_cf import metrics
+from ..kmeans.compare_cf import metrics
 
 
 TOP_K = 40

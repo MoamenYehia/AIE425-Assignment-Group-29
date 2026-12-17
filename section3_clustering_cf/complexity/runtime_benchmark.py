@@ -22,7 +22,7 @@ import pandas as pd
 
 from utils.splitter import get_project_root, build_sparse_dicts
 from ..kmeans import user_features, kmeans
-from ..collaborative_filtering.final_cf import rank_neighbors, predict_clipped
+from ..kmeans.final_cf import rank_neighbors, predict_clipped
 
 
 K = 10

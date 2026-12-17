@@ -14,7 +14,7 @@ import pandas as pd
 
 from utils.splitter import get_project_root
 
-from ..collaborative_filtering.compare_cf import metrics
+from ..kmeans.compare_cf import metrics
 
 
 def pearson(x, y):
