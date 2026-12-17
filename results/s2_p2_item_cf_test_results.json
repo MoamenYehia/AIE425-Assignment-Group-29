@@ -1,10 +1,12 @@
 {
-  "approach": "Item-Based CF (Adjusted Cosine)",
-  "beta": 10,
-  "k": 40,
-  "test_MAE": 0.6332,
-  "test_RMSE": 0.812,
-  "test_Coverage_percent": 100.0,
-  "sim_matrix_time_sec": 62.622,
-  "prediction_time_sec": 0.025
+  "approach": "Item-Based CF (Adjusted Cosine - Lecture 7)",
+  "beta": 40,
+  "k": 5,
+  "test_total_pairs": 775,
+  "test_predicted_pairs": 475,
+  "test_MAE": 0.615326815609641,
+  "test_RMSE": 0.9332043293173974,
+  "test_Coverage_percent": 61.29032258064516,
+  "sim_matrix_time_sec": 68.97402829999919,
+  "prediction_time_sec": 0.03592019999632612
 }

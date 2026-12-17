@@ -1,0 +1,86 @@
+{
+  "helped_top5": [
+    {
+      "user_id": 12827,
+      "book_id": 368,
+      "actual": 5.0,
+      "pred_no_discount": 2.560096153846154,
+      "pred_beta_10": 4.6219312602291325,
+      "error_reduction": 2.0618351063829783
+    },
+    {
+      "user_id": 36156,
+      "book_id": 534,
+      "actual": 5.0,
+      "pred_no_discount": 2.5152505446623095,
+      "pred_beta_10": 4.4004434881621695,
+      "error_reduction": 1.88519294349986
+    },
+    {
+      "user_id": 17228,
+      "book_id": 4,
+      "actual": 5.0,
+      "pred_no_discount": 3.1831103948428683,
+      "pred_beta_10": 5.0,
+      "error_reduction": 1.8168896051571317
+    },
+    {
+      "user_id": 7734,
+      "book_id": 65,
+      "actual": 5.0,
+      "pred_no_discount": 3.0335164835164834,
+      "pred_beta_10": 4.7333148618661305,
+      "error_reduction": 1.699798378349647
+    },
+    {
+      "user_id": 11030,
+      "book_id": 9,
+      "actual": 1.0,
+      "pred_no_discount": 5.0,
+      "pred_beta_10": 3.3396677844886926,
+      "error_reduction": 1.6603322155113074
+    }
+  ],
+  "hurt_top5": [
+    {
+      "user_id": 18228,
+      "book_id": 1086,
+      "actual": 3.0,
+      "pred_no_discount": 2.9646464646464645,
+      "pred_beta_10": 5.0,
+      "error_reduction": -1.9646464646464645
+    },
+    {
+      "user_id": 13000,
+      "book_id": 229,
+      "actual": 5.0,
+      "pred_no_discount": 5.0,
+      "pred_beta_10": 3.0960774577954315,
+      "error_reduction": -1.9039225422045685
+    },
+    {
+      "user_id": 6252,
+      "book_id": 1739,
+      "actual": 2.0,
+      "pred_no_discount": 2.3188073394495414,
+      "pred_beta_10": 4.098892307007205,
+      "error_reduction": -1.7800849675576633
+    },
+    {
+      "user_id": 25255,
+      "book_id": 51,
+      "actual": 3.0,
+      "pred_no_discount": 3.0525733401955737,
+      "pred_beta_10": 1.4913793103448278,
+      "error_reduction": -1.4560473494595985
+    },
+    {
+      "user_id": 21150,
+      "book_id": 271,
+      "actual": 5.0,
+      "pred_no_discount": 4.949304029304029,
+      "pred_beta_10": 3.614066071145587,
+      "error_reduction": -1.3352379581584422
+    }
+  ]
+}

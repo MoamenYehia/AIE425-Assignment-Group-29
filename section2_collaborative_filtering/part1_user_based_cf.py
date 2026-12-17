@@ -1,4 +1,15 @@
+"""
+Author: Moamen Yehia
+Student ID: 222101702
+Course: AIE425 - Intelligent Recommender Systems
+Module: section2_collaborative_filtering/part1_user_based_cf.py
+Purpose: User-Based Collaborative Filtering (Raw Cosine, MCS, PCC) matching
+         Lecture 6 formulas, with significance weighting (discount factor),
+         neighborhood size sensitivity, and final test evaluation.
+"""
+
 import json
+import time
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -12,11 +23,18 @@ def get_project_root() -> Path:
     raise FileNotFoundError("Could not find project root containing 'dataset/'")
 
 
+def load_target_user_ids(results_dir: Path) -> list:
+    with open(results_dir / "target_users.json", "r", encoding="utf-8") as f:
+        target_data = json.load(f)
+    return [
+        int(user["user_id"])
+        for group in ["low_activity", "medium_activity", "high_activity"]
+        for user in target_data[group]
+    ]
+
+
 def build_rating_matrix(train_df: pd.DataFrame):
-    """
-    Converts (user_id, book_id, rating) rows into a 2D NumPy matrix R (users x books),
-    with NaN for unrated entries, plus lookup dictionaries for fast indexing.
-    """
+    """Builds 2D rating matrix R (users x books) with NaN for unrated entries."""
     users = sorted(train_df["user_id"].unique())
     books = sorted(train_df["book_id"].unique())
 
@@ -35,13 +53,14 @@ def compute_user_similarities(R: np.ndarray, target_idx: int):
     """
     Computes Raw Cosine, Mean-Centered Cosine (MCS), and Pearson Correlation (PCC)
     between target_idx and all other users in matrix R.
-    Returns 3 similarity arrays and an overlap count array.
+    - Raw Cosine: co-rated items ONLY in BOTH numerator and denominator (Lecture 6, Slide 7).
+    - MCS: full user means across all rated items (Lecture 6, Slide 14).
+    - PCC: co-rated item means computed on-the-fly (Lecture 6, Slide 22).
     """
     num_users = R.shape[0]
     target_vec = R[target_idx]
     target_rated = ~np.isnan(target_vec)
     target_mean = np.nanmean(target_vec)
-    target_norm_raw = np.sqrt(np.nansum(target_vec ** 2))
 
     raw_cos = np.full(num_users, np.nan)
     mcs = np.full(num_users, np.nan)
@@ -63,10 +82,10 @@ def compute_user_similarities(R: np.ndarray, target_idx: int):
         r_u = target_vec[common]
         r_v = other_vec[common]
 
-        # 1. Raw Cosine Similarity
-        other_norm_raw = np.sqrt(np.nansum(other_vec ** 2))
-        if target_norm_raw > 0 and other_norm_raw > 0:
-            raw_cos[v] = np.sum(r_u * r_v) / (target_norm_raw * other_norm_raw)
+        # 1. Raw Cosine Similarity (co-rated items only in numerator & denominator)
+        denom_raw = np.sqrt(np.sum(r_u ** 2)) * np.sqrt(np.sum(r_v ** 2))
+        if denom_raw > 0:
+            raw_cos[v] = np.sum(r_u * r_v) / denom_raw
 
         # 2. Mean-Centered Cosine (uses full user means)
         other_mean = np.nanmean(other_vec)
@@ -87,97 +106,50 @@ def compute_user_similarities(R: np.ndarray, target_idx: int):
     return raw_cos, mcs, pcc, overlaps
 
 
-def get_top_k_neighbors(sim_array: np.ndarray, users: list, k: int = 10):
-    """Returns Top-k (user_id, similarity) sorted descending by similarity."""
-    valid_indices = np.where(~np.isnan(sim_array))[0]
+def apply_discount(sim_array: np.ndarray, overlaps: np.ndarray, beta: int) -> np.ndarray:
+    """Applies Significance Weighting: sim * min(|I_uv|, beta) / beta."""
+    discount_weight = np.minimum(overlaps, beta) / float(beta)
+    return sim_array * discount_weight
+
+
+def get_top_k_positive_indices(sim_array: np.ndarray, k: int) -> list:
+    """Returns Top-k (matrix_idx, similarity) for POSITIVELY similar users only (sim > 0)."""
+    valid_indices = np.where((~np.isnan(sim_array)) & (sim_array > 0))[0]
     sorted_indices = valid_indices[np.argsort(-sim_array[valid_indices])]
     top_indices = sorted_indices[:k]
-    return [(int(users[i]), float(sim_array[i])) for i in top_indices]
+    return [(int(i), float(sim_array[i])) for i in top_indices]
 
 
-def analyze_ranking_reversals(R, users, user_to_idx, target_user_ids, results_dir: Path, k: int = 10):
+def predict_rating_raw_cosine(R: np.ndarray, item_idx: int, top_neighbors_idx_sim: list) -> float:
     """
-    Case Study 1 (Tasks 1-3):
-    Finds Top-10 neighbors under Raw Cosine, MCS, and PCC for all 30 target users,
-    identifies 5 ranking reversal cases, and prints 2 detailed examples.
+    Raw Cosine weighted-sum prediction WITHOUT mean-centering (Lecture 6, Slide 8).
     """
-    reversal_cases = []
+    num = 0.0
+    den = 0.0
+    for v_idx, sim in top_neighbors_idx_sim:
+        if sim <= 0 or np.isnan(sim):
+            continue
+        r_vi = R[v_idx, item_idx]
+        if not np.isnan(r_vi):
+            num += sim * r_vi
+            den += abs(sim)
 
-    for uid in target_user_ids:
-        t_idx = user_to_idx[uid]
-        raw_cos, mcs, pcc, overlaps = compute_user_similarities(R, t_idx)
+    if den == 0.0:
+        return np.nan
+    return float(np.clip(num / den, 1.0, 5.0))
 
-        top_raw = get_top_k_neighbors(raw_cos, users, k)
-        top_mcs = get_top_k_neighbors(mcs, users, k)
-        top_pcc = get_top_k_neighbors(pcc, users, k)
 
-        raw_ids = [u for u, _ in top_raw]
-        mcs_ids = [u for u, _ in top_mcs]
-        pcc_ids = [u for u, _ in top_pcc]
-
-        # Check if neighbor order or membership changed across the 3 methods
-        if raw_ids != mcs_ids or mcs_ids != pcc_ids:
-            reversal_cases.append({
-                "target_user_id": int(uid),
-                "target_mean_rating": round(float(np.nanmean(R[t_idx])), 4),
-                "target_rated_count": int(np.sum(~np.isnan(R[t_idx]))),
-                "top10_raw_cosine": top_raw,
-                "top10_mcs": top_mcs,
-                "top10_pcc": top_pcc,
-            })
-
-    print(f"\n=== CASE STUDY 1: RANKING REVERSAL ANALYSIS ===")
-    print(f"Target users with changed Top-{k} neighbor rankings: {len(reversal_cases)} / {len(target_user_ids)}")
-
-    # Save first 5 reversal cases
-    five_cases = reversal_cases[:5]
-    with open(results_dir / "s2_p1_ranking_reversals_5cases.json", "w", encoding="utf-8") as f:
-        json.dump(five_cases, f, indent=2)
-
-    # Print detailed breakdown for the first 2 cases
-    for case in five_cases[:2]:
-        uid = case["target_user_id"]
-        print(f"\n--- Detailed Case: Target User {uid} (mean={case['target_mean_rating']}, rated={case['target_rated_count']}) ---")
-        print("  Top-5 Raw Cosine:", [(u, round(s, 4)) for u, s in case["top10_raw_cosine"][:5]])
-        print("  Top-5 MCS       :", [(u, round(s, 4)) for u, s in case["top10_mcs"][:5]])
-        print("  Top-5 PCC       :", [(u, round(s, 4)) for u, s in case["top10_pcc"][:5]])
-
-def print_two_detailed_examples(R, users, user_to_idx, five_cases: list):
+def predict_rating_mean_centered(
+    R: np.ndarray,
+    user_means: np.ndarray,
+    target_idx: int,
+    item_idx: int,
+    top_neighbors_idx_sim: list,
+) -> float:
     """
-    Task 3:
-    Prints detailed numerical evidence (co-rated count, neighbor mean, and sample ratings)
-    for 2 ranking reversal cases so you can explain why rankings shifted.
+    Mean-centered weighted-average prediction for MCS and PCC (Lecture 6, Slides 15 & 23).
     """
-    print("\n=== TASK 3: DETAILED NUMERICAL EVIDENCE FOR 2 CASES ===")
-    for case in five_cases[:2]:
-        u_id = case["target_user_id"]
-        u_idx = user_to_idx[u_id]
-        u_vec = R[u_idx]
-        u_mean = np.nanmean(u_vec)
-        print(f"\nTarget User {u_id} | Mean Rating = {u_mean:.4f} | Total Rated = {np.sum(~np.isnan(u_vec))}")
-
-        for method_name, key in [("Raw Cosine", "top10_raw_cosine"), ("MCS", "top10_mcs"), ("PCC", "top10_pcc")]:
-            top_v_id, top_sim = case[key][0]
-            v_idx = user_to_idx[top_v_id]
-            v_vec = R[v_idx]
-            common = (~np.isnan(u_vec)) & (~np.isnan(v_vec))
-            n_common = int(np.sum(common))
-            v_mean = float(np.nanmean(v_vec))
-            sample_u = u_vec[common][:3].tolist()
-            sample_v = v_vec[common][:3].tolist()
-            print(
-                f"  #1 Neighbor under {method_name:<10}: User {top_v_id} | sim={top_sim:.4f} | "
-                f"co_rated={n_common} | neighbor_mean={v_mean:.4f} | sample_u={sample_u} vs sample_v={sample_v}"
-            )
-
-
-def predict_rating_user_based(R: np.ndarray, target_idx: int, item_idx: int, top_neighbors_idx_sim: list):
-    """
-    Predicts rating r_hat(u, i) using Mean-Centered Weighted Average over
-    positive-similarity Top-k neighbors who rated item i.
-    Returns np.nan if no valid neighbor rated item i.
-    """
-    u_mean = np.nanmean(R[target_idx])
+    u_mean = user_means[target_idx]
     num = 0.0
     den = 0.0
 
@@ -186,104 +158,50 @@ def predict_rating_user_based(R: np.ndarray, target_idx: int, item_idx: int, top
             continue
         r_vi = R[v_idx, item_idx]
         if not np.isnan(r_vi):
-            v_mean = np.nanmean(R[v_idx])
-            num += sim * (r_vi - v_mean)
+            num += sim * (r_vi - user_means[v_idx])
             den += abs(sim)
 
     if den == 0.0:
         return np.nan
-
-    pred = u_mean + (num / den)
-    return float(np.clip(pred, 1.0, 5.0))
+    return float(np.clip(u_mean + (num / den), 1.0, 5.0))
 
 
-def evaluate_similarity_methods(
-    train_df: pd.DataFrame, eval_df: pd.DataFrame, target_user_ids: list, results_dir: Path, k: int = 10
-):
-    """
-    Task 4:
-    Predicts ratings for the 30 target users using Raw Cosine, MCS, and PCC (k=10, no discount),
-    and computes MAE, RMSE, and Coverage %.
-    """
-    R, users, books, u2idx, b2idx = build_rating_matrix(train_df)
-    target_eval = eval_df[eval_df["user_id"].isin(target_user_ids)].copy()
-
-    # Precompute Top-k neighbors (as matrix indices) for each target user under all 3 methods
-    neighbors_cache = {"Raw_Cosine": {}, "MCS": {}, "PCC": {}}
-    for uid in target_user_ids:
-        t_idx = u2idx[uid]
-        raw_cos, mcs, pcc, _ = compute_user_similarities(R, t_idx)
-
-        for name, arr in [("Raw_Cosine", raw_cos), ("MCS", mcs), ("PCC", pcc)]:
-            valid = np.where(~np.isnan(arr))[0]
-            top_idx = valid[np.argsort(-arr[valid])][:k]
-            neighbors_cache[name][uid] = [(int(i), float(arr[i])) for i in top_idx]
-
-    summary_rows = []
-    for name in ["Raw_Cosine", "MCS", "PCC"]:
-        errors = []
-        total_cases = len(target_eval)
-
-        for row in target_eval.itertuples(index=False):
-            uid = int(row.user_id)
-            bid = int(row.book_id)
-            actual = float(row.rating)
-
-            if bid not in b2idx:
-                continue
-
-            pred = predict_rating_user_based(R, u2idx[uid], b2idx[bid], neighbors_cache[name][uid])
-            if not np.isnan(pred):
-                errors.append(pred - actual)
-
-        errors_arr = np.array(errors, dtype=np.float64)
-        mae = float(np.mean(np.abs(errors_arr)))
-        rmse = float(np.sqrt(np.mean(errors_arr ** 2)))
-        coverage = (len(errors_arr) / total_cases) * 100.0
-
-        summary_rows.append({
-            "similarity_method": name,
-            "k": k,
-            "evaluated_pairs": total_cases,
-            "predicted_pairs": len(errors_arr),
-            "MAE": round(mae, 4),
-            "RMSE": round(rmse, 4),
-            "Coverage_percent": round(coverage, 2),
-        })
-
-    results_df = pd.DataFrame(summary_rows)
-    results_df.to_csv(results_dir / "s2_p1_case1_similarity_comparison.csv", index=False)
-
-    print("\n=== TASK 4: CASE STUDY 1 PREDICTION COMPARISON (k=10, NO DISCOUNT) ===")
-    print(results_df.to_string(index=False))
-    return results_df
-
-def apply_discount(sim_array: np.ndarray, overlaps: np.ndarray, beta: int) -> np.ndarray:
-    """Applies Significance Weighting: sim * min(|I_uv|, beta) / beta."""
-    discount_weight = np.minimum(overlaps, beta) / float(beta)
-    return sim_array * discount_weight
+def predict_by_method(
+    method: str,
+    R: np.ndarray,
+    user_means: np.ndarray,
+    target_idx: int,
+    item_idx: int,
+    top_neighbors_idx_sim: list,
+) -> float:
+    """Dispatches to the exact lecture prediction formula for each similarity method."""
+    if method == "Raw_Cosine":
+        return predict_rating_raw_cosine(R, item_idx, top_neighbors_idx_sim)
+    return predict_rating_mean_centered(R, user_means, target_idx, item_idx, top_neighbors_idx_sim)
 
 
-def run_case_study_2_discounting(
+def run_case_study_1(
     train_df: pd.DataFrame,
-    val_df: pd.DataFrame,
+    eval_df: pd.DataFrame,
     target_user_ids: list,
     results_dir: Path,
-    betas=(5, 10, 20, 40),
     k: int = 10,
 ):
     """
-    Case Study 2 (Tasks 5-8):
-    1. Applies discount factors beta in {5, 10, 20, 40} to Raw Cosine, MCS, and PCC.
-    2. Measures Top-10 neighbor replacement rate vs. undiscouted baseline.
-    3. Evaluates MAE, RMSE, and Coverage on validation set to select best (method, beta).
-    4. Finds 2 examples where discounting helps and 2 where it hurts, plus checks negative sims.
+    Case Study 1:
+    - Computes similarities and Top-k POSITIVE neighbors for all 30 target users.
+    - Identifies and saves at least 5 ranking reversal cases + 2 detailed examples.
+    - Evaluates Raw Cosine, MCS, and PCC on eval_df with NO discounting.
     """
+    t0 = time.perf_counter()
     R, users, books, u2idx, b2idx = build_rating_matrix(train_df)
-    target_val = val_df[val_df["user_id"].isin(target_user_ids)].copy()
+    user_means = np.nanmean(R, axis=1)
+    target_eval = eval_df[eval_df["user_id"].isin(target_user_ids)].copy()
 
-    # Precompute raw similarities and overlaps for all 30 target users once
     base_sims = {}
+    neighbors_cache = {"Raw_Cosine": {}, "MCS": {}, "PCC": {}}
+    reversal_cases = []
+
     for uid in target_user_ids:
         t_idx = u2idx[uid]
         raw_cos, mcs, pcc, overlaps = compute_user_similarities(R, t_idx)
@@ -294,301 +212,380 @@ def run_case_study_2_discounting(
             "overlaps": overlaps,
         }
 
-    # Baseline (beta = None / undiscouted) Top-10 neighbor sets & per-pair predictions
-    baseline_top10 = {"Raw_Cosine": {}, "MCS": {}, "PCC": {}}
-    baseline_preds = {"Raw_Cosine": {}, "MCS": {}, "PCC": {}}
+        top_raw = get_top_k_positive_indices(raw_cos, k)
+        top_mcs = get_top_k_positive_indices(mcs, k)
+        top_pcc = get_top_k_positive_indices(pcc, k)
 
+        neighbors_cache["Raw_Cosine"][uid] = top_raw
+        neighbors_cache["MCS"][uid] = top_mcs
+        neighbors_cache["PCC"][uid] = top_pcc
+
+        raw_ids = [users[i] for i, _ in top_raw]
+        mcs_ids = [users[i] for i, _ in top_mcs]
+        pcc_ids = [users[i] for i, _ in top_pcc]
+
+        if raw_ids != mcs_ids or mcs_ids != pcc_ids:
+            reversal_cases.append({
+                "target_user_id": int(uid),
+                "target_mean_rating": float(user_means[t_idx]),
+                "target_rated_count": int(np.sum(~np.isnan(R[t_idx]))),
+                "top10_raw_cosine": [(int(users[i]), float(s)) for i, s in top_raw],
+                "top10_mcs": [(int(users[i]), float(s)) for i, s in top_mcs],
+                "top10_pcc": [(int(users[i]), float(s)) for i, s in top_pcc],
+            })
+
+    sim_build_time = time.perf_counter() - t0
+
+    five_cases = reversal_cases[:5]
+    with open(results_dir / "s2_p1_ranking_reversals_5cases.json", "w", encoding="utf-8") as f:
+        json.dump(five_cases, f, indent=2)
+
+    # Save 2 detailed numerical examples
+    detailed_rows = []
+    for case in five_cases[:2]:
+        u_id = case["target_user_id"]
+        u_idx = u2idx[u_id]
+        u_vec = R[u_idx]
+        for method_name, key in [("Raw_Cosine", "top10_raw_cosine"), ("MCS", "top10_mcs"), ("PCC", "top10_pcc")]:
+            v_id, sim_val = case[key][0]
+            v_idx = u2idx[v_id]
+            v_vec = R[v_idx]
+            common = (~np.isnan(u_vec)) & (~np.isnan(v_vec))
+            detailed_rows.append({
+                "target_user_id": u_id,
+                "target_mean": float(user_means[u_idx]),
+                "method": method_name,
+                "top1_neighbor_id": v_id,
+                "similarity": float(sim_val),
+                "co_rated_count": int(np.sum(common)),
+                "neighbor_mean": float(user_means[v_idx]),
+                "sample_u_ratings": u_vec[common][:5].tolist(),
+                "sample_v_ratings": v_vec[common][:5].tolist(),
+            })
+    pd.DataFrame(detailed_rows).to_csv(results_dir / "s2_p1_detailed_reversal_2cases.csv", index=False)
+
+    print(f"\n=== CASE STUDY 1: RANKING REVERSALS (POSITIVE NEIGHBORS ONLY, sim_build={sim_build_time:.2f}s) ===")
+    print(f"Target users with changed Top-{k} rankings: {len(reversal_cases)} / {len(target_user_ids)}")
+
+    # Evaluate prediction accuracy (no discount)
+    summary_rows = []
+    total_cases = len(target_eval)
     for method in ["Raw_Cosine", "MCS", "PCC"]:
-        for uid in target_user_ids:
-            arr = base_sims[uid][method]
-            valid = np.where(~np.isnan(arr))[0]
-            top_idx = valid[np.argsort(-arr[valid])][:k]
-            baseline_top10[method][uid] = [(int(i), float(arr[i])) for i in top_idx]
+        t_p = time.perf_counter()
+        errors = []
+        for row in target_eval.itertuples(index=False):
+            uid, bid, actual = int(row.user_id), int(row.book_id), float(row.rating)
+            if bid not in b2idx:
+                continue
+            pred = predict_by_method(method, R, user_means, u2idx[uid], b2idx[bid], neighbors_cache[method][uid])
+            if not np.isnan(pred):
+                errors.append(pred - actual)
+        pred_time = time.perf_counter() - t_p
 
-        for row in target_val.itertuples(index=False):
-            uid, bid = int(row.user_id), int(row.book_id)
-            if bid in b2idx:
-                baseline_preds[method][(uid, bid)] = predict_rating_user_based(
-                    R, u2idx[uid], b2idx[bid], baseline_top10[method][uid]
-                )
+        err_arr = np.array(errors, dtype=np.float64)
+        summary_rows.append({
+            "similarity_method": method,
+            "k": k,
+            "beta": "None",
+            "requested_pairs": total_cases,
+            "predicted_pairs": int(len(err_arr)),
+            "MAE": float(np.mean(np.abs(err_arr))),
+            "RMSE": float(np.sqrt(np.mean(err_arr ** 2))),
+            "Coverage_percent": float((len(err_arr) / total_cases) * 100.0),
+            "pred_time_sec": float(pred_time),
+        })
+
+    df_case1 = pd.DataFrame(summary_rows)
+    df_case1.to_csv(results_dir / "s2_p1_case1_similarity_comparison.csv", index=False)
+    print("\n=== CASE STUDY 1: PREDICTION COMPARISON (k=10, NO DISCOUNT) ===")
+    print(df_case1.round(4).to_string(index=False))
+
+    return R, users, books, u2idx, b2idx, user_means, base_sims, neighbors_cache
+
+
+def run_case_study_2_discounting(
+    R, user_means, u2idx, b2idx, base_sims, baseline_top10,
+    val_df: pd.DataFrame, target_user_ids: list, results_dir: Path,
+    betas=(5, 10, 20, 40), k: int = 10,
+):
+    """Case Study 2: Tests discount factors beta in {5, 10, 20, 40} on validation set."""
+    target_val = val_df[val_df["user_id"].isin(target_user_ids)].copy()
+    total_cases = len(target_val)
+
+    # Baseline predictions for MCS to extract helped/hurt examples
+    baseline_mcs_preds = {}
+    for row in target_val.itertuples(index=False):
+        uid, bid = int(row.user_id), int(row.book_id)
+        if bid in b2idx:
+            baseline_mcs_preds[(uid, bid)] = predict_by_method(
+                "MCS", R, user_means, u2idx[uid], b2idx[bid], baseline_top10["MCS"][uid]
+            )
 
     rows = []
-    # Keep track of MCS (beta=20) predictions to extract helpful/harmful examples
     example_preds = {}
 
     for method in ["Raw_Cosine", "MCS", "PCC"]:
         for beta in betas:
             replaced_counts = []
-            errors = []
-            total_cases = len(target_val)
-
             top_discounted = {}
+
             for uid in target_user_ids:
                 disc_arr = apply_discount(base_sims[uid][method], base_sims[uid]["overlaps"], beta)
-                valid = np.where(~np.isnan(disc_arr))[0]
-                top_idx = valid[np.argsort(-disc_arr[valid])][:k]
-                top_discounted[uid] = [(int(i), float(disc_arr[i])) for i in top_idx]
+                top_d = get_top_k_positive_indices(disc_arr, k)
+                top_discounted[uid] = top_d
 
-                # Task 5: Count how many of the Top-10 neighbors changed
                 old_set = {idx for idx, _ in baseline_top10[method][uid]}
-                new_set = {idx for idx, _ in top_discounted[uid]}
+                new_set = {idx for idx, _ in top_d}
                 replaced_counts.append(len(old_set - new_set))
 
+            t_p = time.perf_counter()
+            errors = []
             for row in target_val.itertuples(index=False):
                 uid, bid, actual = int(row.user_id), int(row.book_id), float(row.rating)
                 if bid not in b2idx:
                     continue
-                pred = predict_rating_user_based(R, u2idx[uid], b2idx[bid], top_discounted[uid])
-                if method == "MCS" and beta == 20:
+                pred = predict_by_method(method, R, user_means, u2idx[uid], b2idx[bid], top_discounted[uid])
+                if method == "MCS" and beta == 10:
                     example_preds[(uid, bid)] = (pred, actual)
                 if not np.isnan(pred):
                     errors.append(pred - actual)
+            pred_time = time.perf_counter() - t_p
 
+            avg_replaced = float(np.mean(replaced_counts))
             err_arr = np.array(errors, dtype=np.float64)
             rows.append({
                 "method": method,
                 "beta": beta,
-                "avg_neighbors_replaced_out_of_10": round(float(np.mean(replaced_counts)), 2),
-                "MAE": round(float(np.mean(np.abs(err_arr))), 4),
-                "RMSE": round(float(np.sqrt(np.mean(err_arr ** 2))), 4),
-                "Coverage_percent": round((len(err_arr) / total_cases) * 100.0, 2),
+                "k": k,
+                "avg_neighbors_replaced": avg_replaced,
+                "pct_neighbors_replaced": (avg_replaced / k) * 100.0,
+                "requested_pairs": total_cases,
+                "predicted_pairs": int(len(err_arr)),
+                "MAE": float(np.mean(np.abs(err_arr))),
+                "RMSE": float(np.sqrt(np.mean(err_arr ** 2))),
+                "Coverage_percent": float((len(err_arr) / total_cases) * 100.0),
+                "pred_time_sec": float(pred_time),
             })
 
     df_case2 = pd.DataFrame(rows)
     df_case2.to_csv(results_dir / "s2_p1_case2_discount_factor.csv", index=False)
-
     print("\n=== CASE STUDY 2: DISCOUNT FACTOR RESULTS (VALIDATION SET, k=10) ===")
-    print(df_case2.to_string(index=False))
+    print(df_case2.round(4).to_string(index=False))
 
-    # Task 7: Find 2 examples where discounting (MCS, beta=20) helps and 2 where it hurts
+    # Save helped & hurt examples (MCS, beta=10 vs no discount)
     helped, hurt = [], []
     for (uid, bid), (new_p, actual) in example_preds.items():
-        old_p = baseline_preds["MCS"].get((uid, bid), np.nan)
+        old_p = baseline_mcs_preds.get((uid, bid), np.nan)
         if not np.isnan(old_p) and not np.isnan(new_p):
-            old_err = abs(old_p - actual)
-            new_err = abs(new_p - actual)
-            diff = old_err - new_err  # positive means discounting improved accuracy
-            record = {
+            diff = abs(old_p - actual) - abs(new_p - actual)
+            rec = {
                 "user_id": uid,
                 "book_id": bid,
                 "actual": actual,
-                "pred_no_discount": round(old_p, 4),
-                "pred_beta_20": round(new_p, 4),
-                "error_reduction": round(diff, 4),
+                "pred_no_discount": float(old_p),
+                "pred_beta_10": float(new_p),
+                "error_reduction": float(diff),
             }
-            if diff > 0.25:
-                helped.append(record)
-            elif diff < -0.25:
-                hurt.append(record)
+            if diff > 0:
+                helped.append(rec)
+            elif diff < 0:
+                hurt.append(rec)
 
     helped.sort(key=lambda x: -x["error_reduction"])
     hurt.sort(key=lambda x: x["error_reduction"])
-
-    print("\n=== TASK 7: EXAMPLES WHERE DISCOUNTING HELPED (MCS, beta=20) ===")
-    for item in helped[:2]:
-        print(" ", item)
-
-    print("\n=== TASK 7: EXAMPLES WHERE DISCOUNTING HURT (MCS, beta=20) ===")
-    for item in hurt[:2]:
-        print(" ", item)
-
-    # Task 8: Check effect on negative / undefined similarities
-    sample_uid = target_user_ids[0]
-    mcs_raw = base_sims[sample_uid]["MCS"]
-    mcs_disc = apply_discount(mcs_raw, base_sims[sample_uid]["overlaps"], 20)
-    neg_mask = (~np.isnan(mcs_raw)) & (mcs_raw < 0)
-    nan_count_before = int(np.isnan(mcs_raw).sum())
-    nan_count_after = int(np.isnan(mcs_disc).sum())
-    print("\n=== TASK 8: NEGATIVE & UNDEFINED SIMILARITIES CHECK ===")
-    print(f"  Undefined (NaN) count before discount: {nan_count_before} | after discount: {nan_count_after}")
-    print(f"  Negative similarities remain negative after discount: {bool(np.all(mcs_disc[neg_mask] < 0))}")
-    print("  Note: Discount weight min(|I_uv|, beta)/beta is strictly > 0 for |I_uv| >= 1, so signs never flip and NaNs stay NaN.")
+    with open(results_dir / "s2_p1_discount_helped_hurt_examples.json", "w", encoding="utf-8") as f:
+        json.dump({"helped_top5": helped[:5], "hurt_top5": hurt[:5]}, f, indent=2)
 
     return df_case2
 
-def run_case_study_3_neighborhood_size(
-    train_df: pd.DataFrame,
-    val_df: pd.DataFrame,
-    target_user_ids: list,
-    results_dir: Path,
-    method: str = "MCS",
-    beta: int = 10,
-    k_values=(5, 10, 20, 40),
-):
-    """
-    Case Study 3 (Tasks 9 & 10):
-    Evaluates neighborhood sizes k in {5, 10, 20, 40} on validation set,
-    finds users harmed by larger k, and selects the optimal k.
-    """
-    R, users, books, u2idx, b2idx = build_rating_matrix(train_df)
-    target_val = val_df[val_df["user_id"].isin(target_user_ids)].copy()
 
-    # Precompute discounted similarities sorted descending for each target user
+def run_case_study_3_k_sensitivity(
+    R, user_means, u2idx, b2idx, base_sims,
+    val_df: pd.DataFrame, target_user_ids: list, results_dir: Path,
+    method: str = "MCS", beta: int = 10, k_values=(5, 10, 20, 40),
+):
+    """Case Study 3: Tests k in {5, 10, 20, 40} and tracks users harmed by larger k."""
+    target_val = val_df[val_df["user_id"].isin(target_user_ids)].copy()
+    total_cases = len(target_val)
+
     sorted_neighbors = {}
     for uid in target_user_ids:
-        t_idx = u2idx[uid]
-        raw_cos, mcs, pcc, overlaps = compute_user_similarities(R, t_idx)
-        sim_map = {"Raw_Cosine": raw_cos, "MCS": mcs, "PCC": pcc}
-        disc_arr = apply_discount(sim_map[method], overlaps, beta)
-
-        valid = np.where(~np.isnan(disc_arr))[0]
-        top_idx = valid[np.argsort(-disc_arr[valid])]
-        sorted_neighbors[uid] = [(int(i), float(disc_arr[i])) for i in top_idx]
+        disc_arr = apply_discount(base_sims[uid][method], base_sims[uid]["overlaps"], beta)
+        sorted_neighbors[uid] = get_top_k_positive_indices(disc_arr, max(k_values))
 
     rows = []
     user_errors_by_k = {k: {uid: [] for uid in target_user_ids} for k in k_values}
 
     for k in k_values:
+        t_p = time.perf_counter()
         errors = []
-        total_cases = len(target_val)
-
+        evidence_counts = []
         for row in target_val.itertuples(index=False):
             uid, bid, actual = int(row.user_id), int(row.book_id), float(row.rating)
             if bid not in b2idx:
                 continue
-
-            pred = predict_rating_user_based(R, u2idx[uid], b2idx[bid], sorted_neighbors[uid][:k])
+            b_idx = b2idx[bid]
+            top_k = sorted_neighbors[uid][:k]
+            n_evid = sum(1 for v_idx, s in top_k if s > 0 and not np.isnan(R[v_idx, b_idx]))
+            evidence_counts.append(n_evid)
+            pred = predict_by_method(method, R, user_means, u2idx[uid], b_idx, top_k)
             if not np.isnan(pred):
-                err = abs(pred - actual)
                 errors.append(pred - actual)
-                user_errors_by_k[k][uid].append(err)
+                user_errors_by_k[k][uid].append(abs(pred - actual))
+        pred_time = time.perf_counter() - t_p
 
         err_arr = np.array(errors, dtype=np.float64)
         rows.append({
             "method": method,
             "beta": beta,
             "k": k,
-            "MAE": round(float(np.mean(np.abs(err_arr))), 4),
-            "RMSE": round(float(np.sqrt(np.mean(err_arr ** 2))), 4),
-            "Coverage_percent": round((len(err_arr) / total_cases) * 100.0, 2),
+            "avg_rating_evidence_per_pair": float(np.mean(evidence_counts)),
+            "requested_pairs": total_cases,
+            "predicted_pairs": int(len(err_arr)),
+            "MAE": float(np.mean(np.abs(err_arr))),
+            "RMSE": float(np.sqrt(np.mean(err_arr ** 2))),
+            "Coverage_percent": float((len(err_arr) / total_cases) * 100.0),
+            "pred_time_sec": float(pred_time),
         })
 
     df_case3 = pd.DataFrame(rows)
     df_case3.to_csv(results_dir / f"s2_p1_case3_k_sensitivity_{method}.csv", index=False)
+    print(f"\n=== CASE STUDY 3: k SENSITIVITY ({method}, beta={beta}) ===")
+    print(df_case3.round(4).to_string(index=False))
 
-    print(f"\n=== CASE STUDY 3: NEIGHBORHOOD SIZE k ({method}, beta={beta}) ===")
-    print(df_case3.to_string(index=False))
-
-    # Task 10: Find users where increasing k from 10 to 40 hurt MAE
-    harmed_users = []
+    # Save users harmed when increasing k from 10 to 40
+    harmed = []
     for uid in target_user_ids:
-        e10 = user_errors_by_k[10][uid]
-        e40 = user_errors_by_k[40][uid]
-        if len(e10) > 0 and len(e40) > 0:
-            mae10 = float(np.mean(e10))
-            mae40 = float(np.mean(e40))
-            if mae40 - mae10 > 0.10:
-                harmed_users.append((uid, round(mae10, 4), round(mae40, 4), round(mae40 - mae10, 4)))
+        e10, e40 = user_errors_by_k[10][uid], user_errors_by_k[40][uid]
+        if e10 and e40:
+            m10, m40 = float(np.mean(e10)), float(np.mean(e40))
+            if m40 > m10:
+                harmed.append({"user_id": uid, "MAE_k10": m10, "MAE_k40": m40, "degradation": m40 - m10})
+    harmed.sort(key=lambda x: -x["degradation"])
+    pd.DataFrame(harmed).to_csv(results_dir / f"s2_p1_harmed_users_k40_{method}.csv", index=False)
 
-    harmed_users.sort(key=lambda x: -x[3])
-    print(f"\n=== TASK 10: USERS WHERE k=40 HURT ACCURACY VS k=10 ({len(harmed_users)} users) ===")
-    for uid, m10, m40, diff in harmed_users[:5]:
-        print(f"  User {uid}: MAE(k=10)={m10} -> MAE(k=40)={m40} (degradation: +{diff})")
-
-    best_row = df_case3.sort_values(by=["MAE", "RMSE"]).iloc[0]
-    return int(best_row["k"]), df_case3
+    best_k = int(df_case3.sort_values(by=["MAE", "RMSE"]).iloc[0]["k"])
+    return best_k, df_case3
 
 
-def evaluate_final_on_test(
+def evaluate_final_test_suite(
     train_full_df: pd.DataFrame,
     test_df: pd.DataFrame,
     target_user_ids: list,
     results_dir: Path,
-    method: str,
-    beta: int,
-    k: int,
+    selected_configs: list,
 ):
     """
-    Final Evaluation:
-    Trains on train_full.csv and evaluates on test.csv using the winning
-    (method, beta, k) hyperparameters. Saves baseline metrics for Section 3 comparison.
+    Evaluates frozen configurations (before & after discounting) on test.csv.
+    Also writes s2_p1_final_test_baseline.json for MCS (beta=10, k=40) for Section 3.
     """
     R_full, users, books, u2idx, b2idx = build_rating_matrix(train_full_df)
+    user_means = np.nanmean(R_full, axis=1)
     target_test = test_df[test_df["user_id"].isin(target_user_ids)].copy()
+    total_cases = len(target_test)
 
-    errors = []
+    # Precompute full similarities once for the 30 target users
+    full_sims = {}
     for uid in target_user_ids:
-        t_idx = u2idx[uid]
-        raw_cos, mcs, pcc, overlaps = compute_user_similarities(R_full, t_idx)
-        sim_map = {"Raw_Cosine": raw_cos, "MCS": mcs, "PCC": pcc}
-        disc_arr = apply_discount(sim_map[method], overlaps, beta)
+        raw_cos, mcs, pcc, overlaps = compute_user_similarities(R_full, u2idx[uid])
+        full_sims[uid] = {"Raw_Cosine": raw_cos, "MCS": mcs, "PCC": pcc, "overlaps": overlaps}
 
-        valid = np.where(~np.isnan(disc_arr))[0]
-        top_idx = valid[np.argsort(-disc_arr[valid])][:k]
-        top_neighbors = [(int(i), float(disc_arr[i])) for i in top_idx]
+    rows = []
+    for method, beta, k in selected_configs:
+        t_p = time.perf_counter()
+        errors = []
+        per_pair = {}
+        for uid in target_user_ids:
+            arr = full_sims[uid][method]
+            if beta is not None:
+                arr = apply_discount(arr, full_sims[uid]["overlaps"], beta)
+            top_k = get_top_k_positive_indices(arr, k)
 
-        user_rows = target_test[target_test["user_id"] == uid]
-        for row in user_rows.itertuples(index=False):
-            bid, actual = int(row.book_id), float(row.rating)
-            if bid not in b2idx:
-                continue
-            pred = predict_rating_user_based(R_full, t_idx, b2idx[bid], top_neighbors)
-            if not np.isnan(pred):
-                errors.append(pred - actual)
+            user_rows = target_test[target_test["user_id"] == uid]
+            for row in user_rows.itertuples(index=False):
+                bid, actual = int(row.book_id), float(row.rating)
+                if bid not in b2idx:
+                    continue
+                pred = predict_by_method(method, R_full, user_means, u2idx[uid], b2idx[bid], top_k)
+                if not np.isnan(pred):
+                    errors.append(pred - actual)
+                    per_pair[(uid, bid)] = (pred, actual)
+        pred_time = time.perf_counter() - t_p
 
-    err_arr = np.array(errors, dtype=np.float64)
-    final_summary = {
-        "best_similarity_method": method,
-        "best_beta": beta,
-        "best_k": k,
-        "test_total_pairs": int(len(target_test)),
-        "test_predicted_pairs": int(len(err_arr)),
-        "test_MAE": round(float(np.mean(np.abs(err_arr))), 4),
-        "test_RMSE": round(float(np.sqrt(np.mean(err_arr ** 2))), 4),
-        "test_Coverage_percent": round((len(err_arr) / len(target_test)) * 100.0, 2),
-    }
+        err_arr = np.array(errors, dtype=np.float64)
+        res = {
+            "method": method,
+            "beta": beta if beta is not None else "None",
+            "k": k,
+            "test_total_pairs": total_cases,
+            "test_predicted_pairs": int(len(err_arr)),
+            "test_MAE": float(np.mean(np.abs(err_arr))),
+            "test_RMSE": float(np.sqrt(np.mean(err_arr ** 2))),
+            "test_Coverage_percent": float((len(err_arr) / total_cases) * 100.0),
+            "pred_time_sec": float(pred_time),
+        }
+        rows.append(res)
 
-    with open(results_dir / "s2_p1_final_test_baseline.json", "w", encoding="utf-8") as f:
-        json.dump(final_summary, f, indent=2)
+        if method == "MCS" and beta == 10 and k == 40:
+            baseline_json = {
+                "best_similarity_method": method,
+                "best_beta": beta,
+                "best_k": k,
+                "test_total_pairs": total_cases,
+                "test_predicted_pairs": int(len(err_arr)),
+                "test_MAE": round(res["test_MAE"], 4),
+                "test_RMSE": round(res["test_RMSE"], 4),
+                "test_Coverage_percent": round(res["test_Coverage_percent"], 2),
+            }
+            with open(results_dir / "s2_p1_final_test_baseline.json", "w", encoding="utf-8") as f:
+                json.dump(baseline_json, f, indent=2)
+            # Save per-pair predictions for identical-pair comparison with Item-Based CF
+            pd.DataFrame([
+                {"user_id": u, "book_id": b, "actual": a, "user_cf_pred": p}
+                for (u, b), (p, a) in per_pair.items()
+            ]).to_csv(results_dir / "s2_p1_mcs_beta10_k40_test_predictions.csv", index=False)
 
-    print("\n=== FINAL TEST SET EVALUATION (train_full -> test.csv) ===")
-    for key, val in final_summary.items():
-        print(f"  {key}: {val}")
+    df_test = pd.DataFrame(rows)
+    df_test.to_csv(results_dir / "s2_p1_final_test_comparison.csv", index=False)
+    print("\n=== FINAL TEST SET COMPARISON (train_full -> test.csv) ===")
+    print(df_test.round(4).to_string(index=False))
+    return df_test
 
-    return final_summary
 
 if __name__ == "__main__":
     root = get_project_root()
     out_dir = root / "results"
     train_sub = pd.read_csv(root / "dataset" / "train_sub.csv")
     val_df = pd.read_csv(root / "dataset" / "validation.csv")
-
-    with open(out_dir / "target_users.json", "r", encoding="utf-8") as f:
-        target_data = json.load(f)
-
-    target_users = [
-        user["user_id"]
-        for group in ["low_activity", "medium_activity", "high_activity"]
-        for user in target_data[group]
-    ]
-
-    R_sub, users_list, books_list, u2idx, b2idx = build_rating_matrix(train_sub)
-    analyze_ranking_reversals(R_sub, users_list, u2idx, target_users, out_dir, k=10)
-
-    with open(out_dir / "s2_p1_ranking_reversals_5cases.json", "r", encoding="utf-8") as f:
-        five_cases = json.load(f)
-    print_two_detailed_examples(R_sub, users_list, u2idx, five_cases)
-
-    evaluate_similarity_methods(train_sub, val_df, target_users, out_dir, k=10)
-
-    run_case_study_2_discounting(train_sub, val_df, target_users, out_dir, betas=(5, 10, 20, 40), k=10)
+    train_full = pd.read_csv(root / "dataset" / "train_full.csv")
     test_df = pd.read_csv(root / "dataset" / "test.csv")
 
-    # Run Case Study 3 on both top contenders (MCS beta=10 and Raw_Cosine beta=20)
-    best_k_mcs, _ = run_case_study_3_neighborhood_size(
-        train_sub, val_df, target_users, out_dir, method="MCS", beta=10, k_values=(5, 10, 20, 40)
-    )
-    best_k_raw, _ = run_case_study_3_neighborhood_size(
-        train_sub, val_df, target_users, out_dir, method="Raw_Cosine", beta=20, k_values=(5, 10, 20, 40)
+    target_users = load_target_user_ids(out_dir)
+
+    R_sub, users_list, books_list, u2idx, b2idx, u_means, base_sims, baseline_top10 = run_case_study_1(
+        train_sub, val_df, target_users, out_dir, k=10
     )
 
-    # Final evaluation on test.csv using MCS (consistent with Section 3 setup)
-    evaluate_final_on_test(
-        pd.read_csv(root / "dataset" / "train_full.csv"),
-        test_df,
-        target_users,
-        out_dir,
-        method="MCS",
-        beta=10,
-        k=best_k_mcs,
+    run_case_study_2_discounting(
+        R_sub, u_means, u2idx, b2idx, base_sims, baseline_top10,
+        val_df, target_users, out_dir, betas=(5, 10, 20, 40), k=10,
     )
+
+    best_k_mcs, _ = run_case_study_3_k_sensitivity(
+        R_sub, u_means, u2idx, b2idx, base_sims, val_df, target_users, out_dir,
+        method="MCS", beta=10, k_values=(5, 10, 20, 40),
+    )
+    best_k_raw, _ = run_case_study_3_k_sensitivity(
+        R_sub, u_means, u2idx, b2idx, base_sims, val_df, target_users, out_dir,
+        method="Raw_Cosine", beta=20, k_values=(5, 10, 20, 40),
+    )
+
+    frozen_configs = [
+        ("Raw_Cosine", None, 10),
+        ("MCS", None, 10),
+        ("PCC", None, 10),
+        ("Raw_Cosine", 20, best_k_raw),
+        ("MCS", 10, best_k_mcs),
+        ("PCC", 10, 10),
+    ]
+    evaluate_final_test_suite(train_full, test_df, target_users, out_dir, frozen_configs)
