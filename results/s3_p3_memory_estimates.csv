@@ -1,0 +1,11 @@
+structure,scope,entries,size_MB,vs_global_dense_pct
+"Dense global user-sim matrix (m x m, float64)",measured_dims (m=3000),9000000,68.66455078125,100.0
+Dense global upper triangle only (m(m-1)/2),measured_dims (m=3000),4498500,34.320831298828125,49.983333333333334
+Cluster-restricted dense matrices (actual K=10),measured_dims (m=3000),1120816,8.5511474609375,12.45351111111111
+Cluster-restricted upper triangle (actual K=10),measured_dims (m=3000),558908,4.264129638671875,6.2100888888888885
+Cluster-restricted dense matrices (balanced K=10),theoretical (m=3000),900000,6.866455078125,10.0
+Cluster-restricted dense matrices (extreme skew K=10),theoretical (m=3000),8946090,68.25325012207031,99.401
+Clustering metadata (features + centroids + labels),"measured_dims (m=3000, K=10)",12030,0.0917816162109375,0.13366666666666666
+"Sparse user_ratings Python dict (train_full, approx)",measured_runtime_obj (m=3000),289451,25.98000717163086,37.836127777777776
+"Projection: Dense global matrix (m=30,000, float64)",formula_scaling_10x,900000000,6866.455078125,100.0
+"Projection: Balanced clusters dense (m=30,000, K=10)",formula_scaling_10x,90000000,686.6455078125,10.0

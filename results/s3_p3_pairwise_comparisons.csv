@@ -1,0 +1,4 @@
+method,formula,unique_pairs,reduction_pct,reduction_factor
+global_user_cf,m*(m-1)/2,4498500,0.0,1.0
+strict_cluster_K10,sum(m_c*(m_c-1)/2),558908,87.57568078248305,8.048730739227206
+relaxed_boundary_K10_unique_pairs,C_cluster + |unique cross-cluster pairs|,1582487,64.8218961876181,2.8426773806040746

@@ -1,0 +1,5 @@
+method,formula_count,measured_saved_count,exact_match,reduction_pct,reduction_factor
+global_user_cf,89970.0,89970,True,0.0,1.0
+strict_cluster_K10_balanced_ideal,8970.0,11306,False,90.03001000333445,10.03010033444816
+strict_cluster_K10_actual,11306.0,11306,True,87.43358897410248,7.9577215637714485
+relaxed_boundary_K10_actual,23451.0,23451,True,73.93464488162721,3.8365101701419984
