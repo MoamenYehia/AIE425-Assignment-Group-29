@@ -70,7 +70,7 @@ def rank_neighbors(u, pool, ratings, means, k, beta):
         [row[1] for row in candidates]
     )
 
-    order = np.argsort(-weights)[:k]
+    order = np.argsort(-weights, kind="stable")[:k]
 
     return [
         candidates[j]
