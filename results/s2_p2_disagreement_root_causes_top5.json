@@ -1,0 +1,217 @@
+[
+  {
+    "user_id": 21150,
+    "book_id": 556,
+    "actual": 4.0,
+    "user_mean_rating": 4.3772,
+    "user_cf_pred": 2.1713,
+    "item_cf_pred": 4.5283,
+    "abs_pred_diff": 2.357,
+    "better_model": "Item-Based CF",
+    "item_cf_contributing_items_count": 9,
+    "item_cf_contributing_items_sample": [
+      {
+        "book_id": 675,
+        "sim": 0.4495,
+        "user_rating": 5.0,
+        "deviation_from_user_mean": 0.6228
+      },
+      {
+        "book_id": 818,
+        "sim": 0.4454,
+        "user_rating": 4.0,
+        "deviation_from_user_mean": -0.3772
+      },
+      {
+        "book_id": 305,
+        "sim": 0.4258,
+        "user_rating": 4.0,
+        "deviation_from_user_mean": -0.3772
+      },
+      {
+        "book_id": 237,
+        "sim": 0.4099,
+        "user_rating": 5.0,
+        "deviation_from_user_mean": 0.6228
+      },
+      {
+        "book_id": 160,
+        "sim": 0.403,
+        "user_rating": 4.0,
+        "deviation_from_user_mean": -0.3772
+      }
+    ]
+  },
+  {
+    "user_id": 7734,
+    "book_id": 522,
+    "actual": 4.0,
+    "user_mean_rating": 4.0111,
+    "user_cf_pred": 2.4197,
+    "item_cf_pred": 4.6214,
+    "abs_pred_diff": 2.2017,
+    "better_model": "Item-Based CF",
+    "item_cf_contributing_items_count": 8,
+    "item_cf_contributing_items_sample": [
+      {
+        "book_id": 395,
+        "sim": 0.2993,
+        "user_rating": 5.0,
+        "deviation_from_user_mean": 0.9889
+      },
+      {
+        "book_id": 188,
+        "sim": 0.2709,
+        "user_rating": 5.0,
+        "deviation_from_user_mean": 0.9889
+      },
+      {
+        "book_id": 191,
+        "sim": 0.259,
+        "user_rating": 5.0,
+        "deviation_from_user_mean": 0.9889
+      },
+      {
+        "book_id": 401,
+        "sim": 0.2347,
+        "user_rating": 2.0,
+        "deviation_from_user_mean": -2.0111
+      },
+      {
+        "book_id": 13,
+        "sim": 0.2307,
+        "user_rating": 5.0,
+        "deviation_from_user_mean": 0.9889
+      }
+    ]
+  },
+  {
+    "user_id": 50017,
+    "book_id": 1073,
+    "actual": 5.0,
+    "user_mean_rating": 2.7727,
+    "user_cf_pred": 1.0,
+    "item_cf_pred": 3.1828,
+    "abs_pred_diff": 2.1828,
+    "better_model": "Item-Based CF",
+    "item_cf_contributing_items_count": 9,
+    "item_cf_contributing_items_sample": [
+      {
+        "book_id": 560,
+        "sim": 0.382,
+        "user_rating": 4.0,
+        "deviation_from_user_mean": 1.2273
+      },
+      {
+        "book_id": 54,
+        "sim": 0.368,
+        "user_rating": 3.0,
+        "deviation_from_user_mean": 0.2273
+      },
+      {
+        "book_id": 427,
+        "sim": 0.3643,
+        "user_rating": 4.0,
+        "deviation_from_user_mean": 1.2273
+      },
+      {
+        "book_id": 699,
+        "sim": 0.2781,
+        "user_rating": 2.0,
+        "deviation_from_user_mean": -0.7727
+      },
+      {
+        "book_id": 8,
+        "sim": 0.2726,
+        "user_rating": 3.0,
+        "deviation_from_user_mean": 0.2273
+      }
+    ]
+  },
+  {
+    "user_id": 21150,
+    "book_id": 1398,
+    "actual": 3.0,
+    "user_mean_rating": 4.3772,
+    "user_cf_pred": 1.5772,
+    "item_cf_pred": 3.7328,
+    "abs_pred_diff": 2.1556,
+    "better_model": "Item-Based CF",
+    "item_cf_contributing_items_count": 10,
+    "item_cf_contributing_items_sample": [
+      {
+        "book_id": 781,
+        "sim": 0.6888,
+        "user_rating": 3.0,
+        "deviation_from_user_mean": -1.3772
+      },
+      {
+        "book_id": 519,
+        "sim": 0.4475,
+        "user_rating": 3.0,
+        "deviation_from_user_mean": -1.3772
+      },
+      {
+        "book_id": 120,
+        "sim": 0.1839,
+        "user_rating": 4.0,
+        "deviation_from_user_mean": -0.3772
+      },
+      {
+        "book_id": 856,
+        "sim": 0.1682,
+        "user_rating": 5.0,
+        "deviation_from_user_mean": 0.6228
+      },
+      {
+        "book_id": 131,
+        "sim": 0.1634,
+        "user_rating": 4.0,
+        "deviation_from_user_mean": -0.3772
+      }
+    ]
+  },
+  {
+    "user_id": 50017,
+    "book_id": 1303,
+    "actual": 3.0,
+    "user_mean_rating": 2.7727,
+    "user_cf_pred": 1.0147,
+    "item_cf_pred": 2.8708,
+    "abs_pred_diff": 1.8561,
+    "better_model": "Item-Based CF",
+    "item_cf_contributing_items_count": 6,
+    "item_cf_contributing_items_sample": [
+      {
+        "book_id": 362,
+        "sim": 0.1931,
+        "user_rating": 4.0,
+        "deviation_from_user_mean": 1.2273
+      },
+      {
+        "book_id": 547,
+        "sim": 0.1735,
+        "user_rating": 3.0,
+        "deviation_from_user_mean": 0.2273
+      },
+      {
+        "book_id": 247,
+        "sim": 0.1684,
+        "user_rating": 2.0,
+        "deviation_from_user_mean": -0.7727
+      },
+      {
+        "book_id": 706,
+        "sim": 0.1639,
+        "user_rating": 3.0,
+        "deviation_from_user_mean": 0.2273
+      },
+      {
+        "book_id": 257,
+        "sim": 0.1521,
+        "user_rating": 2.0,
+        "deviation_from_user_mean": -0.7727
+      }
+    ]
+  }
+]

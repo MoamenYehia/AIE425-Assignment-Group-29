@@ -5,8 +5,9 @@ Course: AIE425 - Intelligent Recommender Systems
 Module: section2_neighborhood_cf/user_based/part1_user_based_cf.py
 Purpose: User-Based Collaborative Filtering (Raw Cosine, MCS, PCC) matching
          Lecture 6 formulas, with significance weighting (discount factor),
-         neighborhood size sensitivity, deterministic tie-breaking, and
-         final test evaluation.
+         neighborhood size sensitivity, deterministic tie-breaking,
+         full worked centering calculations, fixed-k=10 test comparison,
+         and final test evaluation.
 """
 
 import json
@@ -136,9 +137,7 @@ def get_top_k_positive_indices(sim_array: np.ndarray, k: int, users: list = None
 
 
 def predict_rating_raw_cosine(R: np.ndarray, item_idx: int, top_neighbors_idx_sim: list) -> float:
-    """
-    Raw Cosine weighted-sum prediction WITHOUT mean-centering (Lecture 6, Slide 8).
-    """
+    """Raw Cosine weighted-sum prediction WITHOUT mean-centering (Lecture 6, Slide 8)."""
     num = 0.0
     den = 0.0
     for v_idx, sim in top_neighbors_idx_sim:
@@ -161,9 +160,7 @@ def predict_rating_mean_centered(
     item_idx: int,
     top_neighbors_idx_sim: list,
 ) -> float:
-    """
-    Mean-centered weighted-average prediction for MCS and PCC (Lecture 6, Slides 15 & 23).
-    """
+    """Mean-centered weighted-average prediction for MCS and PCC (Lecture 6, Slides 15 & 23)."""
     u_mean = user_means[target_idx]
     num = 0.0
     den = 0.0
@@ -205,7 +202,7 @@ def run_case_study_1(
     """
     Case Study 1:
     - Computes similarities and Top-k POSITIVE neighbors for all 30 target users.
-    - Identifies and saves at least 5 ranking reversal cases + 2 detailed examples.
+    - Identifies and saves at least 5 ranking reversal cases + 2 fully worked examples.
     - Evaluates Raw Cosine, MCS, and PCC on eval_df with NO discounting.
     """
     t0 = time.perf_counter()
@@ -255,36 +252,65 @@ def run_case_study_1(
     with open(results_dir / "s2_p1_ranking_reversals_5cases.json", "w", encoding="utf-8") as f:
         json.dump(five_cases, f, indent=2)
 
-    # Save 2 detailed numerical examples
+    # Save 2 detailed numerical examples with FULL worked centering calculations (Audit Issue 1)
     detailed_rows = []
     for case in five_cases[:2]:
         u_id = case["target_user_id"]
         u_idx = u2idx[u_id]
         u_vec = R[u_idx]
+        u_full_mean = float(user_means[u_idx])
         for method_name, key in [("Raw_Cosine", "top10_raw_cosine"), ("MCS", "top10_mcs"), ("PCC", "top10_pcc")]:
             if not case[key]:
                 continue
             v_id, sim_val = case[key][0]
             v_idx = u2idx[v_id]
             v_vec = R[v_idx]
-            common = (~np.isnan(u_vec)) & (~np.isnan(v_vec))
+            v_full_mean = float(user_means[v_idx])
+            common_mask = (~np.isnan(u_vec)) & (~np.isnan(v_vec))
+            common_idx = np.where(common_mask)[0]
+            common_book_ids = [int(books[b]) for b in common_idx]
+            r_u = u_vec[common_idx]
+            r_v = v_vec[common_idx]
+            u_co_mean = float(np.mean(r_u))
+            v_co_mean = float(np.mean(r_v))
+
+            if method_name == "Raw_Cosine":
+                centered_u = r_u
+                centered_v = r_v
+            elif method_name == "MCS":
+                centered_u = r_u - u_full_mean
+                centered_v = r_v - v_full_mean
+            else:  # PCC
+                centered_u = r_u - u_co_mean
+                centered_v = r_v - v_co_mean
+
+            numerator = float(np.sum(centered_u * centered_v))
+            denominator = float(np.sqrt(np.sum(centered_u ** 2)) * np.sqrt(np.sum(centered_v ** 2)))
+
             detailed_rows.append({
                 "target_user_id": u_id,
-                "target_mean": float(user_means[u_idx]),
+                "target_full_mean": round(u_full_mean, 6),
+                "target_common_mean": round(u_co_mean, 6),
                 "method": method_name,
                 "top1_neighbor_id": v_id,
-                "similarity": float(sim_val),
-                "co_rated_count": int(np.sum(common)),
-                "neighbor_mean": float(user_means[v_idx]),
-                "sample_u_ratings": u_vec[common][:5].tolist(),
-                "sample_v_ratings": v_vec[common][:5].tolist(),
+                "neighbor_full_mean": round(v_full_mean, 6),
+                "neighbor_common_mean": round(v_co_mean, 6),
+                "co_rated_count": int(len(common_idx)),
+                "common_book_ids": common_book_ids,
+                "u_common_ratings": [float(x) for x in r_u],
+                "v_common_ratings": [float(x) for x in r_v],
+                "u_centered_vector": [round(float(x), 4) for x in centered_u],
+                "v_centered_vector": [round(float(x), 4) for x in centered_v],
+                "numerator": round(numerator, 6),
+                "denominator": round(denominator, 6),
+                "similarity": round(float(sim_val), 6),
             })
     pd.DataFrame(detailed_rows).to_csv(results_dir / "s2_p1_detailed_reversal_2cases.csv", index=False)
 
     print(f"\n=== CASE STUDY 1: RANKING REVERSALS (POSITIVE NEIGHBORS ONLY, sim_build={sim_build_time:.2f}s) ===")
     print(f"Target users with changed Top-{k} rankings: {len(reversal_cases)} / {len(target_user_ids)}")
 
-    # Evaluate prediction accuracy (no discount)
+    # Evaluate prediction accuracy (no discount) on VALIDATION set
     summary_rows = []
     total_cases = len(target_eval)
     for method in ["Raw_Cosine", "MCS", "PCC"]:
@@ -314,7 +340,7 @@ def run_case_study_1(
 
     df_case1 = pd.DataFrame(summary_rows)
     df_case1.to_csv(results_dir / "s2_p1_case1_similarity_comparison.csv", index=False)
-    print("\n=== CASE STUDY 1: PREDICTION COMPARISON (k=10, NO DISCOUNT) ===")
+    print("\n=== CASE STUDY 1: PREDICTION COMPARISON (VALIDATION SET, k=10, NO DISCOUNT) ===")
     print(df_case1.round(4).to_string(index=False))
 
     return R, users, books, u2idx, b2idx, user_means, base_sims, neighbors_cache
@@ -329,7 +355,6 @@ def run_case_study_2_discounting(
     target_val = val_df[val_df["user_id"].isin(target_user_ids)].copy()
     total_cases = len(target_val)
 
-    # Baseline predictions for MCS to extract helped/hurt examples
     baseline_mcs_preds = {}
     for row in target_val.itertuples(index=False):
         uid, bid = int(row.user_id), int(row.book_id)
@@ -389,7 +414,6 @@ def run_case_study_2_discounting(
     print("\n=== CASE STUDY 2: DISCOUNT FACTOR RESULTS (VALIDATION SET, k=10) ===")
     print(df_case2.round(4).to_string(index=False))
 
-    # Save helped & hurt examples (MCS, beta=10 vs no discount) with deterministic tie-breaking
     helped, hurt = [], []
     for (uid, bid), (new_p, actual) in example_preds.items():
         old_p = baseline_mcs_preds.get((uid, bid), np.nan)
@@ -411,7 +435,7 @@ def run_case_study_2_discounting(
     helped.sort(key=lambda x: (-x["error_reduction"], x["user_id"], x["book_id"]))
     hurt.sort(key=lambda x: (x["error_reduction"], x["user_id"], x["book_id"]))
     with open(results_dir / "s2_p1_discount_helped_hurt_examples.json", "w", encoding="utf-8") as f:
-        json.dump({"helped_top5": helped[:5], "hurt_top5": hurt[:5]}, f, indent=2)
+        json.dump({"partition": "validation", "helped_top5": helped[:5], "hurt_top5": hurt[:5]}, f, indent=2)
 
     return df_case2
 
@@ -421,7 +445,7 @@ def run_case_study_3_k_sensitivity(
     val_df: pd.DataFrame, target_user_ids: list, results_dir: Path,
     method: str = "MCS", beta: int = 10, k_values=(5, 10, 20, 40), users: list = None,
 ):
-    """Case Study 3: Tests k in {5, 10, 20, 40} and tracks users harmed by larger k."""
+    """Case Study 3: Tests k in {5, 10, 20, 40} and tracks users harmed by larger k (both overall & common items)."""
     target_val = val_df[val_df["user_id"].isin(target_user_ids)].copy()
     total_cases = len(target_val)
 
@@ -431,7 +455,7 @@ def run_case_study_3_k_sensitivity(
         sorted_neighbors[uid] = get_top_k_positive_indices(disc_arr, max(k_values), users=users)
 
     rows = []
-    user_errors_by_k = {k: {uid: [] for uid in target_user_ids} for k in k_values}
+    user_errors_by_k = {k: {uid: {} for uid in target_user_ids} for k in k_values}
 
     for k in k_values:
         t_p = time.perf_counter()
@@ -448,7 +472,7 @@ def run_case_study_3_k_sensitivity(
             pred = predict_by_method(method, R, user_means, u2idx[uid], b_idx, top_k)
             if not np.isnan(pred):
                 errors.append(pred - actual)
-                user_errors_by_k[k][uid].append(abs(pred - actual))
+                user_errors_by_k[k][uid][bid] = abs(pred - actual)
         pred_time = time.perf_counter() - t_p
 
         err_arr = np.array(errors, dtype=np.float64)
@@ -470,19 +494,32 @@ def run_case_study_3_k_sensitivity(
     print(f"\n=== CASE STUDY 3: k SENSITIVITY ({method}, beta={beta}) ===")
     print(df_case3.round(4).to_string(index=False))
 
-    # Save users harmed when increasing k from 10 to 40 with deterministic tie-breaking
+    # Save users harmed when increasing k from 10 to 40 (including common-item MAE per Audit Issue 7)
     harmed = []
     if 10 in user_errors_by_k and 40 in user_errors_by_k:
         for uid in target_user_ids:
-            e10, e40 = user_errors_by_k[10][uid], user_errors_by_k[40][uid]
-            if e10 and e40:
-                m10, m40 = float(np.mean(e10)), float(np.mean(e40))
+            d10, d40 = user_errors_by_k[10][uid], user_errors_by_k[40][uid]
+            if d10 and d40:
+                m10, m40 = float(np.mean(list(d10.values()))), float(np.mean(list(d40.values())))
                 if m40 > m10:
-                    harmed.append({"user_id": uid, "MAE_k10": m10, "MAE_k40": m40, "degradation": m40 - m10})
+                    common_bids = set(d10.keys()) & set(d40.keys())
+                    cm10 = float(np.mean([d10[b] for b in common_bids])) if common_bids else np.nan
+                    cm40 = float(np.mean([d40[b] for b in common_bids])) if common_bids else np.nan
+                    harmed.append({
+                        "user_id": uid,
+                        "n_items_k10": len(d10),
+                        "n_items_k40": len(d40),
+                        "MAE_k10": m10,
+                        "MAE_k40": m40,
+                        "degradation": m40 - m10,
+                        "common_pairs_count": len(common_bids),
+                        "common_MAE_k10": cm10,
+                        "common_MAE_k40": cm40,
+                        "common_degradation": (cm40 - cm10) if common_bids else np.nan,
+                    })
     harmed.sort(key=lambda x: (-x["degradation"], x["user_id"]))
     pd.DataFrame(harmed).to_csv(results_dir / f"s2_p1_harmed_users_k40_{method}.csv", index=False)
 
-    # Select best k using 3-metric rule (Coverage >= 90%, then lowest MAE, RMSE, k)
     high_cov = df_case3[df_case3["Coverage_percent"] >= 90.0]
     pool = high_cov if len(high_cov) > 0 else df_case3
     best_k = int(pool.dropna(subset=["MAE"]).sort_values(by=["MAE", "RMSE", "k"]).iloc[0]["k"])
@@ -497,22 +534,23 @@ def evaluate_final_test_suite(
     selected_configs: list,
 ):
     """
-    Evaluates frozen configurations (before & after discounting) on test.csv.
-    Also writes s2_p1_final_test_baseline.json for MCS (beta=10, k=40) for Section 3.
+    Evaluates:
+    1. Frozen validation-selected configurations on test.csv -> s2_p1_final_test_comparison.csv
+    2. Complete fixed k=10 test comparison across all 3 methods x 5 betas (15 rows)
+       -> s2_p1_fixed_k10_test_comparison.csv (Audit Issue 3)
+    3. Baseline JSON & per-pair predictions for MCS (beta=10, k=40) for Section 3.
     """
     R_full, users, books, u2idx, b2idx = build_rating_matrix(train_full_df)
     user_means = np.nanmean(R_full, axis=1)
     target_test = test_df[test_df["user_id"].isin(target_user_ids)].copy()
     total_cases = len(target_test)
 
-    # Precompute full similarities once for the 30 target users
     full_sims = {}
     for uid in target_user_ids:
         raw_cos, mcs, pcc, overlaps = compute_user_similarities(R_full, u2idx[uid])
         full_sims[uid] = {"Raw_Cosine": raw_cos, "MCS": mcs, "PCC": pcc, "overlaps": overlaps}
 
-    rows = []
-    for method, beta, k in selected_configs:
+    def _eval_config(method, beta, k):
         t_p = time.perf_counter()
         errors = []
         per_pair = {}
@@ -532,7 +570,6 @@ def evaluate_final_test_suite(
                     errors.append(pred - actual)
                     per_pair[(uid, bid)] = (pred, actual)
         pred_time = time.perf_counter() - t_p
-
         err_arr = np.array(errors, dtype=np.float64)
         res = {
             "method": method,
@@ -545,6 +582,12 @@ def evaluate_final_test_suite(
             "test_Coverage_percent": float((len(err_arr) / total_cases) * 100.0) if total_cases > 0 else 0.0,
             "pred_time_sec": float(pred_time),
         }
+        return res, per_pair
+
+    # 1. Frozen configs (keeps Section 3 baseline untouched)
+    rows = []
+    for method, beta, k in selected_configs:
+        res, per_pair = _eval_config(method, beta, k)
         rows.append(res)
 
         if method == "MCS" and beta == 10 and k == 40:
@@ -553,14 +596,13 @@ def evaluate_final_test_suite(
                 "best_beta": beta,
                 "best_k": k,
                 "test_total_pairs": total_cases,
-                "test_predicted_pairs": int(len(err_arr)),
+                "test_predicted_pairs": res["test_predicted_pairs"],
                 "test_MAE": round(res["test_MAE"], 4) if not np.isnan(res["test_MAE"]) else None,
                 "test_RMSE": round(res["test_RMSE"], 4) if not np.isnan(res["test_RMSE"]) else None,
                 "test_Coverage_percent": round(res["test_Coverage_percent"], 2),
             }
             with open(results_dir / "s2_p1_final_test_baseline.json", "w", encoding="utf-8") as f:
                 json.dump(baseline_json, f, indent=2)
-            # Save per-pair predictions for identical-pair comparison with Item-Based CF
             pd.DataFrame([
                 {"user_id": u, "book_id": b, "actual": a, "user_cf_pred": p}
                 for (u, b), (p, a) in sorted(per_pair.items())
@@ -570,7 +612,20 @@ def evaluate_final_test_suite(
     df_test.to_csv(results_dir / "s2_p1_final_test_comparison.csv", index=False)
     print("\n=== FINAL TEST SET COMPARISON (train_full -> test.csv) ===")
     print(df_test.round(4).to_string(index=False))
-    return df_test
+
+    # 2. Complete fixed k=10 test comparison (15 configs: 3 methods x 5 betas) — Audit Issue 3
+    fixed_k10_rows = []
+    for method in ["Raw_Cosine", "MCS", "PCC"]:
+        for beta in [None, 5, 10, 20, 40]:
+            res, _ = _eval_config(method, beta, 10)
+            fixed_k10_rows.append(res)
+
+    df_fixed_k10 = pd.DataFrame(fixed_k10_rows)
+    df_fixed_k10.to_csv(results_dir / "s2_p1_fixed_k10_test_comparison.csv", index=False)
+    print("\n=== FIXED k=10 TEST SET COMPARISON (ALL 3 METHODS x ALL BETAS, 775 PAIRS) ===")
+    print(df_fixed_k10.round(4).to_string(index=False))
+
+    return df_test, df_fixed_k10
 
 
 if __name__ == "__main__":

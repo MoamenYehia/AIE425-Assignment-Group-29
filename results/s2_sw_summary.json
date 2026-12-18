@@ -8,31 +8,39 @@
     40
   ],
   "formula": "discounted_sim = sim * min(|overlap|, beta) / beta",
-  "selection_rule": "Coverage >= 90%, then lowest RMSE and MAE (deterministic tie-break on beta)",
+  "selection_rule": "1. Prioritize configurations with Coverage >= 90%. 2. Fallback: if no configuration reaches 90% coverage (as occurs at fixed k=10 for all four methods), evaluate all valid configurations and select the lowest RMSE, resolving ties by MAE then smallest beta.",
   "best_beta_at_k10": {
     "Raw_Cosine": {
       "best_beta": 20,
       "MAE": 0.8999,
       "RMSE": 1.1752,
-      "Coverage_percent": 65.44
+      "Coverage_percent": 65.44,
+      "max_validation_coverage_percent": 69.12,
+      "fallback_used_at_k10": true
     },
     "MCS": {
       "best_beta": 10,
       "MAE": 0.818,
       "RMSE": 1.0718,
-      "Coverage_percent": 62.63
+      "Coverage_percent": 62.63,
+      "max_validation_coverage_percent": 71.05,
+      "fallback_used_at_k10": true
     },
     "PCC": {
       "best_beta": 10,
       "MAE": 0.827,
       "RMSE": 1.0887,
-      "Coverage_percent": 65.09
+      "Coverage_percent": 65.09,
+      "max_validation_coverage_percent": 70.18,
+      "fallback_used_at_k10": true
     },
     "Item_Adjusted_Cosine": {
       "best_beta": 40,
       "MAE": 0.6905,
       "RMSE": 0.9417,
-      "Coverage_percent": 80.0
+      "Coverage_percent": 80.0,
+      "max_validation_coverage_percent": 80.0,
+      "fallback_used_at_k10": true
     }
   }
 }

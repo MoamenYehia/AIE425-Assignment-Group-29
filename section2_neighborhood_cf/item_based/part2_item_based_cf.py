@@ -9,7 +9,7 @@ Purpose: Complete Item-Based CF (Adjusted Cosine, Lecture 7 Slides 7 & 15):
          - Deterministic tie-breaking: (-similarity, book_id)
          - Popular vs. infrequent item discounting impact analysis
          - 3-metric selection (MAE, RMSE, Coverage >= 90%)
-         - Identical-pair comparison & disagreement case analysis vs. User-Based CF
+         - Identical-pair comparison & deep root-cause disagreement analysis vs. User-Based CF
 """
 
 import json
@@ -154,11 +154,7 @@ def analyze_top10_items_and_discounting(
     betas=(5, 10, 20, 40),
     k: int = 10,
 ):
-    """
-    Task 2 & 3:
-    - Saves Top-10 similar items for each of the 20 target items BEFORE and AFTER discounting.
-    - Computes neighbor replacement rate (%) for popular vs. infrequent items.
-    """
+    """Saves Top-10 similar items BEFORE and AFTER discounting + stability analysis."""
     top10_output = {}
     stability_rows = []
 
@@ -262,6 +258,58 @@ def predict_rating_item_based(
     return float(np.clip(pred, 1.0, 5.0))
 
 
+def _explain_top_disagreements(
+    top_disagreements: pd.DataFrame,
+    R_full: np.ndarray,
+    S_full: np.ndarray,
+    user_means: np.ndarray,
+    users: list,
+    books: list,
+    u2idx: dict,
+    b2idx: dict,
+    results_dir: Path,
+    item_k: int = 40,
+):
+    """Logs exact contributing neighbors/items for the top 5 disagreements (Audit Issue 9)."""
+    explanations = []
+    for row in top_disagreements.head(5).itertuples(index=False):
+        uid = int(row.user_id)
+        bid = int(row.book_id)
+        u_i = u2idx[uid]
+        b_i = b2idx[bid]
+
+        sims_all = S_full[b_i]
+        valid_items = np.where((~np.isnan(sims_all)) & (sims_all > 0))[0]
+        top_items = sorted(valid_items, key=lambda j: (-float(sims_all[j]), int(books[j])))[:item_k]
+        contrib_items = [
+            {
+                "book_id": int(books[j]),
+                "sim": round(float(sims_all[j]), 4),
+                "user_rating": float(R_full[u_i, j]),
+                "deviation_from_user_mean": round(float(R_full[u_i, j] - user_means[u_i]), 4),
+            }
+            for j in top_items
+            if not np.isnan(R_full[u_i, j])
+        ]
+
+        explanations.append({
+            "user_id": uid,
+            "book_id": bid,
+            "actual": float(row.actual),
+            "user_mean_rating": round(float(user_means[u_i]), 4),
+            "user_cf_pred": round(float(row.user_cf_pred), 4),
+            "item_cf_pred": round(float(row.item_cf_pred), 4),
+            "abs_pred_diff": round(float(row.abs_pred_diff), 4),
+            "better_model": str(row.better_model),
+            "item_cf_contributing_items_count": len(contrib_items),
+            "item_cf_contributing_items_sample": contrib_items[:5],
+        })
+
+    with open(results_dir / "s2_p2_disagreement_root_causes_top5.json", "w", encoding="utf-8") as f:
+        json.dump(explanations, f, indent=2)
+    return explanations
+
+
 def run_item_discount_and_k_validation(
     R, S_raw, C, user_means, u2idx, b2idx,
     val_df: pd.DataFrame, target_user_ids: list, results_dir: Path,
@@ -271,7 +319,6 @@ def run_item_discount_and_k_validation(
     total_cases = len(target_val)
     rows = []
 
-    # Item popularity split (median rating count in R) to check discounting accuracy effect
     item_counts = np.sum(~np.isnan(R), axis=0)
     median_count = float(np.median(item_counts))
     pop_impact_rows = []
@@ -334,7 +381,6 @@ def run_item_discount_and_k_validation(
     print("\n=== DISCOUNTING ACCURACY IMPACT: POPULAR vs. INFREQUENT ITEMS (k=40) ===")
     print(df_pop.round(4).to_string(index=False))
 
-    # Select best configuration considering ALL 3 metrics: Coverage >= 90%, then lowest RMSE, MAE, beta, k
     high_cov = df_val[df_val["Coverage_percent"] >= 90.0]
     pool = (high_cov if len(high_cov) > 0 else df_val).dropna(subset=["MAE"]).copy()
     pool["_beta_order"] = pool["beta"].apply(lambda b: 0 if b == "None" else int(b))
@@ -412,7 +458,6 @@ def evaluate_final_and_compare_identical_pairs(
     print("\n=== FINAL ITEM-BASED CF ON TEST SET ===")
     print(json.dumps(item_summary, indent=2))
 
-    # Compare on IDENTICAL predicted pairs + save largest disagreement cases
     user_preds_path = results_dir / "s2_p1_mcs_beta10_k40_test_predictions.csv"
     if user_preds_path.exists() and len(item_df) > 0:
         user_df = pd.read_csv(user_preds_path)
@@ -440,7 +485,6 @@ def evaluate_final_and_compare_identical_pairs(
             print("\n=== IDENTICAL-PAIR TEST COMPARISON: USER-BASED vs. ITEM-BASED ===")
             print(identical_comp.round(4).to_string(index=False))
 
-            # Large disagreement cases (Task 4) with deterministic tie-breaking
             merged["abs_pred_diff"] = (merged["user_cf_pred"] - merged["item_cf_pred"]).abs()
             merged["user_abs_err"] = u_err.abs()
             merged["item_abs_err"] = i_err.abs()
@@ -460,6 +504,10 @@ def evaluate_final_and_compare_identical_pairs(
                 ascending=[False, True, True],
             ).head(15)
             top_disagreements.to_csv(results_dir / "s2_p2_user_vs_item_disagreement_cases.csv", index=False)
+
+            _explain_top_disagreements(
+                top_disagreements, R_full, S_full, user_means, users, books, u2idx, b2idx, results_dir, item_k=k
+            )
 
             print("\n=== TOP 5 LARGEST PREDICTION DISAGREEMENTS (USER-BASED vs. ITEM-BASED) ===")
             cols = [
@@ -488,22 +536,18 @@ if __name__ == "__main__":
     S_raw_sub, C_sub = compute_item_similarity_and_overlaps(R_sub)
     print(f"Built train_sub item similarity matrix in {time.perf_counter() - t0:.2f}s")
 
-    # 1. Select 20 target items (10 popular + 10 infrequent)
     target_items_20 = select_20_target_items(train_sub, out_dir)
 
-    # 2 & 3. Top-10 similar items before & after discounting + stability analysis
     analyze_top10_items_and_discounting(
         S_raw_sub, C_sub, books, b2idx, target_items_20, out_dir,
         betas=(5, 10, 20, 40), k=10,
     )
 
-    # 3 & 5. Validation sweep + popular vs. infrequent accuracy + 3-metric selection
     best_beta, best_k, _ = run_item_discount_and_k_validation(
         R_sub, S_raw_sub, C_sub, u_means_sub, u2idx, b2idx,
         val_df, target_users, out_dir, books=books,
     )
 
-    # 4. Final test evaluation + identical pairs + largest disagreement cases
     evaluate_final_and_compare_identical_pairs(
         train_full, test_df, target_users, out_dir, beta=best_beta, k=best_k
     )

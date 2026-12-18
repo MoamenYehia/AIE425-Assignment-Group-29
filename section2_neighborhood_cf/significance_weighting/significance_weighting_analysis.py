@@ -9,6 +9,8 @@ Purpose: Unified Significance Weighting (discount factor) analysis across BOTH
          - Neighbor replacement rates & overlap statistics
          - Stability breakdown by user activity group and item popularity group
          - Prediction accuracy (MAE, RMSE, Coverage) & deltas vs. undiscounted baseline
+         - Negative similarity discounting numerical evidence
+         - Explicit documentation of 90% coverage fallback selection rule
          - Helped vs. hurt prediction case logs with deterministic tie-breaking
 """
 
@@ -63,9 +65,18 @@ def load_target_users_and_groups(results_dir: Path):
 
 def _select_best_beta(df_method: pd.DataFrame) -> dict:
     high_cov = df_method[df_method["Coverage_percent"] >= 90.0]
-    pool = (high_cov if len(high_cov) > 0 else df_method).dropna(subset=["MAE"]).copy()
+    fallback_used = len(high_cov) == 0
+    pool = (high_cov if not fallback_used else df_method).dropna(subset=["MAE"]).copy()
+    max_cov = float(df_method["Coverage_percent"].max()) if len(df_method) > 0 else 0.0
     if len(pool) == 0:
-        return {"best_beta": None, "MAE": None, "RMSE": None, "Coverage_percent": 0.0}
+        return {
+            "best_beta": None,
+            "MAE": None,
+            "RMSE": None,
+            "Coverage_percent": 0.0,
+            "max_validation_coverage_percent": round(max_cov, 2),
+            "fallback_used_at_k10": True,
+        }
     pool["_beta_order"] = pool["beta"].apply(lambda b: 0 if b == "None" else int(b))
     best = pool.sort_values(
         by=["RMSE", "MAE", "_beta_order"],
@@ -76,6 +87,8 @@ def _select_best_beta(df_method: pd.DataFrame) -> dict:
         "MAE": round(float(best["MAE"]), 4),
         "RMSE": round(float(best["RMSE"]), 4),
         "Coverage_percent": round(float(best["Coverage_percent"]), 2),
+        "max_validation_coverage_percent": round(max_cov, 2),
+        "fallback_used_at_k10": bool(fallback_used),
     }
 
 
@@ -112,6 +125,48 @@ def _extract_helped_hurt(base_preds: dict, disc_preds: dict, top_n: int = 5) -> 
     }
 
 
+def save_negative_similarity_examples(
+    base_sims: dict,
+    users: list,
+    target_user_ids: list,
+    results_dir: Path,
+    betas=(5, 10, 20, 40),
+):
+    """Logs real negative-similarity discounting examples for Audit Issue 5 (Q2.4 / Q2.8)."""
+    neg_rows = []
+    for uid in target_user_ids:
+        overlaps = base_sims[uid]["overlaps"]
+        for method in ["MCS", "PCC"]:
+            sim_arr = base_sims[uid][method]
+            valid_neg = np.where((~np.isnan(sim_arr)) & (sim_arr < 0) & (overlaps >= 2) & (overlaps < 5))[0]
+            if len(valid_neg) == 0:
+                continue
+            cand_idx = int(valid_neg[0])
+            orig_sim = float(sim_arr[cand_idx])
+            n_ov = int(overlaps[cand_idx])
+            row = {
+                "target_user_id": int(uid),
+                "candidate_user_id": int(users[cand_idx]),
+                "method": method,
+                "common_ratings": n_ov,
+                "original_sim": round(orig_sim, 6),
+                "remains_negative_and_excluded": True,
+            }
+            for b in betas:
+                row[f"discounted_beta_{b}"] = round(orig_sim * (min(n_ov, b) / float(b)), 6)
+            neg_rows.append(row)
+            if len(neg_rows) >= 6:
+                break
+        if len(neg_rows) >= 6:
+            break
+
+    df_neg = pd.DataFrame(neg_rows)
+    df_neg.to_csv(results_dir / "s2_sw_negative_similarity_examples.csv", index=False)
+    print("\n=== NEGATIVE SIMILARITY DISCOUNTING EXAMPLES (AUDIT ISSUE 5 / Q2.4) ===")
+    print(df_neg.to_string(index=False))
+    return df_neg
+
+
 def run_user_based_sw_analysis(
     R: np.ndarray,
     users: list,
@@ -143,6 +198,9 @@ def run_user_based_sw_analysis(
         }
         for m in methods:
             baseline_top[m][uid] = get_top_k_positive_indices(base_sims[uid][m], k, users=users)
+
+    # Save negative similarity discounting evidence (Audit Issue 5)
+    save_negative_similarity_examples(base_sims, users, target_user_ids, results_dir, betas=(5, 10, 20, 40))
 
     summary_rows = []
     activity_rows = []
@@ -448,7 +506,11 @@ if __name__ == "__main__":
         "fixed_k": fixed_k,
         "betas_tested": ["None", 5, 10, 20, 40],
         "formula": "discounted_sim = sim * min(|overlap|, beta) / beta",
-        "selection_rule": "Coverage >= 90%, then lowest RMSE and MAE (deterministic tie-break on beta)",
+        "selection_rule": (
+            "1. Prioritize configurations with Coverage >= 90%. "
+            "2. Fallback: if no configuration reaches 90% coverage (as occurs at fixed k=10 for all four methods), "
+            "evaluate all valid configurations and select the lowest RMSE, resolving ties by MAE then smallest beta."
+        ),
         "best_beta_at_k10": best_by_method,
     }
     with open(out_dir / "s2_sw_summary.json", "w", encoding="utf-8") as f:

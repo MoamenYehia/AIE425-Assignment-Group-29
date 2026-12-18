@@ -1,0 +1,7 @@
+target_user_id,candidate_user_id,method,common_ratings,original_sim,remains_negative_and_excluded,discounted_beta_5,discounted_beta_10,discounted_beta_20,discounted_beta_40
+18228,143,MCS,2,-0.818951,True,-0.32758,-0.16379,-0.081895,-0.040948
+18228,143,PCC,2,-1.0,True,-0.4,-0.2,-0.1,-0.05
+31276,247,MCS,4,-0.167675,True,-0.13414,-0.06707,-0.033535,-0.016768
+31276,343,PCC,4,-0.522233,True,-0.417786,-0.208893,-0.104447,-0.052223
+25379,321,MCS,3,-0.551334,True,-0.3308,-0.1654,-0.0827,-0.04135
+25379,321,PCC,3,-0.5,True,-0.3,-0.15,-0.075,-0.0375
