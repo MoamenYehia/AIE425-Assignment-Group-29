@@ -1,8 +1,8 @@
 item_group,beta,avg_replaced,avg_pct_replaced,avg_common_before,avg_common_after
-infrequent,5,9.6,96.0,2.13,7.63
-infrequent,10,9.8,98.0,2.13,12.77
-infrequent,20,9.8,98.0,2.13,14.2
-infrequent,40,9.8,98.0,2.13,14.2
+infrequent,5,9.5,95.0,2.2199999999999998,7.63
+infrequent,10,9.8,98.0,2.2199999999999998,12.77
+infrequent,20,9.8,98.0,2.2199999999999998,14.2
+infrequent,40,9.8,98.0,2.2199999999999998,14.2
 popular,5,0.5,5.0,36.959999999999994,37.42
 popular,10,3.0,30.0,36.959999999999994,41.31
 popular,20,6.8,68.0,36.959999999999994,63.23

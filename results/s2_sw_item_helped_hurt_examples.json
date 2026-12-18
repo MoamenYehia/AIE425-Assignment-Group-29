@@ -1,0 +1,354 @@
+{
+  "Item_Adjusted_Cosine_beta_5": {
+    "helped_count": 20,
+    "hurt_count": 15,
+    "helped_top": [
+      {
+        "user_id": 22572,
+        "book_id": 1026,
+        "actual": 3.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 3.0,
+        "error_reduction": 2.0
+      },
+      {
+        "user_id": 35521,
+        "book_id": 448,
+        "actual": 3.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 3.0,
+        "error_reduction": 2.0
+      },
+      {
+        "user_id": 35521,
+        "book_id": 579,
+        "actual": 5.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 5.0,
+        "error_reduction": 2.0
+      },
+      {
+        "user_id": 36817,
+        "book_id": 2950,
+        "actual": 1.0,
+        "pred_no_discount": 4.0,
+        "pred_discounted": 2.0,
+        "error_reduction": 2.0
+      },
+      {
+        "user_id": 7563,
+        "book_id": 3237,
+        "actual": 4.0,
+        "pred_no_discount": 2.5,
+        "pred_discounted": 4.0,
+        "error_reduction": 1.5
+      }
+    ],
+    "hurt_top": [
+      {
+        "user_id": 36156,
+        "book_id": 787,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 1.0,
+        "error_reduction": -4.0
+      },
+      {
+        "user_id": 38734,
+        "book_id": 1087,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 2.0,
+        "error_reduction": -3.0
+      },
+      {
+        "user_id": 5912,
+        "book_id": 1216,
+        "actual": 3.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 5.0,
+        "error_reduction": -2.0
+      },
+      {
+        "user_id": 5912,
+        "book_id": 1785,
+        "actual": 4.0,
+        "pred_no_discount": 4.0,
+        "pred_discounted": 2.0,
+        "error_reduction": -2.0
+      },
+      {
+        "user_id": 7563,
+        "book_id": 935,
+        "actual": 5.0,
+        "pred_no_discount": 4.0,
+        "pred_discounted": 3.0,
+        "error_reduction": -1.0
+      }
+    ]
+  },
+  "Item_Adjusted_Cosine_beta_10": {
+    "helped_count": 34,
+    "hurt_count": 15,
+    "helped_top": [
+      {
+        "user_id": 36156,
+        "book_id": 534,
+        "actual": 5.0,
+        "pred_no_discount": 1.0,
+        "pred_discounted": 4.6182515310022945,
+        "error_reduction": 3.6182515310022945
+      },
+      {
+        "user_id": 12827,
+        "book_id": 1588,
+        "actual": 5.0,
+        "pred_no_discount": 2.0,
+        "pred_discounted": 4.537858182305002,
+        "error_reduction": 2.537858182305002
+      },
+      {
+        "user_id": 9369,
+        "book_id": 125,
+        "actual": 5.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 5.0,
+        "error_reduction": 2.0
+      },
+      {
+        "user_id": 35521,
+        "book_id": 579,
+        "actual": 5.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 5.0,
+        "error_reduction": 2.0
+      },
+      {
+        "user_id": 7563,
+        "book_id": 807,
+        "actual": 3.0,
+        "pred_no_discount": 1.0,
+        "pred_discounted": 3.3008736562099203,
+        "error_reduction": 1.6991263437900797
+      }
+    ],
+    "hurt_top": [
+      {
+        "user_id": 36156,
+        "book_id": 787,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 1.0,
+        "error_reduction": -4.0
+      },
+      {
+        "user_id": 38734,
+        "book_id": 1087,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 2.0,
+        "error_reduction": -3.0
+      },
+      {
+        "user_id": 11030,
+        "book_id": 2679,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 3.925991434474326,
+        "error_reduction": -1.074008565525674
+      },
+      {
+        "user_id": 7563,
+        "book_id": 253,
+        "actual": 3.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 4.0,
+        "error_reduction": -1.0
+      },
+      {
+        "user_id": 7563,
+        "book_id": 935,
+        "actual": 5.0,
+        "pred_no_discount": 4.0,
+        "pred_discounted": 3.0,
+        "error_reduction": -1.0
+      }
+    ]
+  },
+  "Item_Adjusted_Cosine_beta_20": {
+    "helped_count": 44,
+    "hurt_count": 23,
+    "helped_top": [
+      {
+        "user_id": 36156,
+        "book_id": 534,
+        "actual": 5.0,
+        "pred_no_discount": 1.0,
+        "pred_discounted": 4.696573408463377,
+        "error_reduction": 3.696573408463377
+      },
+      {
+        "user_id": 12827,
+        "book_id": 1588,
+        "actual": 5.0,
+        "pred_no_discount": 2.0,
+        "pred_discounted": 4.390285120816004,
+        "error_reduction": 2.390285120816004
+      },
+      {
+        "user_id": 35521,
+        "book_id": 579,
+        "actual": 5.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 5.0,
+        "error_reduction": 2.0
+      },
+      {
+        "user_id": 18228,
+        "book_id": 1201,
+        "actual": 3.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 3.4382727250669927,
+        "error_reduction": 1.5617272749330073
+      },
+      {
+        "user_id": 9369,
+        "book_id": 125,
+        "actual": 5.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 4.537264049534474,
+        "error_reduction": 1.5372640495344738
+      }
+    ],
+    "hurt_top": [
+      {
+        "user_id": 36156,
+        "book_id": 787,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 2.658425678235981,
+        "error_reduction": -2.341574321764019
+      },
+      {
+        "user_id": 38734,
+        "book_id": 1087,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 2.88635054094819,
+        "error_reduction": -2.11364945905181
+      },
+      {
+        "user_id": 35521,
+        "book_id": 485,
+        "actual": 3.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 5.0,
+        "error_reduction": -2.0
+      },
+      {
+        "user_id": 11030,
+        "book_id": 2679,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 3.4869907463222605,
+        "error_reduction": -1.5130092536777395
+      },
+      {
+        "user_id": 7563,
+        "book_id": 253,
+        "actual": 3.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 4.0492852884367725,
+        "error_reduction": -1.0492852884367725
+      }
+    ]
+  },
+  "Item_Adjusted_Cosine_beta_40": {
+    "helped_count": 49,
+    "hurt_count": 25,
+    "helped_top": [
+      {
+        "user_id": 36156,
+        "book_id": 534,
+        "actual": 5.0,
+        "pred_no_discount": 1.0,
+        "pred_discounted": 4.81789005695788,
+        "error_reduction": 3.8178900569578804
+      },
+      {
+        "user_id": 12827,
+        "book_id": 1588,
+        "actual": 5.0,
+        "pred_no_discount": 2.0,
+        "pred_discounted": 4.321645833200538,
+        "error_reduction": 2.321645833200538
+      },
+      {
+        "user_id": 35521,
+        "book_id": 579,
+        "actual": 5.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 5.0,
+        "error_reduction": 2.0
+      },
+      {
+        "user_id": 36817,
+        "book_id": 332,
+        "actual": 4.0,
+        "pred_no_discount": 2.0,
+        "pred_discounted": 3.640419307958266,
+        "error_reduction": 1.640419307958266
+      },
+      {
+        "user_id": 22572,
+        "book_id": 1026,
+        "actual": 3.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 3.4489718050372433,
+        "error_reduction": 1.5510281949627567
+      }
+    ],
+    "hurt_top": [
+      {
+        "user_id": 36156,
+        "book_id": 787,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 2.7059814197342704,
+        "error_reduction": -2.2940185802657296
+      },
+      {
+        "user_id": 38734,
+        "book_id": 1087,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 2.93361029551958,
+        "error_reduction": -2.06638970448042
+      },
+      {
+        "user_id": 11030,
+        "book_id": 2679,
+        "actual": 5.0,
+        "pred_no_discount": 5.0,
+        "pred_discounted": 3.1407605857202894,
+        "error_reduction": -1.8592394142797106
+      },
+      {
+        "user_id": 7734,
+        "book_id": 1150,
+        "actual": 3.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 4.024482110757878,
+        "error_reduction": -1.0244821107578783
+      },
+      {
+        "user_id": 7563,
+        "book_id": 253,
+        "actual": 3.0,
+        "pred_no_discount": 3.0,
+        "pred_discounted": 4.0014157943947595,
+        "error_reduction": -1.0014157943947595
+      }
+    ]
+  }
+}

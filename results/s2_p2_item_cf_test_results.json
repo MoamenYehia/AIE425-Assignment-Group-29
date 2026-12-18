@@ -8,6 +8,6 @@
   "test_MAE": 0.6430053117463773,
   "test_RMSE": 0.8612279387092697,
   "test_Coverage_percent": 98.3225806451613,
-  "sim_matrix_time_sec": 72.72923939998145,
-  "prediction_time_sec": 0.05913819998386316
+  "sim_matrix_time_sec": 42.75015349999012,
+  "prediction_time_sec": 0.2297675000008894
 }

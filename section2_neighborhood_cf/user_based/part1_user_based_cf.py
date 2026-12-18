@@ -2,10 +2,11 @@
 Author: Moamen Yehia
 Student ID: 222101702
 Course: AIE425 - Intelligent Recommender Systems
-Module: section2_collaborative_filtering/part1_user_based_cf.py
+Module: section2_neighborhood_cf/user_based/part1_user_based_cf.py
 Purpose: User-Based Collaborative Filtering (Raw Cosine, MCS, PCC) matching
          Lecture 6 formulas, with significance weighting (discount factor),
-         neighborhood size sensitivity, and final test evaluation.
+         neighborhood size sensitivity, deterministic tie-breaking, and
+         final test evaluation.
 """
 
 import json
@@ -106,16 +107,30 @@ def compute_user_similarities(R: np.ndarray, target_idx: int):
     return raw_cos, mcs, pcc, overlaps
 
 
-def apply_discount(sim_array: np.ndarray, overlaps: np.ndarray, beta: int) -> np.ndarray:
+def apply_discount(sim_array: np.ndarray, overlaps: np.ndarray, beta) -> np.ndarray:
     """Applies Significance Weighting: sim * min(|I_uv|, beta) / beta."""
+    if beta is None:
+        return sim_array.copy()
     discount_weight = np.minimum(overlaps, beta) / float(beta)
     return sim_array * discount_weight
 
 
-def get_top_k_positive_indices(sim_array: np.ndarray, k: int) -> list:
-    """Returns Top-k (matrix_idx, similarity) for POSITIVELY similar users only (sim > 0)."""
+def get_top_k_positive_indices(sim_array: np.ndarray, k: int, users: list = None) -> list:
+    """
+    Returns Top-k (matrix_idx, similarity) for POSITIVELY similar users only (sim > 0),
+    using deterministic tie-breaking: (-similarity, user_id).
+    """
     valid_indices = np.where((~np.isnan(sim_array)) & (sim_array > 0))[0]
-    sorted_indices = valid_indices[np.argsort(-sim_array[valid_indices])]
+    if users is not None:
+        sorted_indices = sorted(
+            valid_indices,
+            key=lambda i: (-float(sim_array[i]), int(users[i])),
+        )
+    else:
+        sorted_indices = sorted(
+            valid_indices,
+            key=lambda i: (-float(sim_array[i]), int(i)),
+        )
     top_indices = sorted_indices[:k]
     return [(int(i), float(sim_array[i])) for i in top_indices]
 
@@ -212,9 +227,9 @@ def run_case_study_1(
             "overlaps": overlaps,
         }
 
-        top_raw = get_top_k_positive_indices(raw_cos, k)
-        top_mcs = get_top_k_positive_indices(mcs, k)
-        top_pcc = get_top_k_positive_indices(pcc, k)
+        top_raw = get_top_k_positive_indices(raw_cos, k, users=users)
+        top_mcs = get_top_k_positive_indices(mcs, k, users=users)
+        top_pcc = get_top_k_positive_indices(pcc, k, users=users)
 
         neighbors_cache["Raw_Cosine"][uid] = top_raw
         neighbors_cache["MCS"][uid] = top_mcs
@@ -247,6 +262,8 @@ def run_case_study_1(
         u_idx = u2idx[u_id]
         u_vec = R[u_idx]
         for method_name, key in [("Raw_Cosine", "top10_raw_cosine"), ("MCS", "top10_mcs"), ("PCC", "top10_pcc")]:
+            if not case[key]:
+                continue
             v_id, sim_val = case[key][0]
             v_idx = u2idx[v_id]
             v_vec = R[v_idx]
@@ -289,9 +306,9 @@ def run_case_study_1(
             "beta": "None",
             "requested_pairs": total_cases,
             "predicted_pairs": int(len(err_arr)),
-            "MAE": float(np.mean(np.abs(err_arr))),
-            "RMSE": float(np.sqrt(np.mean(err_arr ** 2))),
-            "Coverage_percent": float((len(err_arr) / total_cases) * 100.0),
+            "MAE": float(np.mean(np.abs(err_arr))) if len(err_arr) > 0 else np.nan,
+            "RMSE": float(np.sqrt(np.mean(err_arr ** 2))) if len(err_arr) > 0 else np.nan,
+            "Coverage_percent": float((len(err_arr) / total_cases) * 100.0) if total_cases > 0 else 0.0,
             "pred_time_sec": float(pred_time),
         })
 
@@ -306,7 +323,7 @@ def run_case_study_1(
 def run_case_study_2_discounting(
     R, user_means, u2idx, b2idx, base_sims, baseline_top10,
     val_df: pd.DataFrame, target_user_ids: list, results_dir: Path,
-    betas=(5, 10, 20, 40), k: int = 10,
+    betas=(5, 10, 20, 40), k: int = 10, users: list = None,
 ):
     """Case Study 2: Tests discount factors beta in {5, 10, 20, 40} on validation set."""
     target_val = val_df[val_df["user_id"].isin(target_user_ids)].copy()
@@ -331,7 +348,7 @@ def run_case_study_2_discounting(
 
             for uid in target_user_ids:
                 disc_arr = apply_discount(base_sims[uid][method], base_sims[uid]["overlaps"], beta)
-                top_d = get_top_k_positive_indices(disc_arr, k)
+                top_d = get_top_k_positive_indices(disc_arr, k, users=users)
                 top_discounted[uid] = top_d
 
                 old_set = {idx for idx, _ in baseline_top10[method][uid]}
@@ -351,7 +368,7 @@ def run_case_study_2_discounting(
                     errors.append(pred - actual)
             pred_time = time.perf_counter() - t_p
 
-            avg_replaced = float(np.mean(replaced_counts))
+            avg_replaced = float(np.mean(replaced_counts)) if replaced_counts else 0.0
             err_arr = np.array(errors, dtype=np.float64)
             rows.append({
                 "method": method,
@@ -361,9 +378,9 @@ def run_case_study_2_discounting(
                 "pct_neighbors_replaced": (avg_replaced / k) * 100.0,
                 "requested_pairs": total_cases,
                 "predicted_pairs": int(len(err_arr)),
-                "MAE": float(np.mean(np.abs(err_arr))),
-                "RMSE": float(np.sqrt(np.mean(err_arr ** 2))),
-                "Coverage_percent": float((len(err_arr) / total_cases) * 100.0),
+                "MAE": float(np.mean(np.abs(err_arr))) if len(err_arr) > 0 else np.nan,
+                "RMSE": float(np.sqrt(np.mean(err_arr ** 2))) if len(err_arr) > 0 else np.nan,
+                "Coverage_percent": float((len(err_arr) / total_cases) * 100.0) if total_cases > 0 else 0.0,
                 "pred_time_sec": float(pred_time),
             })
 
@@ -372,7 +389,7 @@ def run_case_study_2_discounting(
     print("\n=== CASE STUDY 2: DISCOUNT FACTOR RESULTS (VALIDATION SET, k=10) ===")
     print(df_case2.round(4).to_string(index=False))
 
-    # Save helped & hurt examples (MCS, beta=10 vs no discount)
+    # Save helped & hurt examples (MCS, beta=10 vs no discount) with deterministic tie-breaking
     helped, hurt = [], []
     for (uid, bid), (new_p, actual) in example_preds.items():
         old_p = baseline_mcs_preds.get((uid, bid), np.nan)
@@ -391,8 +408,8 @@ def run_case_study_2_discounting(
             elif diff < 0:
                 hurt.append(rec)
 
-    helped.sort(key=lambda x: -x["error_reduction"])
-    hurt.sort(key=lambda x: x["error_reduction"])
+    helped.sort(key=lambda x: (-x["error_reduction"], x["user_id"], x["book_id"]))
+    hurt.sort(key=lambda x: (x["error_reduction"], x["user_id"], x["book_id"]))
     with open(results_dir / "s2_p1_discount_helped_hurt_examples.json", "w", encoding="utf-8") as f:
         json.dump({"helped_top5": helped[:5], "hurt_top5": hurt[:5]}, f, indent=2)
 
@@ -402,7 +419,7 @@ def run_case_study_2_discounting(
 def run_case_study_3_k_sensitivity(
     R, user_means, u2idx, b2idx, base_sims,
     val_df: pd.DataFrame, target_user_ids: list, results_dir: Path,
-    method: str = "MCS", beta: int = 10, k_values=(5, 10, 20, 40),
+    method: str = "MCS", beta: int = 10, k_values=(5, 10, 20, 40), users: list = None,
 ):
     """Case Study 3: Tests k in {5, 10, 20, 40} and tracks users harmed by larger k."""
     target_val = val_df[val_df["user_id"].isin(target_user_ids)].copy()
@@ -411,7 +428,7 @@ def run_case_study_3_k_sensitivity(
     sorted_neighbors = {}
     for uid in target_user_ids:
         disc_arr = apply_discount(base_sims[uid][method], base_sims[uid]["overlaps"], beta)
-        sorted_neighbors[uid] = get_top_k_positive_indices(disc_arr, max(k_values))
+        sorted_neighbors[uid] = get_top_k_positive_indices(disc_arr, max(k_values), users=users)
 
     rows = []
     user_errors_by_k = {k: {uid: [] for uid in target_user_ids} for k in k_values}
@@ -439,12 +456,12 @@ def run_case_study_3_k_sensitivity(
             "method": method,
             "beta": beta,
             "k": k,
-            "avg_rating_evidence_per_pair": float(np.mean(evidence_counts)),
+            "avg_rating_evidence_per_pair": float(np.mean(evidence_counts)) if evidence_counts else 0.0,
             "requested_pairs": total_cases,
             "predicted_pairs": int(len(err_arr)),
-            "MAE": float(np.mean(np.abs(err_arr))),
-            "RMSE": float(np.sqrt(np.mean(err_arr ** 2))),
-            "Coverage_percent": float((len(err_arr) / total_cases) * 100.0),
+            "MAE": float(np.mean(np.abs(err_arr))) if len(err_arr) > 0 else np.nan,
+            "RMSE": float(np.sqrt(np.mean(err_arr ** 2))) if len(err_arr) > 0 else np.nan,
+            "Coverage_percent": float((len(err_arr) / total_cases) * 100.0) if total_cases > 0 else 0.0,
             "pred_time_sec": float(pred_time),
         })
 
@@ -453,18 +470,22 @@ def run_case_study_3_k_sensitivity(
     print(f"\n=== CASE STUDY 3: k SENSITIVITY ({method}, beta={beta}) ===")
     print(df_case3.round(4).to_string(index=False))
 
-    # Save users harmed when increasing k from 10 to 40
+    # Save users harmed when increasing k from 10 to 40 with deterministic tie-breaking
     harmed = []
-    for uid in target_user_ids:
-        e10, e40 = user_errors_by_k[10][uid], user_errors_by_k[40][uid]
-        if e10 and e40:
-            m10, m40 = float(np.mean(e10)), float(np.mean(e40))
-            if m40 > m10:
-                harmed.append({"user_id": uid, "MAE_k10": m10, "MAE_k40": m40, "degradation": m40 - m10})
-    harmed.sort(key=lambda x: -x["degradation"])
+    if 10 in user_errors_by_k and 40 in user_errors_by_k:
+        for uid in target_user_ids:
+            e10, e40 = user_errors_by_k[10][uid], user_errors_by_k[40][uid]
+            if e10 and e40:
+                m10, m40 = float(np.mean(e10)), float(np.mean(e40))
+                if m40 > m10:
+                    harmed.append({"user_id": uid, "MAE_k10": m10, "MAE_k40": m40, "degradation": m40 - m10})
+    harmed.sort(key=lambda x: (-x["degradation"], x["user_id"]))
     pd.DataFrame(harmed).to_csv(results_dir / f"s2_p1_harmed_users_k40_{method}.csv", index=False)
 
-    best_k = int(df_case3.sort_values(by=["MAE", "RMSE"]).iloc[0]["k"])
+    # Select best k using 3-metric rule (Coverage >= 90%, then lowest MAE, RMSE, k)
+    high_cov = df_case3[df_case3["Coverage_percent"] >= 90.0]
+    pool = high_cov if len(high_cov) > 0 else df_case3
+    best_k = int(pool.dropna(subset=["MAE"]).sort_values(by=["MAE", "RMSE", "k"]).iloc[0]["k"])
     return best_k, df_case3
 
 
@@ -499,7 +520,7 @@ def evaluate_final_test_suite(
             arr = full_sims[uid][method]
             if beta is not None:
                 arr = apply_discount(arr, full_sims[uid]["overlaps"], beta)
-            top_k = get_top_k_positive_indices(arr, k)
+            top_k = get_top_k_positive_indices(arr, k, users=users)
 
             user_rows = target_test[target_test["user_id"] == uid]
             for row in user_rows.itertuples(index=False):
@@ -519,9 +540,9 @@ def evaluate_final_test_suite(
             "k": k,
             "test_total_pairs": total_cases,
             "test_predicted_pairs": int(len(err_arr)),
-            "test_MAE": float(np.mean(np.abs(err_arr))),
-            "test_RMSE": float(np.sqrt(np.mean(err_arr ** 2))),
-            "test_Coverage_percent": float((len(err_arr) / total_cases) * 100.0),
+            "test_MAE": float(np.mean(np.abs(err_arr))) if len(err_arr) > 0 else np.nan,
+            "test_RMSE": float(np.sqrt(np.mean(err_arr ** 2))) if len(err_arr) > 0 else np.nan,
+            "test_Coverage_percent": float((len(err_arr) / total_cases) * 100.0) if total_cases > 0 else 0.0,
             "pred_time_sec": float(pred_time),
         }
         rows.append(res)
@@ -533,8 +554,8 @@ def evaluate_final_test_suite(
                 "best_k": k,
                 "test_total_pairs": total_cases,
                 "test_predicted_pairs": int(len(err_arr)),
-                "test_MAE": round(res["test_MAE"], 4),
-                "test_RMSE": round(res["test_RMSE"], 4),
+                "test_MAE": round(res["test_MAE"], 4) if not np.isnan(res["test_MAE"]) else None,
+                "test_RMSE": round(res["test_RMSE"], 4) if not np.isnan(res["test_RMSE"]) else None,
                 "test_Coverage_percent": round(res["test_Coverage_percent"], 2),
             }
             with open(results_dir / "s2_p1_final_test_baseline.json", "w", encoding="utf-8") as f:
@@ -542,7 +563,7 @@ def evaluate_final_test_suite(
             # Save per-pair predictions for identical-pair comparison with Item-Based CF
             pd.DataFrame([
                 {"user_id": u, "book_id": b, "actual": a, "user_cf_pred": p}
-                for (u, b), (p, a) in per_pair.items()
+                for (u, b), (p, a) in sorted(per_pair.items())
             ]).to_csv(results_dir / "s2_p1_mcs_beta10_k40_test_predictions.csv", index=False)
 
     df_test = pd.DataFrame(rows)
@@ -555,6 +576,7 @@ def evaluate_final_test_suite(
 if __name__ == "__main__":
     root = get_project_root()
     out_dir = root / "results"
+    out_dir.mkdir(parents=True, exist_ok=True)
     train_sub = pd.read_csv(root / "dataset" / "train_sub.csv")
     val_df = pd.read_csv(root / "dataset" / "validation.csv")
     train_full = pd.read_csv(root / "dataset" / "train_full.csv")
@@ -568,16 +590,16 @@ if __name__ == "__main__":
 
     run_case_study_2_discounting(
         R_sub, u_means, u2idx, b2idx, base_sims, baseline_top10,
-        val_df, target_users, out_dir, betas=(5, 10, 20, 40), k=10,
+        val_df, target_users, out_dir, betas=(5, 10, 20, 40), k=10, users=users_list,
     )
 
     best_k_mcs, _ = run_case_study_3_k_sensitivity(
         R_sub, u_means, u2idx, b2idx, base_sims, val_df, target_users, out_dir,
-        method="MCS", beta=10, k_values=(5, 10, 20, 40),
+        method="MCS", beta=10, k_values=(5, 10, 20, 40), users=users_list,
     )
     best_k_raw, _ = run_case_study_3_k_sensitivity(
         R_sub, u_means, u2idx, b2idx, base_sims, val_df, target_users, out_dir,
-        method="Raw_Cosine", beta=20, k_values=(5, 10, 20, 40),
+        method="Raw_Cosine", beta=20, k_values=(5, 10, 20, 40), users=users_list,
     )
 
     frozen_configs = [

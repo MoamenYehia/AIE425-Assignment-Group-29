@@ -1,0 +1,11 @@
+item_group,beta,items_count,avg_replaced,avg_pct_replaced,avg_common_before,avg_common_after
+popular,None,10,0.0,0.0,36.96,36.96
+infrequent,None,10,0.0,0.0,2.2199999999999998,2.2199999999999998
+popular,5,10,0.5,5.0,36.96,37.42
+infrequent,5,10,9.5,95.0,2.2199999999999998,7.629999999999998
+popular,10,10,3.0,30.0,36.96,41.31
+infrequent,10,10,9.8,98.0,2.2199999999999998,12.77
+popular,20,10,6.8,68.0,36.96,63.23
+infrequent,20,10,9.8,98.0,2.2199999999999998,14.2
+popular,40,10,8.5,85.0,36.96,94.29
+infrequent,40,10,9.8,98.0,2.2199999999999998,14.2
