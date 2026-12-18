@@ -1,0 +1,5 @@
+# AIE425 | Group 29 | Python 3.11
+# Jomana Farag (222100462) and Moamen Yehia (222101702)
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.10.1
